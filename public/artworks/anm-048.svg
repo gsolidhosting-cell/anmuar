@@ -23,5 +23,5 @@
   <circle cx="748" cy="52" r="3.5" fill="#10A364" />
   <line x1="28" y1="734" x2="772" y2="734" stroke="#6B6A64" stroke-width="1" opacity="0.22" />
   <text x="52" y="758" font-family="monospace" font-size="13" letter-spacing="3" fill="#0A0A0A" opacity="0.85">ANM-048 // 2XLP</text>
-  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#6B6A64" opacity="0.85">VARIOUS ARTISTS — FAUNA & RESONANCE</text>
+  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#6B6A64" opacity="0.85">VARIOUS ARTISTS — FAUNA &amp; RESONANCE</text>
 </svg>

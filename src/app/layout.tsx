@@ -45,7 +45,7 @@ export const metadata: Metadata = {
       "Independent record label, physical vinyl archive, spatial sound curation, and editorial studio.",
     images: [
       {
-        url: "/artworks/anmuar1.svg",
+        url: "/artworks/anmuar3.jpg",
         width: 800,
         height: 800,
         alt: "ANMUAR Circular Edition Study",
@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     title: "ANMUAR — Records, Spaces, Studio & Care",
     description:
       "Independent electronic music platform, heavyweight vinyl catalogue, and acoustic curation.",
-    images: ["/artworks/anmuar1.svg"],
+    images: ["/artworks/anmuar3.jpg"],
   },
   alternates: {
     canonical: siteUrl,

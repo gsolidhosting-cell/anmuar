@@ -16,6 +16,15 @@ const ACCENTS = {
   magenta: "#C245B6",
 };
 
+function escapeXml(value) {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
 // -----------------------------------------------------------------------------
 // 1. BESPOKE CIRCULAR MODERNIST ARCHIVAL ARTWORKS (SVG)
 // -----------------------------------------------------------------------------
@@ -30,6 +39,8 @@ function buildCircularSleeve({
   seedOffset = 0,
   variant = "concentric",
 }) {
+  const safeCode = escapeXml(code);
+  const safeSubtitle = escapeXml(subtitle);
   const rings = [];
   for (let i = 0; i < 9; i++) {
     const r = 64 + i * 24;
@@ -76,8 +87,8 @@ function buildCircularSleeve({
   <circle cx="52" cy="52" r="3.5" fill="${accentA}" />
   <circle cx="748" cy="52" r="3.5" fill="${accentB}" />
   <line x1="28" y1="734" x2="772" y2="734" stroke="${muted}" stroke-width="1" opacity="0.22" />
-  <text x="52" y="758" font-family="monospace" font-size="13" letter-spacing="3" fill="${fg}" opacity="0.85">${code}</text>
-  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="${muted}" opacity="0.85">${subtitle}</text>
+  <text x="52" y="758" font-family="monospace" font-size="13" letter-spacing="3" fill="${fg}" opacity="0.85">${safeCode}</text>
+  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="${muted}" opacity="0.85">${safeSubtitle}</text>
 </svg>`;
 }
 
@@ -200,6 +211,8 @@ for (const s of sleeves) {
 
 // Editorial architectural / acoustic plate SVGs for #spaces & #studio
 function buildEditorialPlate({ code, title, accent, mode = "space" }) {
+  const safeCode = escapeXml(code);
+  const safeTitle = escapeXml(title);
   const lines = [];
   if (mode === "space") {
     for (let i = 0; i < 14; i++) {
@@ -229,8 +242,8 @@ function buildEditorialPlate({ code, title, accent, mode = "space" }) {
   <rect x="24" y="24" width="912" height="492" fill="none" stroke="#F4F3EF" stroke-width="1" opacity="0.16" />
   ${lines.join("\n  ")}
   <circle cx="48" cy="48" r="3" fill="${accent}" />
-  <text x="64" y="52" font-family="monospace" font-size="11" letter-spacing="3" fill="#F4F3EF" opacity="0.75">${code}</text>
-  <text x="912" y="494" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#9A9992">${title}</text>
+  <text x="64" y="52" font-family="monospace" font-size="11" letter-spacing="3" fill="#F4F3EF" opacity="0.75">${safeCode}</text>
+  <text x="912" y="494" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#9A9992">${safeTitle}</text>
 </svg>`;
 }
 

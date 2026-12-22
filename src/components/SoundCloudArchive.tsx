@@ -50,7 +50,7 @@ export function SoundCloudArchive({
     title: item.title,
     artist: item.artist || "ANMUAR",
     catalogRef: item.series || "SC ARCHIVE",
-    artworkUrl: item.artwork_url || "/artworks/anmuar1.svg",
+    artworkUrl: item.artwork_url || "/artworks/anmuar3.jpg",
     accentColor: (item.kind === "live_set" ? "crimson" : "cobalt") as
       | "crimson"
       | "cobalt",
@@ -116,13 +116,13 @@ export function SoundCloudArchive({
                   {String(idx + 1).padStart(2, "0")}
                 </span>
 
-                <div className="h-12 w-12 shrink-0 overflow-hidden border border-[var(--line-on-light)] bg-[#E2E0D8]">
+                <div className="h-12 w-12 shrink-0 overflow-hidden border border-[var(--line-on-light)] bg-white p-0.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={item.artwork_url || "/artworks/anmuar1.svg"}
+                    src={item.artwork_url || "/artworks/anmuar3.jpg"}
                     alt={item.title}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
 

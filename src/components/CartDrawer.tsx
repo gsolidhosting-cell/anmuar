@@ -119,12 +119,12 @@ export function CartDrawer() {
             <ul className="divide-y divide-[var(--line-on-light)]">
               {items.map((item) => (
                 <li key={item.inventoryId} className="flex gap-4 py-4">
-                  <div className="h-16 w-16 shrink-0 overflow-hidden border border-[var(--line-on-light)] bg-[#E7E5DE]">
+                  <div className="h-16 w-16 shrink-0 overflow-hidden border border-[var(--line-on-light)] bg-white p-1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.coverUrl}
                       alt={item.title}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
 

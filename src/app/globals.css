@@ -193,6 +193,28 @@ section[id] {
   animation: subtlePulse 2.2s ease-in-out infinite;
 }
 
+/* Slow 35mm cinema Ken Burns reel for Hero Banner */
+@keyframes heroCinemaDrift {
+  0% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.1) translate3d(-1.8%, -1.2%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0%, 0%, 0);
+  }
+}
+
+.animate-hero-cinema {
+  animation: heroCinemaDrift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hero-cinema-paused {
+  animation-play-state: paused;
+}
+
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

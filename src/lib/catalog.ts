@@ -110,7 +110,7 @@ export async function getRecordsCatalogue(): Promise<VinylRecord[]> {
       editionNote: doc.editionNote,
       releaseDate: doc.releaseDate,
       year,
-      coverUrl: doc.coverUrl || "/artworks/anmuar1.svg",
+      coverUrl: doc.coverUrl || "/artworks/anmuar3.jpg",
       accentColor: doc.accentColor || "cobalt",
       description: doc.description,
       pressingDetails: doc.pressingDetails || "",

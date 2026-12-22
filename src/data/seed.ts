@@ -28,7 +28,7 @@ export const SEED_SITE_SETTINGS: SiteSettings = {
   manifesto:
     "ANMUAR is an independent creative ecosystem exploring the resonance between electronic music, visual stillness, spatial acoustics, and animal care. Precision pressing, deep listening, zero noise.",
   heroVideoUrl: "", // Optional external MP4/WebM URL configured via Sanity; defaults to Canvas + Poster cinematic fallback
-  heroPosterUrl: "/artworks/hero-poster.svg",
+  heroPosterUrl: "/artworks/hero-banner.jpg",
   soundcloudProfileUrl: "https://soundcloud.com/anmuar-records",
   contactEmail: "hello@anmuar.com",
   bookingEmail: "booking@anmuar.com",
@@ -49,7 +49,7 @@ export const SEED_RECORDS: VinylRecord[] = [
     editionNote: "First pressing · Inner archival sleeve",
     releaseDate: "2026-11-14",
     year: 2026,
-    coverUrl: "/artworks/anm-052.svg",
+    coverUrl: "/artworks/anmuar3.jpg",
     accentColor: "cobalt",
     description:
       "Four extended deep-minimal movements recorded between Lisbon and Berlin. Analog dub chords dissolve into patient percussive lattices designed for both late-night rotary mixers and quiet domestic listening.",
@@ -117,7 +117,7 @@ export const SEED_RECORDS: VinylRecord[] = [
     editionNote: "Hand-numbered 300 copies · Includes circular print",
     releaseDate: "2027-01-24",
     year: 2027,
-    coverUrl: "/artworks/anm-051.svg",
+    coverUrl: "/artworks/anmuar1.jpg",
     accentColor: "ochre",
     description:
       "A sculptural study in warm modular synthesis and polyrhythmic restraint. Pressed with an archival lithographic circular insert; 15% of net proceeds support ANMUAR Care shelter initiatives.",
@@ -176,7 +176,7 @@ export const SEED_RECORDS: VinylRecord[] = [
     editionNote: "45 RPM Club Cut",
     releaseDate: "2026-09-18",
     year: 2026,
-    coverUrl: "/artworks/anm-050.svg",
+    coverUrl: "/artworks/anm-050.jpg",
     accentColor: "emerald",
     description:
       "Precision club architecture built around spring-reverb delays, micro-house swing, and crisp sub-bass pressure. Engineered for high-headroom sound systems.",
@@ -233,7 +233,7 @@ export const SEED_RECORDS: VinylRecord[] = [
     editionNote: "Out of print · Second pressing pending",
     releaseDate: "2026-06-05",
     year: 2026,
-    coverUrl: "/artworks/anm-049.svg",
+    coverUrl: "/artworks/anm-049.jpg",
     accentColor: "crimson",
     description:
       "Hypnotic late-hour minimal techno sculpted from tape loops and resonant Buchla harmonics. Recorded live in one take during an overnight session in Barcelona.",
@@ -280,7 +280,7 @@ export const SEED_RECORDS: VinylRecord[] = [
     editionNote: "ANMUAR Care Benefit Edition",
     releaseDate: "2026-03-21",
     year: 2026,
-    coverUrl: "/artworks/anm-048.svg",
+    coverUrl: "/artworks/anmuar2.jpg",
     accentColor: "magenta",
     description:
       "Eight international sound artists weave field recordings of Iberian wildlife with organic electronic percussion. Dedicated to our core pillar of animal welfare and sanctuary preservation.",
@@ -336,7 +336,7 @@ export const SEED_RECORDS: VinylRecord[] = [
     editionNote: "Includes PDF Liner Monograph",
     releaseDate: "2026-01-12",
     year: 2026,
-    coverUrl: "/artworks/anm-047.svg",
+    coverUrl: "/artworks/anm-047.jpg",
     accentColor: "cobalt",
     description:
       "Ambient spatial electronics and electro-acoustic drones composed specifically for architectural listening environments. Delivered lossless at 24-bit/48kHz.",
@@ -382,7 +382,7 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
     kind: "podcast",
     permalink_url: "https://soundcloud.com/anmuar-records",
     duration_ms: 3842000, // 64:02
-    artwork_url: "/artworks/anmuar1.svg",
+    artwork_url: "/artworks/anmuar3.jpg",
     waveform_url: "",
     waveform_bars: makeWaveform(1.1),
     created_at: "2026-11-28T19:00:00Z",
@@ -398,7 +398,7 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
     kind: "live_set",
     permalink_url: "https://soundcloud.com/anmuar-records",
     duration_ms: 4695000, // 78:15
-    artwork_url: "/artworks/anmuar2.svg",
+    artwork_url: "/artworks/anmuar1.jpg",
     waveform_url: "",
     waveform_bars: makeWaveform(2.4),
     created_at: "2026-10-19T22:30:00Z",
@@ -414,7 +414,7 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
     kind: "mix",
     permalink_url: "https://soundcloud.com/anmuar-records",
     duration_ms: 3510000, // 58:30
-    artwork_url: "/artworks/anm-050.svg",
+    artwork_url: "/artworks/anm-050.jpg",
     waveform_url: "",
     waveform_bars: makeWaveform(3.7),
     created_at: "2026-09-11T17:00:00Z",
@@ -430,7 +430,7 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
     kind: "live_set",
     permalink_url: "https://soundcloud.com/anmuar-records",
     duration_ms: 3188000, // 53:08
-    artwork_url: "/artworks/anm-049.svg",
+    artwork_url: "/artworks/anm-049.jpg",
     waveform_url: "",
     waveform_bars: makeWaveform(5.2),
     created_at: "2026-07-29T23:00:00Z",
@@ -446,7 +446,7 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
     kind: "mix",
     permalink_url: "https://soundcloud.com/anmuar-records",
     duration_ms: 4120000, // 68:40
-    artwork_url: "/artworks/anmuar3.svg",
+    artwork_url: "/artworks/anmuar2.jpg",
     waveform_url: "",
     waveform_bars: makeWaveform(6.8),
     created_at: "2026-05-14T15:00:00Z",
@@ -471,7 +471,7 @@ export const SEED_SPACES: SpaceProject[] = [
       "A four-channel architectural listening pavilion designed around lime-plaster acoustics, custom birch horn enclosures, and a circadian vinyl-plus-generative music programme.",
     curatorialNotes:
       "Sound moves imperceptibly across three diurnal states: morning electro-acoustic stillness, afternoon organic groove, and nocturnal minimal resonance. Zero harsh SPL peaks; warm analog headroom throughout.",
-    imageUrl: "/artworks/space-01.svg",
+    imageUrl: "/artworks/space-01.jpg",
     specs: {
       acousticSystem: "Custom Birch Horn + Dual 15\" Sub",
       channels: "4.2 Quadraphonic Array",
@@ -493,7 +493,7 @@ export const SEED_SPACES: SpaceProject[] = [
       "Site-specific spatial soundscape accompanying a monochrome sculpture retrospective. Eight concealed point-source transducers create localized listening pockets without acoustic bleed.",
     curatorialNotes:
       "Commissioned to bridge visual minimalism with tactile low-frequency presence. Visitors shift perceived harmonic overtones simply by walking between concrete columns.",
-    imageUrl: "/artworks/space-02.svg",
+    imageUrl: "/artworks/space-02.jpg",
     specs: {
       acousticSystem: "8x Point-Source Architectural Array",
       channels: "8.0 Discrete Ambisonic",
@@ -515,7 +515,7 @@ export const SEED_SPACES: SpaceProject[] = [
       "Permanent musical identity, curated 900-record vinyl library, and acoustic salon consulting for an independent design hotel in central Madrid.",
     curatorialNotes:
       "Includes quarterly library rotations from the ANMUAR archive, rotary booth specification, staff acoustic calibration manuals, and intimate monthly listening sessions.",
-    imageUrl: "/artworks/space-03.svg",
+    imageUrl: "/artworks/space-03.jpg",
     specs: {
       acousticSystem: "Rotary Mixer + Klipschorn Heritage",
       channels: "2.0 Reference Stereo",
@@ -537,7 +537,7 @@ export const SEED_SPACES: SpaceProject[] = [
       "Dusk-to-midnight deep listening gathering inside a sandstone quarry. Low-impact directional audio engineered to respect surrounding nocturnal fauna.",
     curatorialNotes:
       "Zero stage lighting excess—only warm perimeter filaments and natural rock reflections. Acoustic dispersion was measured to keep off-site decibels below ambient wind floor.",
-    imageUrl: "/artworks/space-04.svg",
+    imageUrl: "/artworks/space-04.jpg",
     specs: {
       acousticSystem: "Cardioid Directional Line Array",
       channels: "4.2 Controlled Dispersion",
@@ -567,7 +567,7 @@ export const SEED_STUDIO_PROJECTS: StudioProject[] = [
       "Digital Micro-Interaction Tones",
       "Showroom Playback Architecture",
     ],
-    imageUrl: "/artworks/studio-01.svg",
+    imageUrl: "/artworks/studio-01.jpg",
     audioExcerpt: {
       title: "STD-01 Study — Limestone Resonance",
       duration: "02:45",
@@ -593,7 +593,7 @@ export const SEED_STUDIO_PROJECTS: StudioProject[] = [
       "5.1 Theatrical & Binaural Mix",
       "Limited 7\" Soundtrack Edition",
     ],
-    imageUrl: "/artworks/studio-02.svg",
+    imageUrl: "/artworks/studio-02.jpg",
     audioExcerpt: {
       title: "STD-02 Study — Salt Flat Drone",
       duration: "03:12",
@@ -619,7 +619,7 @@ export const SEED_STUDIO_PROJECTS: StudioProject[] = [
       "Artist Commissioning & Curation",
       "On-Site Calibration & Mastering",
     ],
-    imageUrl: "/artworks/studio-03.svg",
+    imageUrl: "/artworks/studio-03.jpg",
     audioExcerpt: {
       title: "STD-03 Study — Pavilion Room III",
       duration: "04:08",
@@ -645,7 +645,7 @@ export const SEED_STUDIO_PROJECTS: StudioProject[] = [
       "Quarterly Label-Curated Updates",
       "Hardware & Acoustic Specification",
     ],
-    imageUrl: "/artworks/studio-04.svg",
+    imageUrl: "/artworks/studio-04.jpg",
   },
 ];
 

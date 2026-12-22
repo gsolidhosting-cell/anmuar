@@ -75,12 +75,12 @@ export function RecordDrawer() {
         {/* Scrollable Content */}
         <div className="flex-1 overflow-y-auto px-6 py-6">
           <div className="grid grid-cols-[120px_1fr] gap-5 border-b border-[var(--line-on-light)] pb-6">
-            <div className="aspect-square overflow-hidden border border-[var(--line-on-light)] bg-[#E7E5DE]">
+            <div className="aspect-square overflow-hidden border border-[var(--line-on-light)] bg-white p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={selectedRecord.coverUrl}
                 alt={selectedRecord.title}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
               />
             </div>
 

@@ -100,7 +100,7 @@ async function fetchLiveSoundCloudTracks(
           artwork_url:
             typeof d.artwork_url === "string" && d.artwork_url
               ? d.artwork_url.replace("-large", "-t500x500")
-              : "/artworks/anmuar1.svg",
+              : "/artworks/anmuar3.jpg",
           waveform_url: typeof d.waveform_url === "string" ? d.waveform_url : "",
           waveform_bars: deterministicBars(id),
           created_at:

@@ -144,13 +144,13 @@ export function RecordGrid({ records }: RecordGridProps) {
                 </div>
 
                 {/* Sleeve Cover with Instant Play Overlay */}
-                <div className="relative aspect-square overflow-hidden border-b border-[var(--line-on-light)] bg-[#E7E5DE]">
+                <div className="relative aspect-square overflow-hidden border-b border-[var(--line-on-light)] bg-white p-3">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={record.coverUrl}
                     alt={`${record.catalogNumber} ${record.artist} — ${record.title}`}
                     loading="lazy"
-                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                    className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.03]"
                   />
 
                   {/* Micro-tag for Limited / Preorder */}

@@ -23,5 +23,5 @@
   <circle cx="748" cy="52" r="3.5" fill="#10A364" />
   <line x1="28" y1="734" x2="772" y2="734" stroke="#8E8D86" stroke-width="1" opacity="0.22" />
   <text x="52" y="758" font-family="monospace" font-size="13" letter-spacing="3" fill="#F4F3EF" opacity="0.85">ANM-052 // 180G LP</text>
-  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#8E8D86" opacity="0.85">KAIRO & SORA — LIMINAL HORIZON</text>
+  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#8E8D86" opacity="0.85">KAIRO &amp; SORA — LIMINAL HORIZON</text>
 </svg>

@@ -61,40 +61,37 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
     const renderFrame = () => {
       const w = canvas.clientWidth;
       const h = canvas.clientHeight;
-      ctx.fillStyle = "#080808";
-      ctx.fillRect(0, 0, w, h);
+      ctx.clearRect(0, 0, w, h);
 
-      const cx = w * 0.56;
+      const cx = w * 0.58;
       const cy = h * 0.48;
       const baseR = Math.min(w, h) * 0.34;
 
-      // Subtle atmospheric radial illumination
+      // Subtle atmospheric radial shimmer over the 35mm cinema still
       const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, baseR * 1.9);
-      grad.addColorStop(0, "rgba(244, 243, 239, 0.055)");
-      grad.addColorStop(0.55, "rgba(30, 79, 255, 0.025)");
+      grad.addColorStop(0, "rgba(30, 79, 255, 0.08)");
+      grad.addColorStop(0.55, "rgba(194, 69, 182, 0.03)");
       grad.addColorStop(1, "rgba(8, 8, 8, 0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Concentric breathing circular hairlines inspired by ANMUAR artworks
+      // Delicate concentric 1px orbital hairlines over the dark photography
       const accentStrokes = [
         "rgba(244, 243, 239, 0.14)",
-        "rgba(30, 79, 255, 0.36)",
-        "rgba(244, 243, 239, 0.10)",
-        "rgba(194, 69, 182, 0.28)",
-        "rgba(217, 184, 26, 0.24)",
-        "rgba(16, 163, 100, 0.26)",
+        "rgba(30, 79, 255, 0.34)",
+        "rgba(244, 243, 239, 0.09)",
+        "rgba(194, 69, 182, 0.22)",
       ];
 
-      for (let i = 0; i < 6; i++) {
-        const r = baseR * (0.42 + i * 0.155) + Math.sin(phase * 0.8 + i * 0.9) * 8;
-        const ox = Math.cos(phase * 0.45 + i * 1.1) * (10 + i * 2);
-        const oy = Math.sin(phase * 0.35 + i * 0.7) * (8 + i * 1.5);
+      for (let i = 0; i < accentStrokes.length; i++) {
+        const r = baseR * (0.5 + i * 0.19) + Math.sin(phase * 0.75 + i * 0.9) * 7;
+        const ox = Math.cos(phase * 0.4 + i * 1.1) * (8 + i * 2);
+        const oy = Math.sin(phase * 0.32 + i * 0.7) * (6 + i * 1.5);
 
         ctx.beginPath();
         ctx.arc(cx + ox, cy + oy, Math.max(20, r), 0, Math.PI * 2);
         ctx.strokeStyle = accentStrokes[i];
-        ctx.lineWidth = i === 1 ? 1.15 : 0.85;
+        ctx.lineWidth = i === 1 ? 1.1 : 0.8;
         ctx.stroke();
       }
 
@@ -183,13 +180,17 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
           </video>
         ) : (
           <>
-            {/* Static Poster Fallback for instant LCP & reduced-motion */}
+            {/* Cinematic 35mm Film Still with Ken Burns slow-drift reel */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={settings.heroPosterUrl}
               alt=""
               aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover opacity-80"
+              className={`absolute inset-0 h-full w-full object-cover opacity-75 ${
+                reducedMotion
+                  ? ""
+                  : `animate-hero-cinema ${videoPlaying ? "" : "animate-hero-cinema-paused"}`
+              }`}
             />
             <canvas
               ref={canvasRef}
@@ -290,12 +291,12 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="h-20 w-20 shrink-0 overflow-hidden border border-[var(--line-on-dark)]">
+                  <div className="h-20 w-20 shrink-0 overflow-hidden border border-[var(--line-on-dark)] bg-white p-1">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={featuredRecord.coverUrl}
                       alt={`${featuredRecord.artist} — ${featuredRecord.title}`}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <div className="min-w-0 flex-1">
