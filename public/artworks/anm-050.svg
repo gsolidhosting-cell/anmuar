@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#151515" />
+  <rect x="28" y="28" width="744" height="744" fill="none" stroke="#85847D" stroke-width="1" opacity="0.25" />
+  <!-- Subtle archival disc impression -->
+  <circle cx="400" cy="400" r="292" fill="none" stroke="#F4F3EF" stroke-width="1" opacity="0.16" />
+  <circle cx="400.2" cy="396.0" r="64" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="397.6" cy="396.6" r="88" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26" stroke-dasharray="2 6" />
+  <circle cx="396.1" cy="398.4" r="112" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="396.5" cy="400.7" r="136" fill="none" stroke="#10A364" stroke-width="1.2" opacity="0.95"  />
+  <circle cx="398.5" cy="402.8" r="160" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26" stroke-dasharray="2 6" />
+  <circle cx="401.2" cy="403.9" r="184" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="403.4" cy="403.7" r="208" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="404.0" cy="402.1" r="232" fill="none" stroke="#D9B81A" stroke-width="1.2" opacity="0.95" stroke-dasharray="2 6" />
+  <circle cx="402.7" cy="399.8" r="256" fill="none" stroke="#85847D" stroke-width="1.2" opacity="0.26"  />
+  
+      <line x1="400" y1="90" x2="400" y2="710" stroke="#85847D" stroke-width="1" opacity="0.22" />
+      <line x1="90" y1="400" x2="710" y2="400" stroke="#85847D" stroke-width="1" opacity="0.22" />
+      <circle cx="400" cy="400" r="22" fill="none" stroke="#10A364" stroke-width="1.5" />
+      <circle cx="400" cy="400" r="4" fill="#10A364" />
+      
+  <!-- Precision chromatic registration marks -->
+  <circle cx="52" cy="52" r="3.5" fill="#10A364" />
+  <circle cx="748" cy="52" r="3.5" fill="#D9B81A" />
+  <line x1="28" y1="734" x2="772" y2="734" stroke="#85847D" stroke-width="1" opacity="0.22" />
+  <text x="52" y="758" font-family="monospace" font-size="13" letter-spacing="3" fill="#F4F3EF" opacity="0.85">ANM-050 // 12" VINYL</text>
+  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#85847D" opacity="0.85">NUNO ALVES — SUBTERRANEAN DUBS</text>
+</svg>

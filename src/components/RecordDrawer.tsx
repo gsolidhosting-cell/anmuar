@@ -1,0 +1,250 @@
+"use client";
+
+import React, { useEffect } from "react";
+import { ArrowUpRight, Pause, Play, Plus, X } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { useAudio } from "@/context/AudioContext";
+import { ACCENT_DOT_CLASS, getStatusMeta } from "@/lib/accents";
+import { formatPrice } from "@/lib/format";
+
+export function RecordDrawer() {
+  const { selectedRecord, closeRecordDrawer, addRecord } = useCart();
+  const { currentTrack, isPlaying, playTrack, enqueueTrack } = useAudio();
+
+  useEffect(() => {
+    if (!selectedRecord) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeRecordDrawer();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selectedRecord, closeRecordDrawer]);
+
+  if (!selectedRecord) return null;
+
+  const statusMeta = getStatusMeta(selectedRecord.inventory.status);
+  const availableQty = Math.max(
+    0,
+    selectedRecord.inventory.stockQty - selectedRecord.inventory.reservedQty
+  );
+  const isSoldOut = selectedRecord.inventory.status === "sold_out" || availableQty === 0;
+
+  const buildQueue = () =>
+    selectedRecord.tracklist.map((t) => ({
+      id: t.id,
+      sourceType: "direct" as const,
+      title: `${t.position} — ${t.title}`,
+      artist: selectedRecord.artist,
+      catalogRef: selectedRecord.catalogNumber,
+      artworkUrl: selectedRecord.coverUrl,
+      accentColor: selectedRecord.accentColor,
+      durationSec: t.durationSec,
+      srcUrl: t.previewUrl,
+    }));
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs"
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${selectedRecord.catalogNumber} ${selectedRecord.title} dossier`}
+    >
+      {/* Backdrop */}
+      <div className="flex-1" onClick={closeRecordDrawer} />
+
+      {/* Archival Dossier Panel */}
+      <div className="surface-light flex h-full w-full max-w-lg flex-col border-l border-[var(--line-on-light-strong)] shadow-2xl">
+        {/* Header */}
+        <div className="flex items-center justify-between border-b border-[var(--line-on-light)] px-6 py-4">
+          <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em]">
+            <span className={`status-dot ${ACCENT_DOT_CLASS[selectedRecord.accentColor]}`} />
+            <span className="font-medium">{selectedRecord.catalogNumber}</span>
+            <span className="text-[var(--ink-on-light-faint)]">/</span>
+            <span className="text-[var(--ink-on-light-muted)]">{selectedRecord.sku}</span>
+          </div>
+          <button
+            type="button"
+            onClick={closeRecordDrawer}
+            aria-label="Close release dossier"
+            className="border border-[var(--line-on-light)] p-1.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-cobalt)]"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {/* Scrollable Content */}
+        <div className="flex-1 overflow-y-auto px-6 py-6">
+          <div className="grid grid-cols-[120px_1fr] gap-5 border-b border-[var(--line-on-light)] pb-6">
+            <div className="aspect-square overflow-hidden border border-[var(--line-on-light)] bg-[#E7E5DE]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={selectedRecord.coverUrl}
+                alt={selectedRecord.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+
+            <div className="flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
+                  <span className={`status-dot ${statusMeta.dotClass}`} />
+                  <span>{statusMeta.label}</span>
+                  {!isSoldOut && selectedRecord.format !== "digital" && (
+                    <span className="text-[var(--ink-on-light-faint)]">
+                      · {availableQty} left
+                    </span>
+                  )}
+                </div>
+                <h2 className="mt-1.5 text-xl font-medium tracking-tight text-[var(--ink-on-light)]">
+                  {selectedRecord.title}
+                </h2>
+                <p className="text-sm text-[var(--ink-on-light-muted)]">
+                  {selectedRecord.artist}
+                </p>
+              </div>
+
+              <div className="mt-3 flex items-baseline justify-between font-mono text-xs">
+                <span className="text-[var(--ink-on-light-muted)]">
+                  {selectedRecord.formatLabel}
+                </span>
+                <span className="text-sm font-medium tabular-nums">
+                  {formatPrice(
+                    selectedRecord.inventory.priceCents,
+                    selectedRecord.inventory.currency
+                  )}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Editorial Description */}
+          <div className="border-b border-[var(--line-on-light)] py-5">
+            <p className="text-sm leading-relaxed text-[var(--ink-on-light)]">
+              {selectedRecord.description}
+            </p>
+            {selectedRecord.pressingDetails && (
+              <p className="mt-3 font-mono text-[11px] leading-relaxed text-[var(--ink-on-light-muted)]">
+                {selectedRecord.pressingDetails}
+              </p>
+            )}
+          </div>
+
+          {/* Interactive Tracklist */}
+          <div className="py-5">
+            <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-light-muted)]">
+              <span>Tracklist &amp; Instant Preview</span>
+              <span>Click to listen</span>
+            </div>
+
+            <ul className="divide-y divide-[var(--line-on-light)] border-y border-[var(--line-on-light)]">
+              {selectedRecord.tracklist.map((track) => {
+                const isThisTrack = currentTrack?.id === track.id;
+                const activePlaying = isThisTrack && isPlaying;
+                const queue = buildQueue();
+                const audioTrack = queue.find((q) => q.id === track.id)!;
+
+                return (
+                  <li
+                    key={track.id}
+                    className={`flex items-center justify-between gap-3 py-3 transition ${
+                      isThisTrack ? "bg-[#E9E7DF]/70 px-2 -mx-2" : ""
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => playTrack(audioTrack, queue)}
+                      className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                    >
+                      <span
+                        className={`flex h-7 w-7 shrink-0 items-center justify-center border font-mono text-[10px] transition ${
+                          isThisTrack
+                            ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
+                            : "border-[var(--line-on-light)] text-[var(--ink-on-light-muted)]"
+                        }`}
+                      >
+                        {activePlaying ? (
+                          <Pause className="h-3 w-3" />
+                        ) : (
+                          <Play className="ml-0.5 h-3 w-3" />
+                        )}
+                      </span>
+                      <span className="w-6 shrink-0 font-mono text-[11px] text-[var(--ink-on-light-muted)]">
+                        {track.position}
+                      </span>
+                      <span className="truncate text-xs font-medium text-[var(--ink-on-light)]">
+                        {track.title}
+                      </span>
+                    </button>
+
+                    <div className="flex shrink-0 items-center gap-3 font-mono text-[10px] text-[var(--ink-on-light-muted)]">
+                      {track.bpm && <span className="hidden sm:inline">{track.bpm} BPM</span>}
+                      <span className="tabular-nums">{track.duration}</span>
+                      <button
+                        type="button"
+                        onClick={() => enqueueTrack(audioTrack)}
+                        title="Add to audio queue"
+                        className="border border-[var(--line-on-light)] px-1.5 py-0.5 text-[9px] uppercase hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-light)]"
+                      >
+                        +Q
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {selectedRecord.soundcloudUrl && (
+              <div className="mt-4 flex items-center justify-between border border-[var(--line-on-light)] px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+                <span className="flex items-center gap-2 text-[var(--ink-on-light-muted)]">
+                  <span className="status-dot bg-[var(--accent-emerald)]" />
+                  <span>Full Stream Indexed on SoundCloud</span>
+                </span>
+                <a
+                  href={selectedRecord.soundcloudUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
+                >
+                  <span>SoundCloud</span>
+                  <ArrowUpRight className="h-3 w-3" />
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Sticky Footer CTA */}
+        <div className="border-t border-[var(--line-on-light)] bg-[#EFECE5] px-6 py-4">
+          <button
+            type="button"
+            disabled={isSoldOut}
+            onClick={() => addRecord(selectedRecord)}
+            className={`flex w-full items-center justify-center gap-2 border py-3 font-mono text-xs uppercase tracking-[0.2em] transition ${
+              isSoldOut
+                ? "cursor-not-allowed border-[var(--accent-crimson)]/40 text-[var(--ink-on-light-muted)]"
+                : "border-[#0A0A0A] bg-[#0A0A0A] text-[#F4F3EF] hover:border-[var(--accent-emerald)]"
+            }`}
+          >
+            {isSoldOut ? (
+              <span>Archive Sold Out</span>
+            ) : (
+              <>
+                <Plus className="h-3.5 w-3.5" />
+                <span>
+                  {selectedRecord.inventory.status === "preorder"
+                    ? "Preorder Edition"
+                    : "Add to Bag"}{" "}
+                  —{" "}
+                  {formatPrice(
+                    selectedRecord.inventory.priceCents,
+                    selectedRecord.inventory.currency
+                  )}
+                </span>
+              </>
+            )}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

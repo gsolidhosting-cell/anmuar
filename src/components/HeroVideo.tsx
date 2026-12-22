@@ -1,0 +1,377 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowDownRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
+import type { SiteSettings, VinylRecord } from "@/types/anmuar";
+import { useAudio } from "@/context/AudioContext";
+
+interface HeroVideoProps {
+  settings: SiteSettings;
+  featuredRecord?: VinylRecord;
+}
+
+export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const { playTrack, currentTrack, isPlaying } = useAudio();
+
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const [videoMuted, setVideoMuted] = useState(true);
+  const [reducedMotion, setReducedMotion] = useState(false);
+
+  const hasExternalVideo = Boolean(settings.heroVideoUrl);
+
+  // Respect prefers-reduced-motion
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => {
+      setReducedMotion(mq.matches);
+      if (mq.matches) {
+        setVideoPlaying(false);
+        videoRef.current?.pause();
+      }
+    };
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+
+  // Cinematic low-weight generative monochrome film canvas when external MP4 is absent
+  useEffect(() => {
+    if (hasExternalVideo) return;
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let rafId = 0;
+    let phase = 0;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(canvas.clientWidth * dpr);
+      canvas.height = Math.floor(canvas.clientHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+    window.addEventListener("resize", resize);
+
+    const renderFrame = () => {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.fillStyle = "#080808";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.56;
+      const cy = h * 0.48;
+      const baseR = Math.min(w, h) * 0.34;
+
+      // Subtle atmospheric radial illumination
+      const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, baseR * 1.9);
+      grad.addColorStop(0, "rgba(244, 243, 239, 0.055)");
+      grad.addColorStop(0.55, "rgba(30, 79, 255, 0.025)");
+      grad.addColorStop(1, "rgba(8, 8, 8, 0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Concentric breathing circular hairlines inspired by ANMUAR artworks
+      const accentStrokes = [
+        "rgba(244, 243, 239, 0.14)",
+        "rgba(30, 79, 255, 0.36)",
+        "rgba(244, 243, 239, 0.10)",
+        "rgba(194, 69, 182, 0.28)",
+        "rgba(217, 184, 26, 0.24)",
+        "rgba(16, 163, 100, 0.26)",
+      ];
+
+      for (let i = 0; i < 6; i++) {
+        const r = baseR * (0.42 + i * 0.155) + Math.sin(phase * 0.8 + i * 0.9) * 8;
+        const ox = Math.cos(phase * 0.45 + i * 1.1) * (10 + i * 2);
+        const oy = Math.sin(phase * 0.35 + i * 0.7) * (8 + i * 1.5);
+
+        ctx.beginPath();
+        ctx.arc(cx + ox, cy + oy, Math.max(20, r), 0, Math.PI * 2);
+        ctx.strokeStyle = accentStrokes[i];
+        ctx.lineWidth = i === 1 ? 1.15 : 0.85;
+        ctx.stroke();
+      }
+
+      // Fine horizon meridian line
+      ctx.beginPath();
+      ctx.moveTo(0, cy);
+      ctx.lineTo(w, cy);
+      ctx.strokeStyle = "rgba(244, 243, 239, 0.07)";
+      ctx.lineWidth = 0.75;
+      ctx.stroke();
+
+      if (videoPlaying && !reducedMotion) {
+        phase += 0.008;
+        rafId = requestAnimationFrame(renderFrame);
+      }
+    };
+
+    renderFrame();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener("resize", resize);
+    };
+  }, [hasExternalVideo, videoPlaying, reducedMotion]);
+
+  const toggleHeroPlayback = () => {
+    const next = !videoPlaying;
+    setVideoPlaying(next);
+    if (videoRef.current) {
+      if (next) {
+        videoRef.current.play().catch(() => {});
+      } else {
+        videoRef.current.pause();
+      }
+    }
+  };
+
+  const toggleHeroMute = () => {
+    const next = !videoMuted;
+    setVideoMuted(next);
+    if (videoRef.current) {
+      videoRef.current.muted = next;
+    }
+  };
+
+  const handlePlayFeatured = () => {
+    if (!featuredRecord || featuredRecord.tracklist.length === 0) return;
+    const queue = featuredRecord.tracklist.map((t) => ({
+      id: t.id,
+      sourceType: "direct" as const,
+      title: `${t.position} — ${t.title}`,
+      artist: featuredRecord.artist,
+      catalogRef: featuredRecord.catalogNumber,
+      artworkUrl: featuredRecord.coverUrl,
+      accentColor: featuredRecord.accentColor,
+      durationSec: t.durationSec,
+      srcUrl: t.previewUrl,
+    }));
+    playTrack(queue[0], queue);
+  };
+
+  const isFeaturedPlaying =
+    Boolean(featuredRecord) &&
+    isPlaying &&
+    currentTrack?.catalogRef === featuredRecord?.catalogNumber;
+
+  return (
+    <section
+      id="hero"
+      className="surface-dark relative flex min-h-[calc(100svh-var(--player-height))] flex-col justify-between overflow-hidden pt-[var(--nav-height)]"
+    >
+      {/* Full-bleed Visual Layer: Video (with poster) or Ambient Generative Canvas */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        {hasExternalVideo ? (
+          <video
+            ref={videoRef}
+            autoPlay={!reducedMotion}
+            loop
+            muted={videoMuted}
+            playsInline
+            preload="metadata"
+            poster={settings.heroPosterUrl}
+            className="h-full w-full object-cover opacity-55"
+          >
+            <source src={settings.heroVideoUrl} type="video/mp4" />
+          </video>
+        ) : (
+          <>
+            {/* Static Poster Fallback for instant LCP & reduced-motion */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={settings.heroPosterUrl}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover opacity-80"
+            />
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full"
+            />
+          </>
+        )}
+        <div
+          className="absolute inset-0 bg-gradient-to-b from-[#0A0A0A]/55 via-[#0A0A0A]/25 to-[#0A0A0A]"
+          aria-hidden="true"
+        />
+      </div>
+
+      {/* Top Metadata Strip */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between border-b border-[var(--line-on-dark)] px-4 py-4 sm:px-8">
+        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
+          <span className="status-dot bg-[var(--accent-cobalt)]" />
+          <span>Animals · Music · Art</span>
+          <span className="hidden text-[var(--ink-on-dark-faint)] sm:inline">/</span>
+          <span className="hidden sm:inline">{settings.location}</span>
+        </div>
+
+        {/* Hero Film Controls (Play/Pause + Mute/Unmute) */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleHeroPlayback}
+            aria-label={videoPlaying ? "Pause hero film" : "Play hero film"}
+            className="inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] bg-[#0A0A0A]/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] backdrop-blur-sm transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
+          >
+            {videoPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+            <span className="hidden sm:inline">{videoPlaying ? "Reel On" : "Reel Paused"}</span>
+          </button>
+
+          {hasExternalVideo && (
+            <button
+              type="button"
+              onClick={toggleHeroMute}
+              aria-label={videoMuted ? "Unmute hero video" : "Mute hero video"}
+              className="inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] bg-[#0A0A0A]/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] backdrop-blur-sm transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
+            >
+              {videoMuted ? (
+                <VolumeX className="h-3 w-3" />
+              ) : (
+                <Volume2 className="h-3 w-3" />
+              )}
+              <span className="hidden sm:inline">{videoMuted ? "Muted" : "Sound"}</span>
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Main Editorial Centerpiece */}
+      <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)]">
+              INDEX 00 / INDEPENDENT SOUND PLATFORM
+            </p>
+            <h1 className="max-w-3xl text-4xl font-light leading-[1.04] tracking-[-0.03em] text-[var(--ink-on-dark)] sm:text-6xl lg:text-[72px]">
+              Resonance, stillness, and physical archive.
+            </h1>
+            <p className="mt-7 max-w-xl text-sm leading-relaxed text-[var(--ink-on-dark-muted)] sm:text-base">
+              {settings.manifesto}
+            </p>
+
+            {/* Primary Actions */}
+            <div className="mt-10 flex flex-wrap items-center gap-3">
+              <Link
+                href="#records"
+                className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark-strong)] bg-[#0A0A0A]/80 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
+              >
+                <span>Enter Vinyl Catalogue</span>
+                <ArrowDownRight className="h-3.5 w-3.5" />
+              </Link>
+
+              <Link
+                href="#records-soundcloud"
+                className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark)] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)] transition hover:border-[var(--accent-emerald)] hover:text-[var(--ink-on-dark)]"
+              >
+                <span className="status-dot bg-[var(--accent-emerald)]" />
+                <span>SoundCloud Archive</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Right Column: Latest Release Quick-Listen Card */}
+          {featuredRecord && (
+            <div className="lg:col-span-4">
+              <div className="border border-[var(--line-on-dark)] bg-[#0D0D0D]/88 p-5 backdrop-blur-md transition hover:border-[var(--accent-cobalt)]">
+                <div className="mb-4 flex items-center justify-between border-b border-[var(--line-on-dark)] pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)]">
+                  <span className="flex items-center gap-2">
+                    <span className="status-dot bg-[var(--accent-ochre)]" />
+                    <span>Latest Release</span>
+                  </span>
+                  <span>{featuredRecord.catalogNumber}</span>
+                </div>
+
+                <div className="flex items-center gap-4">
+                  <div className="h-20 w-20 shrink-0 overflow-hidden border border-[var(--line-on-dark)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={featuredRecord.coverUrl}
+                      alt={`${featuredRecord.artist} — ${featuredRecord.title}`}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                      {featuredRecord.formatLabel}
+                    </p>
+                    <h2 className="mt-1 truncate text-base font-medium text-[var(--ink-on-dark)]">
+                      {featuredRecord.title}
+                    </h2>
+                    <p className="truncate text-xs text-[var(--ink-on-dark-muted)]">
+                      {featuredRecord.artist}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line-on-dark)] pt-4">
+                  <button
+                    type="button"
+                    onClick={handlePlayFeatured}
+                    className="inline-flex items-center gap-2 border border-[var(--line-on-dark-strong)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
+                  >
+                    {isFeaturedPlaying ? (
+                      <>
+                        <Pause className="h-3 w-3" />
+                        <span>Pause Cut</span>
+                      </>
+                    ) : (
+                      <>
+                        <Play className="h-3 w-3" />
+                        <span>Pre-Listen A1</span>
+                      </>
+                    )}
+                  </button>
+
+                  <Link
+                    href="#records"
+                    className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)] underline-offset-4 transition hover:text-[var(--ink-on-dark)] hover:underline"
+                  >
+                    Inspect Release →
+                  </Link>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Bottom Anchor Index Strip */}
+      <div className="relative z-10 border-t border-[var(--line-on-dark)] bg-[#0A0A0A]/80">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-[var(--line-on-dark)] sm:grid-cols-5">
+          {[
+            { num: "01", label: "Records", sub: "Vinyl & SoundCloud", href: "#records", dot: "bg-[var(--accent-cobalt)]" },
+            { num: "02", label: "Spaces", sub: "Acoustic Curation", href: "#spaces", dot: "bg-[var(--accent-magenta)]" },
+            { num: "03", label: "Studio", sub: "Sonic Direction", href: "#studio", dot: "bg-[var(--accent-ochre)]" },
+            { num: "04", label: "Care", sub: "Vinyl & Stewardship", href: "#care", dot: "bg-[var(--accent-emerald)]" },
+            { num: "05", label: "Contact", sub: "Booking & Desk", href: "#contact", dot: "bg-[var(--accent-crimson)]" },
+          ].map((item) => (
+            <Link
+              key={item.num}
+              href={item.href}
+              className="group flex items-center justify-between px-4 py-3.5 transition hover:bg-[#121212] sm:px-6"
+            >
+              <div>
+                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)]">
+                  <span className="text-[var(--ink-on-dark-faint)]">{item.num}</span>
+                  <span>{item.label}</span>
+                </div>
+                <p className="mt-0.5 hidden font-mono text-[10px] text-[var(--ink-on-dark-muted)] sm:block">
+                  {item.sub}
+                </p>
+              </div>
+              <span className={`status-dot ${item.dot} opacity-50 transition group-hover:opacity-100`} />
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

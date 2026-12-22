@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   ANMUAR DESIGN SYSTEM — MONOCHROME EDITORIAL + 1PX CHROMATIC THREADS
+   ========================================================================== */
+
+:root {
+  /* --- Monochrome Dark Editorial Surfaces (Home, #spaces, #studio, #care, #contact) --- */
+  --surface-dark: #0a0a0a;
+  --surface-dark-elevated: #111111;
+  --surface-dark-subtle: #181818;
+  --ink-on-dark: #f4f3ef;
+  --ink-on-dark-muted: #9a9992;
+  --ink-on-dark-faint: #5e5d58;
+  --line-on-dark: rgba(244, 243, 239, 0.14);
+  --line-on-dark-strong: rgba(244, 243, 239, 0.28);
+
+  /* --- Monochrome Light Archival Surfaces (#records Catalogue & SoundCloud Archive) --- */
+  --surface-light: #f4f3ef;
+  --surface-light-elevated: #eae8e1;
+  --surface-light-subtle: #e2e0d8;
+  --ink-on-light: #0a0a0a;
+  --ink-on-light-muted: #5a5954;
+  --ink-on-light-faint: #8a8881;
+  --line-on-light: rgba(10, 10, 10, 0.14);
+  --line-on-light-strong: rgba(10, 10, 10, 0.32);
+
+  /* --- Five Chromatic Accents (Extracted from anmuar1, anmuar2, anmuar3) --- */
+  /* STRICT RULE: 1px hairlines, 1px hover/active micro-borders, 6px status dots, 1px thread ONLY */
+  --accent-cobalt: #1e4fff;   /* Active states, pre-listen links, selected tab */
+  --accent-ochre: #d9b81a;    /* Limited editions, preorders, catalogue micro-tags */
+  --accent-crimson: #d62839;  /* Alerts, sold_out, live set markers */
+  --accent-emerald: #10a364;  /* in_stock confirmations, SoundCloud live status, checkout */
+  --accent-magenta: #c245b6;  /* Special series, editorial archives, subtle dividers */
+
+  /* --- 1px Chromatic Gradient Thread (Navbar bottom & Persistent Player top) --- */
+  --chromatic-thread: linear-gradient(
+    90deg,
+    var(--accent-cobalt) 0%,
+    var(--accent-emerald) 26%,
+    var(--accent-ochre) 52%,
+    var(--accent-crimson) 76%,
+    var(--accent-magenta) 100%
+  );
+
+  /* --- Typography --- */
+  --font-sans: var(--font-space-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* --- Layout --- */
+  --nav-height: 60px;
+  --player-height: 68px;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+/* Base Reset & Editorial Typography */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--surface-dark);
+  color: var(--ink-on-dark);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background-color: var(--surface-dark);
+  color: var(--ink-on-dark);
+  overflow-x: hidden;
+  padding-bottom: var(--player-height);
+}
+
+/* Selection styling */
+::selection {
+  background-color: var(--ink-on-dark);
+  color: var(--surface-dark);
+}
+
+.surface-light ::selection {
+  background-color: var(--ink-on-light);
+  color: var(--surface-light);
+}
+
+/* Surface helpers */
+.surface-dark {
+  background-color: var(--surface-dark);
+  color: var(--ink-on-dark);
+}
+
+.surface-light {
+  background-color: var(--surface-light);
+  color: var(--ink-on-light);
+}
+
+/* 1px Chromatic Thread */
+.chromatic-thread {
+  height: 1px;
+  width: 100%;
+  background: var(--chromatic-thread);
+  opacity: 0.85;
+}
+
+/* 6px Status Dot */
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+/* Accent 1px micro-borders & text indicators */
+.accent-border-cobalt { border-color: var(--accent-cobalt); }
+.accent-border-ochre { border-color: var(--accent-ochre); }
+.accent-border-crimson { border-color: var(--accent-crimson); }
+.accent-border-emerald { border-color: var(--accent-emerald); }
+.accent-border-magenta { border-color: var(--accent-magenta); }
+
+.accent-dot-cobalt { background-color: var(--accent-cobalt); }
+.accent-dot-ochre { background-color: var(--accent-ochre); }
+.accent-dot-crimson { background-color: var(--accent-crimson); }
+.accent-dot-emerald { background-color: var(--accent-emerald); }
+.accent-dot-magenta { background-color: var(--accent-magenta); }
+
+/* Editorial Hairline Utilities */
+.hairline-dark {
+  border-color: var(--line-on-dark);
+}
+
+.hairline-light {
+  border-color: var(--line-on-light);
+}
+
+/* Scroll margin for sticky top nav */
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) + 1px);
+}
+
+/* Focus visibility for AA accessibility */
+:focus-visible {
+  outline: 1px solid var(--accent-cobalt);
+  outline-offset: 2px;
+}
+
+/* Subtle archival grain overlay (very low opacity) */
+.editorial-grain {
+  background-image: radial-gradient(rgba(244, 243, 239, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Slow ambient rotation for playing vinyl indicator */
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-vinyl-spin {
+  animation: slowSpin 14s linear infinite;
+}
+
+/* Subtle pulse for live sets */
+@keyframes subtlePulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.animate-live-dot {
+  animation: subtlePulse 2.2s ease-in-out infinite;
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(138, 136, 129, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 136, 129, 0.6);
+}

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="800" height="800">
+  <rect width="800" height="800" fill="#ECEAE3" />
+  <rect x="28" y="28" width="744" height="744" fill="none" stroke="#6B6A64" stroke-width="1" opacity="0.25" />
+  <!-- Subtle archival disc impression -->
+  <circle cx="400" cy="400" r="292" fill="none" stroke="#0A0A0A" stroke-width="1" opacity="0.16" />
+  <circle cx="396.2" cy="401.1" r="64" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="397.8" cy="403.1" r="88" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26" stroke-dasharray="2 6" />
+  <circle cx="400.5" cy="404.0" r="112" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="402.9" cy="403.5" r="136" fill="none" stroke="#C245B6" stroke-width="1.2" opacity="0.95"  />
+  <circle cx="404.0" cy="401.8" r="160" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26" stroke-dasharray="2 6" />
+  <circle cx="403.2" cy="399.4" r="184" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="400.9" cy="397.3" r="208" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26"  />
+  <circle cx="398.2" cy="396.1" r="232" fill="none" stroke="#10A364" stroke-width="1.2" opacity="0.95" stroke-dasharray="2 6" />
+  <circle cx="396.3" cy="396.3" r="256" fill="none" stroke="#6B6A64" stroke-width="1.2" opacity="0.26"  />
+  
+      <ellipse cx="400" cy="400" rx="285" ry="125" transform="rotate(-24 400 400)" fill="none" stroke="#C245B6" stroke-width="1.3" />
+      <ellipse cx="400" cy="400" rx="285" ry="125" transform="rotate(34 400 400)" fill="none" stroke="#10A364" stroke-width="1" opacity="0.85" />
+      <circle cx="400" cy="400" r="14" fill="#0A0A0A" />
+      
+  <!-- Precision chromatic registration marks -->
+  <circle cx="52" cy="52" r="3.5" fill="#C245B6" />
+  <circle cx="748" cy="52" r="3.5" fill="#10A364" />
+  <line x1="28" y1="734" x2="772" y2="734" stroke="#6B6A64" stroke-width="1" opacity="0.22" />
+  <text x="52" y="758" font-family="monospace" font-size="13" letter-spacing="3" fill="#0A0A0A" opacity="0.85">ANM-048 // 2XLP</text>
+  <text x="748" y="758" text-anchor="end" font-family="monospace" font-size="11" letter-spacing="2.5" fill="#6B6A64" opacity="0.85">VARIOUS ARTISTS — FAUNA & RESONANCE</text>
+</svg>
