@@ -29,7 +29,7 @@ export default async function HomePage() {
   const featuredRecord = records.find((r) => r.featured) ?? records[0];
 
   return (
-    <main>
+    <main className="w-full overflow-x-clip">
       <HeroVideo settings={settings} featuredRecord={featuredRecord} />
 
       <RecordsSection

@@ -146,19 +146,19 @@ export function SectionNav() {
           : "bg-gradient-to-b from-[#0A0A0A]/75 to-transparent"
       }`}
     >
-      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between px-5 sm:px-10">
+      <div className="mx-auto flex h-[var(--nav-height)] max-w-[1440px] items-center justify-between gap-2 px-4 sm:px-10">
         {/* Official Wordmark Logo */}
         <Link
           href="/#hero"
           onClick={() => setMobileOpen(false)}
           aria-label="anmuar home"
-          className="group flex items-center gap-3"
+          className="group flex shrink-0 items-center gap-2.5"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/artworks/logo-light.png"
             alt="anmuar"
-            className="h-6 w-auto object-contain opacity-95 transition group-hover:opacity-100"
+            className="h-5 w-auto object-contain opacity-95 transition group-hover:opacity-100 sm:h-6"
           />
           {isPlaying && (
             <span
@@ -196,7 +196,7 @@ export function SectionNav() {
         </nav>
 
         {/* Social Icons + ES/EN Switcher + Bag & Mobile Trigger */}
-        <div className="flex items-center gap-4 sm:gap-5">
+        <div className="flex shrink-0 items-center gap-3 sm:gap-5">
           <SocialIcons className="hidden lg:flex" />
 
           <span
@@ -208,7 +208,7 @@ export function SectionNav() {
           <div
             role="group"
             aria-label={t.nav.language}
-            className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em]"
+            className="flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] sm:gap-1.5 sm:text-xs sm:tracking-[0.16em]"
           >
             <button
               type="button"
@@ -246,7 +246,7 @@ export function SectionNav() {
             type="button"
             onClick={openCart}
             aria-label={`${t.nav.bag}, ${itemCount}`}
-            className="inline-flex items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-dark)] transition hover:opacity-75"
+            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-on-dark)] transition hover:opacity-75 sm:gap-2 sm:text-xs sm:tracking-[0.2em]"
           >
             {itemCount > 0 && (
               <span className="status-dot bg-[var(--accent-emerald)]" />
@@ -262,7 +262,7 @@ export function SectionNav() {
             onClick={() => setMobileOpen((v) => !v)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="inline-flex h-9 w-9 items-center justify-center text-[var(--ink-on-dark)] md:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center text-[var(--ink-on-dark)] md:hidden"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>

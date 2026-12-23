@@ -79,7 +79,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
   return (
     <section
       id="spaces"
-      className="surface-dark border-t border-[var(--line-on-dark)] py-24 sm:py-32"
+      className="surface-dark overflow-x-clip border-t border-[var(--line-on-dark)] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         {/* Minimal Editorial Header */}

@@ -132,18 +132,18 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
         />
       </div>
 
-      {/* Top Whisper Bar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-6 sm:px-10">
-        <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--ink-on-dark-muted)]">
+      {/* Top Whisper Bar — Mobile-first wrap with zero broken brackets */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-4 gap-y-2.5 px-4 py-5 sm:px-10 sm:py-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)] sm:text-xs sm:tracking-[0.24em]">
           {t.hero.pillars}
         </p>
 
-        <div className="flex items-center gap-5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]">
+        <div className="flex shrink-0 items-center gap-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)] sm:gap-5 sm:text-xs sm:tracking-[0.18em]">
           <button
             type="button"
             onClick={toggleHeroPlayback}
             aria-label={videoPlaying ? t.hero.pause : t.hero.play}
-            className="transition hover:text-[var(--ink-on-dark)]"
+            className="whitespace-nowrap transition hover:text-[var(--ink-on-dark)]"
           >
             [ {videoPlaying ? t.hero.pause : t.hero.play} ]
           </button>
@@ -152,7 +152,7 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
               type="button"
               onClick={toggleHeroMute}
               aria-label={videoMuted ? t.hero.soundOn : t.hero.soundOff}
-              className="transition hover:text-[var(--ink-on-dark)]"
+              className="whitespace-nowrap transition hover:text-[var(--ink-on-dark)]"
             >
               [ {videoMuted ? t.hero.soundOff : t.hero.soundOn} ]
             </button>

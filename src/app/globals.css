@@ -63,6 +63,8 @@ html {
   background-color: var(--surface-dark);
   color: var(--ink-on-dark);
   font-family: var(--font-sans);
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -83,7 +85,9 @@ html {
 body {
   background-color: var(--surface-dark);
   color: var(--ink-on-dark);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  touch-action: pan-y;
   padding-bottom: 0;
 }
 
