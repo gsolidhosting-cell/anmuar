@@ -37,6 +37,17 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
     return () => mq.removeEventListener("change", update);
   }, []);
 
+  // Ensure reliable muted autoplay for the full-bleed hero video
+  useEffect(() => {
+    if (!hasExternalVideo || reducedMotion) return;
+    const vid = videoRef.current;
+    if (!vid) return;
+    vid.muted = videoMuted;
+    if (videoPlaying) {
+      vid.play().catch(() => {});
+    }
+  }, [hasExternalVideo, reducedMotion, videoMuted, videoPlaying]);
+
   // Cinematic low-weight generative monochrome film canvas when external MP4 is absent
   useEffect(() => {
     if (hasExternalVideo) return;
@@ -172,9 +183,9 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
             loop
             muted={videoMuted}
             playsInline
-            preload="metadata"
+            preload="auto"
             poster={settings.heroPosterUrl}
-            className="h-full w-full object-cover opacity-55"
+            className="h-full w-full object-cover opacity-65"
           >
             <source src={settings.heroVideoUrl} type="video/mp4" />
           </video>

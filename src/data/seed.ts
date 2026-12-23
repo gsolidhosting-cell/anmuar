@@ -27,7 +27,7 @@ export const SEED_SITE_SETTINGS: SiteSettings = {
   tagline: "Animals · Music · Art — Independent Sound & Cultural Platform",
   manifesto:
     "ANMUAR is an independent creative ecosystem exploring the resonance between electronic music, visual stillness, spatial acoustics, and animal care. Precision pressing, deep listening, zero noise.",
-  heroVideoUrl: "", // Optional external MP4/WebM URL configured via Sanity; defaults to Canvas + Poster cinematic fallback
+  heroVideoUrl: "/video/hero-banner.mp4",
   heroPosterUrl: "/artworks/hero-banner.jpg",
   soundcloudProfileUrl: "https://soundcloud.com/anmuar-records",
   contactEmail: "hello@anmuar.com",
