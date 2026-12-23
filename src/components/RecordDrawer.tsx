@@ -13,11 +13,16 @@ export function RecordDrawer() {
 
   useEffect(() => {
     if (!selectedRecord) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeRecordDrawer();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [selectedRecord, closeRecordDrawer]);
 
   if (!selectedRecord) return null;
@@ -44,7 +49,7 @@ export function RecordDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs"
+      className="fixed inset-0 z-[70] flex justify-end bg-black/70 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label={`${selectedRecord.catalogNumber} ${selectedRecord.title} dossier`}
@@ -53,9 +58,9 @@ export function RecordDrawer() {
       <div className="flex-1" onClick={closeRecordDrawer} />
 
       {/* Archival Dossier Panel */}
-      <div className="surface-light flex h-full w-full max-w-lg flex-col border-l border-[var(--line-on-light-strong)] shadow-2xl">
+      <div className="surface-light flex h-[100dvh] max-h-[100dvh] w-full max-w-lg flex-col border-l border-[var(--line-on-light-strong)] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--line-on-light)] px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-on-light)] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em]">
             <span className={`status-dot ${ACCENT_DOT_CLASS[selectedRecord.accentColor]}`} />
             <span className="font-medium">{selectedRecord.catalogNumber}</span>
@@ -73,8 +78,8 @@ export function RecordDrawer() {
         </div>
 
         {/* Scrollable Content */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
-          <div className="grid grid-cols-[120px_1fr] gap-5 border-b border-[var(--line-on-light)] pb-6">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-6 sm:py-6">
+          <div className="grid grid-cols-[96px_1fr] gap-4 border-b border-[var(--line-on-light)] pb-6 sm:grid-cols-[120px_1fr] sm:gap-5">
             <div className="aspect-square overflow-hidden border border-[var(--line-on-light)] bg-white p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -214,7 +219,7 @@ export function RecordDrawer() {
         </div>
 
         {/* Sticky Footer CTA */}
-        <div className="border-t border-[var(--line-on-light)] bg-[#EFECE5] px-6 py-4">
+        <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#EFECE5] px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
           <button
             type="button"
             disabled={isSoldOut}

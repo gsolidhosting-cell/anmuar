@@ -109,7 +109,7 @@ export function ContactForm({ settings }: ContactFormProps) {
 
               {/* Direct Channels */}
               <dl className="mt-8 divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)] font-mono text-sm">
-                <div className="flex items-center justify-between py-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
                     General &amp; Label
                   </dt>
@@ -122,7 +122,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
                     Booking &amp; Curation
                   </dt>
@@ -135,7 +135,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
                     Press &amp; Stockists
                   </dt>
@@ -148,7 +148,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     </a>
                   </dd>
                 </div>
-                <div className="flex items-center justify-between py-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
                     Coordinates
                   </dt>

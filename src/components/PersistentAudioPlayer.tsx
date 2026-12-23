@@ -88,10 +88,22 @@ export function PersistentAudioPlayer() {
   return (
     <aside
       aria-label="Persistent Audio Player"
-      className="fixed inset-x-0 bottom-0 z-50 bg-[#0A0A0A]/96 backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-50 bg-[#0A0A0A]/96 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
     >
       {/* 1px Chromatic Gradient Thread above Persistent Player */}
       <div className="chromatic-thread" aria-hidden="true" />
+
+      {/* Mobile Slim Interactive Progress Bar (< sm) */}
+      <div
+        onClick={handleScrub}
+        className="relative h-1 w-full cursor-pointer bg-[var(--line-on-dark)] sm:hidden"
+        aria-hidden="true"
+      >
+        <div
+          className="h-full transition-[width] duration-150"
+          style={{ width: `${progressPct}%`, backgroundColor: accentVar }}
+        />
+      </div>
 
       {/* Queue Popover */}
       {queueOpen && (
@@ -184,7 +196,7 @@ export function PersistentAudioPlayer() {
       )}
 
       {/* Main Dock Bar */}
-      <div className="mx-auto flex h-[var(--player-height)] max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8">
+      <div className="mx-auto flex h-[var(--player-height)] max-w-[1440px] items-center justify-between gap-2.5 px-3 sm:gap-6 sm:px-8">
         {/* Left: Now Playing Info */}
         <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:max-w-[360px]">
           <div className="relative h-11 w-11 shrink-0 overflow-hidden border border-[var(--line-on-dark)] bg-white p-0.5">
@@ -246,8 +258,8 @@ export function PersistentAudioPlayer() {
         </div>
 
         {/* Center: Transport + Interactive Scrubber */}
-        <div className="flex flex-1 flex-col items-center gap-1.5 sm:max-w-xl">
-          <div className="flex items-center gap-3">
+        <div className="flex shrink-0 flex-col items-center gap-1.5 sm:flex-1 sm:max-w-xl">
+          <div className="flex items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               onClick={prevTrack}
@@ -328,7 +340,7 @@ export function PersistentAudioPlayer() {
         </div>
 
         {/* Right: Volume, External SC Link & Queue */}
-        <div className="flex items-center justify-end gap-3 sm:w-[220px]">
+        <div className="flex shrink-0 items-center justify-end gap-2 sm:w-[220px] sm:gap-3">
           {currentTrack?.soundcloudPermalink && (
             <a
               href={currentTrack.soundcloudPermalink}

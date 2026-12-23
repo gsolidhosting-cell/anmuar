@@ -26,11 +26,16 @@ export function CartDrawer() {
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") closeCart();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+    };
   }, [isOpen, closeCart]);
 
   if (!isOpen) return null;
@@ -79,16 +84,16 @@ export function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs"
+      className="fixed inset-0 z-[70] flex justify-end bg-black/70 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label="Shopping bag"
     >
       <div className="flex-1" onClick={closeCart} />
 
-      <div className="surface-light flex h-full w-full max-w-md flex-col border-l border-[var(--line-on-light-strong)] shadow-2xl">
+      <div className="surface-light flex h-[100dvh] max-h-[100dvh] w-full max-w-md flex-col border-l border-[var(--line-on-light-strong)] shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[var(--line-on-light)] px-6 py-4">
+        <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-on-light)] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em]">
             <span className="status-dot bg-[var(--accent-emerald)]" />
             <span>Vinyl Bag ({items.reduce((a, b) => a + b.quantity, 0)})</span>
@@ -104,7 +109,7 @@ export function CartDrawer() {
         </div>
 
         {/* Cart Items */}
-        <div className="flex-1 overflow-y-auto px-6 py-5">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5">
           {items.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center text-center">
               <span className="mb-4 h-10 w-10 rounded-full border border-[var(--line-on-light-strong)]" />
@@ -203,25 +208,25 @@ export function CartDrawer() {
                   return (
                     <label
                       key={opt.id}
-                      className={`flex cursor-pointer items-center justify-between border px-3.5 py-3 text-sm transition ${
+                      className={`flex cursor-pointer items-start justify-between gap-2 border px-3 py-2.5 text-xs transition sm:items-center sm:px-3.5 sm:py-3 sm:text-sm ${
                         selected
                           ? "border-[var(--accent-cobalt)] bg-[#ECEAE2]"
                           : "border-[var(--line-on-light)] hover:border-[var(--line-on-light-strong)]"
                       }`}
                     >
-                      <span className="flex items-center gap-2.5">
+                      <span className="flex min-w-0 items-start gap-2.5 sm:items-center">
                         <input
                           type="radio"
                           name="shipping-option"
                           checked={selected}
                           onChange={() => setShippingOptionId(opt.id)}
-                          className="accent-[#0A0A0A]"
+                          className="mt-0.5 shrink-0 accent-[#0A0A0A] sm:mt-0"
                         />
-                        <span>
-                          <span className="block font-medium text-[var(--ink-on-light)]">
+                        <span className="min-w-0">
+                          <span className="block font-medium leading-snug text-[var(--ink-on-light)]">
                             {opt.label}
                           </span>
-                          <span className="font-mono text-xs text-[var(--ink-on-light-muted)]">
+                          <span className="block font-mono text-[11px] text-[var(--ink-on-light-muted)] sm:text-xs">
                             {opt.eta}
                             {opt.freeOverCents
                               ? ` · Free over ${formatPrice(opt.freeOverCents)}`
@@ -229,7 +234,7 @@ export function CartDrawer() {
                           </span>
                         </span>
                       </span>
-                      <span className="font-mono text-sm tabular-nums">
+                      <span className="shrink-0 font-mono text-xs tabular-nums sm:text-sm">
                         {freeUnlocked ? "FREE" : formatPrice(opt.amountCents)}
                       </span>
                     </label>
@@ -242,7 +247,7 @@ export function CartDrawer() {
 
         {/* Summary & Stripe Checkout Button */}
         {items.length > 0 && (
-          <div className="border-t border-[var(--line-on-light)] bg-[#EFECE5] px-6 py-5">
+          <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#EFECE5] px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-5">
             <dl className="space-y-2 font-mono text-sm">
               <div className="flex justify-between text-[var(--ink-on-light-muted)]">
                 <dt>Subtotal</dt>

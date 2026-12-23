@@ -144,7 +144,7 @@ export function SectionNav() {
       {mobileOpen && (
         <nav
           aria-label="Mobile sections"
-          className="border-b border-[var(--line-on-dark)] bg-[#0A0A0A] px-4 py-6 md:hidden"
+          className="max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto border-b border-[var(--line-on-dark)] bg-[#0A0A0A] px-4 py-6 md:hidden"
         >
           <ul className="divide-y divide-[var(--line-on-dark)]">
             {NAV_ITEMS.map((item, idx) => {

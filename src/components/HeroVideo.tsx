@@ -366,18 +366,20 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
 
       {/* Bottom Anchor Index Strip */}
       <div className="relative z-10 border-t border-[var(--line-on-dark)] bg-[#0A0A0A]/80">
-        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-[var(--line-on-dark)] sm:grid-cols-5">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-2 divide-x divide-y divide-[var(--line-on-dark)] sm:grid-cols-5 sm:divide-y-0">
           {[
             { num: "01", label: "Records", sub: "Vinyl & SoundCloud", href: "#records", dot: "bg-[var(--accent-cobalt)]" },
             { num: "02", label: "Spaces", sub: "Acoustic Curation", href: "#spaces", dot: "bg-[var(--accent-magenta)]" },
             { num: "03", label: "Studio", sub: "Sonic Direction", href: "#studio", dot: "bg-[var(--accent-ochre)]" },
             { num: "04", label: "Care", sub: "Vinyl & Stewardship", href: "#care", dot: "bg-[var(--accent-emerald)]" },
             { num: "05", label: "Contact", sub: "Booking & Desk", href: "#contact", dot: "bg-[var(--accent-crimson)]" },
-          ].map((item) => (
+          ].map((item, idx) => (
             <Link
               key={item.num}
               href={item.href}
-              className="group flex items-center justify-between px-4 py-3.5 transition hover:bg-[#121212] sm:px-6"
+              className={`group flex items-center justify-between px-4 py-3.5 transition hover:bg-[#121212] sm:px-6 ${
+                idx === 4 ? "col-span-2 sm:col-span-1" : ""
+              }`}
             >
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
