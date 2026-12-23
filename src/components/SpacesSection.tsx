@@ -21,15 +21,15 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
         {/* Section Header */}
         <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--ink-on-dark-muted)]">
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
               <span className="status-dot bg-[var(--accent-magenta)]" />
               <span>02 / #SPACES — SPATIAL CURATION &amp; ACOUSTIC ARCHITECTURE</span>
             </p>
-            <h2 className="mt-3 text-3xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl">
+            <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl lg:text-[54px]">
               Sound as architecture, never background noise.
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
+          <p className="text-base leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
             Tailored musical curation, listening rooms, and multi-channel sound installations for cultural houses, galleries, and architectural hospitality venues.
           </p>
         </div>
@@ -50,7 +50,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
 
             <div className="flex flex-col justify-between lg:col-span-5">
               <div>
-                <div className="flex items-center justify-between border-b border-[var(--line-on-dark)] pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)]">
+                <div className="flex items-center justify-between border-b border-[var(--line-on-dark)] pb-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]">
                   <span className="flex items-center gap-2">
                     <span className={`status-dot ${ACCENT_DOT_CLASS[activeSpace.accentColor]}`} />
                     <span>{activeSpace.code}</span>
@@ -60,52 +60,52 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                   </span>
                 </div>
 
-                <h3 className="mt-4 text-2xl font-light tracking-tight text-[var(--ink-on-dark)]">
+                <h3 className="mt-4 text-2xl font-light tracking-tight text-[var(--ink-on-dark)] sm:text-3xl">
                   {activeSpace.title}
                 </h3>
-                <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)]">
                   {activeSpace.venue} — {activeSpace.typology}
                 </p>
 
-                <p className="mt-4 text-sm leading-relaxed text-[var(--ink-on-dark)]">
+                <p className="mt-4 text-[15px] leading-relaxed text-[var(--ink-on-dark)]">
                   {activeSpace.summary}
                 </p>
-                <p className="mt-3 text-xs leading-relaxed text-[var(--ink-on-dark-muted)]">
+                <p className="mt-3 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                   {activeSpace.curatorialNotes}
                 </p>
               </div>
 
               {/* Technical Sheet Grid */}
-              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--line-on-dark)] pt-5 font-mono text-[10px]">
-                <div className="border border-[var(--line-on-dark)] p-3">
-                  <dt className="uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
+              <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--line-on-dark)] pt-5 font-mono text-xs">
+                <div className="border border-[var(--line-on-dark)] p-3.5">
+                  <dt className="text-[11px] uppercase tracking-[0.15em] text-[var(--ink-on-dark-faint)]">
                     Acoustic System
                   </dt>
-                  <dd className="mt-1 text-[11px] text-[var(--ink-on-dark)]">
+                  <dd className="mt-1.5 text-xs text-[var(--ink-on-dark)]">
                     {activeSpace.specs.acousticSystem}
                   </dd>
                 </div>
-                <div className="border border-[var(--line-on-dark)] p-3">
-                  <dt className="uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
+                <div className="border border-[var(--line-on-dark)] p-3.5">
+                  <dt className="text-[11px] uppercase tracking-[0.15em] text-[var(--ink-on-dark-faint)]">
                     Channel Array
                   </dt>
-                  <dd className="mt-1 text-[11px] text-[var(--ink-on-dark)]">
+                  <dd className="mt-1.5 text-xs text-[var(--ink-on-dark)]">
                     {activeSpace.specs.channels}
                   </dd>
                 </div>
-                <div className="border border-[var(--line-on-dark)] p-3">
-                  <dt className="uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
+                <div className="border border-[var(--line-on-dark)] p-3.5">
+                  <dt className="text-[11px] uppercase tracking-[0.15em] text-[var(--ink-on-dark-faint)]">
                     Program Cycle
                   </dt>
-                  <dd className="mt-1 text-[11px] text-[var(--ink-on-dark)]">
+                  <dd className="mt-1.5 text-xs text-[var(--ink-on-dark)]">
                     {activeSpace.specs.programCycle}
                   </dd>
                 </div>
-                <div className="border border-[var(--line-on-dark)] p-3">
-                  <dt className="uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
+                <div className="border border-[var(--line-on-dark)] p-3.5">
+                  <dt className="text-[11px] uppercase tracking-[0.15em] text-[var(--ink-on-dark-faint)]">
                     Envelope
                   </dt>
-                  <dd className="mt-1 text-[11px] text-[var(--ink-on-dark)]">
+                  <dd className="mt-1.5 text-xs text-[var(--ink-on-dark)]">
                     {activeSpace.specs.surfaceArea}
                   </dd>
                 </div>
@@ -129,7 +129,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                     : `border-[var(--line-on-dark)] bg-[#0C0C0C] ${ACCENT_HOVER_BORDER_CLASS[space.accentColor]}`
                 }`}
               >
-                <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)]">
+                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
                   <span className="flex items-center gap-2">
                     <span className={`status-dot ${ACCENT_DOT_CLASS[space.accentColor]}`} />
                     <span>{space.code}</span>
@@ -138,10 +138,10 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                 </div>
 
                 <div className="mt-4">
-                  <h4 className="text-sm font-medium text-[var(--ink-on-dark)]">
+                  <h4 className="text-base font-medium text-[var(--ink-on-dark)]">
                     {space.title}
                   </h4>
-                  <p className="mt-1 font-mono text-[10px] text-[var(--ink-on-dark-muted)]">
+                  <p className="mt-1.5 font-mono text-xs text-[var(--ink-on-dark-muted)]">
                     {space.location} · {space.specs.channels}
                   </p>
                 </div>

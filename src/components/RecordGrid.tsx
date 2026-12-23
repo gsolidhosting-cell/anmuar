@@ -63,7 +63,7 @@ export function RecordGrid({ records }: RecordGridProps) {
       {/* Archival Filter Bar */}
       <div className="mb-8 flex flex-col gap-4 border-y border-[var(--line-on-light)] py-4 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-on-light-muted)]">
+          <span className="mr-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
             Format
           </span>
           {FORMAT_FILTERS.map((f) => {
@@ -73,7 +73,7 @@ export function RecordGrid({ records }: RecordGridProps) {
                 key={f.value}
                 type="button"
                 onClick={() => setFormatFilter(f.value)}
-                className={`border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
+                className={`border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] transition ${
                   active
                     ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
                     : "border-[var(--line-on-light)] text-[var(--ink-on-light-muted)] hover:border-[var(--line-on-light-strong)] hover:text-[var(--ink-on-light)]"
@@ -86,7 +86,7 @@ export function RecordGrid({ records }: RecordGridProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="mr-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-on-light-muted)]">
+          <span className="mr-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
             Availability
           </span>
           {STATUS_FILTERS.map((s) => {
@@ -96,7 +96,7 @@ export function RecordGrid({ records }: RecordGridProps) {
                 key={s.value}
                 type="button"
                 onClick={() => setStatusFilter(s.value)}
-                className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
+                className={`inline-flex items-center gap-1.5 border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] transition ${
                   active
                     ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
                     : "border-[var(--line-on-light)] text-[var(--ink-on-light-muted)] hover:border-[var(--line-on-light-strong)] hover:text-[var(--ink-on-light)]"
@@ -133,11 +133,11 @@ export function RecordGrid({ records }: RecordGridProps) {
                 className={`group flex flex-col border border-[var(--line-on-light)] bg-[#F7F6F2] transition ${ACCENT_HOVER_BORDER_CLASS[record.accentColor]}`}
               >
                 {/* Top Reference Strip */}
-                <div className="flex items-center justify-between border-b border-[var(--line-on-light)] px-4 py-2.5 font-mono text-[10px] uppercase tracking-[0.2em]">
+                <div className="flex items-center justify-between border-b border-[var(--line-on-light)] px-4 py-3 font-mono text-xs uppercase tracking-[0.18em]">
                   <span className="font-medium text-[var(--ink-on-light)]">
                     {record.catalogNumber}
                   </span>
-                  <span className="flex items-center gap-1.5 text-[var(--ink-on-light-muted)]">
+                  <span className="flex items-center gap-2 text-[var(--ink-on-light-muted)]">
                     <span className={`status-dot ${statusMeta.dotClass}`} />
                     <span>{statusMeta.label}</span>
                   </span>
@@ -155,7 +155,7 @@ export function RecordGrid({ records }: RecordGridProps) {
 
                   {/* Micro-tag for Limited / Preorder */}
                   {(record.format === "limited" || record.inventory.status === "preorder") && (
-                    <span className="absolute left-3 top-3 border border-[var(--accent-ochre)] bg-[#F4F3EF]/92 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ink-on-light)]">
+                    <span className="absolute left-3 top-3 border border-[var(--accent-ochre)] bg-[#F4F3EF]/95 px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-light)]">
                       {record.format === "limited" ? "LTD EDITION" : "PREORDER"}
                     </span>
                   )}
@@ -184,39 +184,39 @@ export function RecordGrid({ records }: RecordGridProps) {
                 </div>
 
                 {/* Archival Metadata Body */}
-                <div className="flex flex-1 flex-col justify-between p-4">
+                <div className="flex flex-1 flex-col justify-between p-5">
                   <div>
                     <div className="flex items-baseline justify-between gap-3">
-                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
+                      <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-light-muted)]">
                         {record.formatLabel}
                       </p>
-                      <span className="font-mono text-xs font-medium tabular-nums text-[var(--ink-on-light)]">
+                      <span className="font-mono text-[15px] font-medium tabular-nums text-[var(--ink-on-light)]">
                         {formatPrice(record.inventory.priceCents, record.inventory.currency)}
                       </span>
                     </div>
 
-                    <h3 className="mt-1.5 text-base font-medium leading-snug tracking-tight text-[var(--ink-on-light)]">
+                    <h3 className="mt-2 text-lg font-medium leading-snug tracking-tight text-[var(--ink-on-light)]">
                       {record.title}
                     </h3>
-                    <p className="text-xs text-[var(--ink-on-light-muted)]">
+                    <p className="mt-0.5 text-sm text-[var(--ink-on-light-muted)]">
                       {record.artist} · {record.year}
                     </p>
 
                     {record.editionNote && (
-                      <p className="mt-2 font-mono text-[10px] text-[var(--ink-on-light-faint)]">
+                      <p className="mt-2.5 font-mono text-xs text-[var(--ink-on-light-faint)]">
                         {record.editionNote}
                       </p>
                     )}
                   </div>
 
                   {/* Action Row */}
-                  <div className="mt-5 grid grid-cols-2 gap-2 border-t border-[var(--line-on-light)] pt-3.5">
+                  <div className="mt-5 grid grid-cols-2 gap-2.5 border-t border-[var(--line-on-light)] pt-4">
                     <button
                       type="button"
                       onClick={() => openRecordDrawer(record)}
-                      className="inline-flex items-center justify-center gap-1.5 border border-[var(--line-on-light)] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-light)] transition hover:border-[var(--accent-cobalt)]"
+                      className="inline-flex items-center justify-center gap-1.5 border border-[var(--line-on-light)] px-3 py-2.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-light)] transition hover:border-[var(--accent-cobalt)]"
                     >
-                      <List className="h-3 w-3" />
+                      <List className="h-3.5 w-3.5" />
                       <span>Tracklist ({record.tracklist.length})</span>
                     </button>
 
@@ -224,7 +224,7 @@ export function RecordGrid({ records }: RecordGridProps) {
                       type="button"
                       disabled={isSoldOut}
                       onClick={() => addRecord(record)}
-                      className={`inline-flex items-center justify-center gap-1.5 border px-3 py-2 font-mono text-[10px] uppercase tracking-[0.16em] transition ${
+                      className={`inline-flex items-center justify-center gap-1.5 border px-3 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition ${
                         isSoldOut
                           ? "cursor-not-allowed border-[var(--accent-crimson)]/40 text-[var(--ink-on-light-faint)]"
                           : "border-[var(--ink-on-light)] bg-[#0A0A0A] text-[#F4F3EF] hover:border-[var(--accent-emerald)]"
@@ -234,7 +234,7 @@ export function RecordGrid({ records }: RecordGridProps) {
                         <span>Sold Out</span>
                       ) : (
                         <>
-                          <Plus className="h-3 w-3" />
+                          <Plus className="h-3.5 w-3.5" />
                           <span>
                             {record.inventory.status === "preorder" ? "Preorder" : "Add to Bag"}
                           </span>

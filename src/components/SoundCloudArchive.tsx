@@ -72,12 +72,12 @@ export function SoundCloudArchive({
       <div className="mb-6 flex flex-col gap-3 border-y border-[var(--line-on-light)] py-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
           <span className="status-dot bg-[var(--accent-emerald)]" />
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-light)]">
+          <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light)]">
             SoundCloud Archive — Mixes, Live Sets &amp; Podcasts
           </p>
         </div>
 
-        <div className="flex items-center gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
+        <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.15em] text-[var(--ink-on-light-muted)]">
           <span className="inline-flex items-center gap-1.5">
             <span className="status-dot bg-[var(--accent-emerald)]" />
             <span>{feedSource === "live" ? "Synced Live" : "Archival Index"}</span>
@@ -86,10 +86,10 @@ export function SoundCloudArchive({
             href={profileUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 border border-[var(--line-on-light)] px-2.5 py-1 text-[var(--ink-on-light)] transition hover:border-[var(--accent-emerald)]"
+            className="inline-flex items-center gap-1 border border-[var(--line-on-light)] px-3 py-1.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-emerald)]"
           >
             <span>SoundCloud Profile</span>
-            <ArrowUpRight className="h-3 w-3" />
+            <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>
@@ -112,11 +112,11 @@ export function SoundCloudArchive({
             >
               {/* Left: Index + Meta */}
               <div className="flex items-start gap-4 lg:col-span-5">
-                <span className="pt-1 font-mono text-[10px] text-[var(--ink-on-light-faint)]">
+                <span className="pt-1 font-mono text-xs text-[var(--ink-on-light-faint)]">
                   {String(idx + 1).padStart(2, "0")}
                 </span>
 
-                <div className="h-12 w-12 shrink-0 overflow-hidden border border-[var(--line-on-light)] bg-white p-0.5">
+                <div className="h-14 w-14 shrink-0 overflow-hidden border border-[var(--line-on-light)] bg-white p-0.5">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.artwork_url || "/artworks/anmuar3.jpg"}
@@ -127,7 +127,7 @@ export function SoundCloudArchive({
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-xs uppercase tracking-[0.14em]">
                     <span
                       className={`status-dot ${
                         isLive
@@ -152,7 +152,7 @@ export function SoundCloudArchive({
                     )}
                   </div>
 
-                  <h3 className="mt-1 text-sm font-medium leading-snug text-[var(--ink-on-light)]">
+                  <h3 className="mt-1.5 text-base font-medium leading-snug text-[var(--ink-on-light)]">
                     {item.title}
                   </h3>
                 </div>
@@ -188,8 +188,8 @@ export function SoundCloudArchive({
               </div>
 
               {/* Right: Duration + [ PLAY MIX ] + [ SOUNDCLOUD ↗ ] */}
-              <div className="flex flex-wrap items-center justify-between gap-2 lg:col-span-3 lg:justify-end">
-                <span className="font-mono text-[11px] tabular-nums text-[var(--ink-on-light-muted)]">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 lg:col-span-3 lg:justify-end">
+                <span className="font-mono text-xs tabular-nums text-[var(--ink-on-light-muted)]">
                   {formatDurationMs(item.duration_ms)}
                 </span>
 
@@ -197,7 +197,7 @@ export function SoundCloudArchive({
                   <button
                     type="button"
                     onClick={() => handlePlayMix(item)}
-                    className={`inline-flex items-center gap-1.5 border px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] transition ${
+                    className={`inline-flex items-center gap-1.5 border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.14em] transition ${
                       activePlaying
                         ? "border-[var(--accent-cobalt)] bg-[#0A0A0A] text-[#F4F3EF]"
                         : "border-[var(--ink-on-light)] text-[var(--ink-on-light)] hover:border-[var(--accent-cobalt)]"
@@ -205,12 +205,12 @@ export function SoundCloudArchive({
                   >
                     {activePlaying ? (
                       <>
-                        <Pause className="h-3 w-3" />
+                        <Pause className="h-3.5 w-3.5" />
                         <span>[ PAUSE ]</span>
                       </>
                     ) : (
                       <>
-                        <Play className="h-3 w-3" />
+                        <Play className="h-3.5 w-3.5" />
                         <span>[ PLAY MIX ]</span>
                       </>
                     )}
@@ -220,7 +220,7 @@ export function SoundCloudArchive({
                     href={item.permalink_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 border border-[var(--line-on-light)] px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)] transition hover:border-[var(--accent-emerald)] hover:text-[var(--ink-on-light)]"
+                    className="inline-flex items-center gap-1 border border-[var(--line-on-light)] px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink-on-light-muted)] transition hover:border-[var(--accent-emerald)] hover:text-[var(--ink-on-light)]"
                   >
                     <span>SOUNDCLOUD ↗</span>
                   </a>

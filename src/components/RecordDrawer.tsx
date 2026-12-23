@@ -86,7 +86,7 @@ export function RecordDrawer() {
 
             <div className="flex flex-col justify-between">
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
                   <span className={`status-dot ${statusMeta.dotClass}`} />
                   <span>{statusMeta.label}</span>
                   {!isSoldOut && selectedRecord.format !== "digital" && (
@@ -95,10 +95,10 @@ export function RecordDrawer() {
                     </span>
                   )}
                 </div>
-                <h2 className="mt-1.5 text-xl font-medium tracking-tight text-[var(--ink-on-light)]">
+                <h2 className="mt-2 text-2xl font-medium tracking-tight text-[var(--ink-on-light)]">
                   {selectedRecord.title}
                 </h2>
-                <p className="text-sm text-[var(--ink-on-light-muted)]">
+                <p className="text-base text-[var(--ink-on-light-muted)]">
                   {selectedRecord.artist}
                 </p>
               </div>
@@ -107,7 +107,7 @@ export function RecordDrawer() {
                 <span className="text-[var(--ink-on-light-muted)]">
                   {selectedRecord.formatLabel}
                 </span>
-                <span className="text-sm font-medium tabular-nums">
+                <span className="text-base font-medium tabular-nums">
                   {formatPrice(
                     selectedRecord.inventory.priceCents,
                     selectedRecord.inventory.currency
@@ -119,11 +119,11 @@ export function RecordDrawer() {
 
           {/* Editorial Description */}
           <div className="border-b border-[var(--line-on-light)] py-5">
-            <p className="text-sm leading-relaxed text-[var(--ink-on-light)]">
+            <p className="text-[15px] leading-relaxed text-[var(--ink-on-light)]">
               {selectedRecord.description}
             </p>
             {selectedRecord.pressingDetails && (
-              <p className="mt-3 font-mono text-[11px] leading-relaxed text-[var(--ink-on-light-muted)]">
+              <p className="mt-3 font-mono text-xs leading-relaxed text-[var(--ink-on-light-muted)]">
                 {selectedRecord.pressingDetails}
               </p>
             )}
@@ -131,7 +131,7 @@ export function RecordDrawer() {
 
           {/* Interactive Tracklist */}
           <div className="py-5">
-            <div className="mb-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-light-muted)]">
+            <div className="mb-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
               <span>Tracklist &amp; Instant Preview</span>
               <span>Click to listen</span>
             </div>
@@ -168,22 +168,22 @@ export function RecordDrawer() {
                           <Play className="ml-0.5 h-3 w-3" />
                         )}
                       </span>
-                      <span className="w-6 shrink-0 font-mono text-[11px] text-[var(--ink-on-light-muted)]">
+                      <span className="w-7 shrink-0 font-mono text-xs text-[var(--ink-on-light-muted)]">
                         {track.position}
                       </span>
-                      <span className="truncate text-xs font-medium text-[var(--ink-on-light)]">
+                      <span className="truncate text-sm font-medium text-[var(--ink-on-light)]">
                         {track.title}
                       </span>
                     </button>
 
-                    <div className="flex shrink-0 items-center gap-3 font-mono text-[10px] text-[var(--ink-on-light-muted)]">
+                    <div className="flex shrink-0 items-center gap-3 font-mono text-xs text-[var(--ink-on-light-muted)]">
                       {track.bpm && <span className="hidden sm:inline">{track.bpm} BPM</span>}
                       <span className="tabular-nums">{track.duration}</span>
                       <button
                         type="button"
                         onClick={() => enqueueTrack(audioTrack)}
                         title="Add to audio queue"
-                        className="border border-[var(--line-on-light)] px-1.5 py-0.5 text-[9px] uppercase hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-light)]"
+                        className="border border-[var(--line-on-light)] px-2 py-0.5 text-[11px] uppercase hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-light)]"
                       >
                         +Q
                       </button>

@@ -21,15 +21,15 @@ export function CareSection({ guides }: CareSectionProps) {
         {/* Section Header */}
         <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.24em] text-[var(--ink-on-dark-muted)]">
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
               <span className="status-dot bg-[var(--accent-emerald)]" />
               <span>04 / #CARE — VINYL CONSERVATION, LISTENING &amp; STEWARDSHIP</span>
             </p>
-            <h2 className="mt-3 text-3xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl">
+            <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl lg:text-[54px]">
               Preserving matter, sound, and living ecosystems.
             </h2>
           </div>
-          <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
+          <p className="text-base leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
             Practical archival manuals for caring for heavyweight vinyl and calibrating conscious listening spaces—alongside ANMUAR’s founding commitment to animal welfare sanctuaries.
           </p>
         </div>
@@ -54,7 +54,7 @@ export function CareSection({ guides }: CareSectionProps) {
                   className="flex w-full items-start justify-between gap-4 p-6 text-left"
                 >
                   <div>
-                    <div className="flex items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)]">
+                    <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
                       <span className={`status-dot ${ACCENT_DOT_CLASS[guide.accentColor]}`} />
                       <span>{guide.code}</span>
                       <span className="text-[var(--ink-on-dark-faint)]">/</span>
@@ -62,10 +62,10 @@ export function CareSection({ guides }: CareSectionProps) {
                       <span className="text-[var(--ink-on-dark-faint)]">·</span>
                       <span>{guide.readingTime}</span>
                     </div>
-                    <h3 className="mt-2.5 text-xl font-light tracking-tight text-[var(--ink-on-dark)]">
+                    <h3 className="mt-3 text-2xl font-light tracking-tight text-[var(--ink-on-dark)]">
                       {guide.title}
                     </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                    <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-on-dark-muted)]">
                       {guide.summary}
                     </p>
                   </div>
@@ -82,17 +82,17 @@ export function CareSection({ guides }: CareSectionProps) {
                 {isExpanded && (
                   <div className="border-t border-[var(--line-on-dark)] px-6 pb-6 pt-5">
                     {/* Principles */}
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-faint)]">
+                    <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
                       Core Principles
                     </p>
-                    <ul className="mt-2.5 space-y-2">
+                    <ul className="mt-3 space-y-2.5">
                       {guide.principles.map((p) => (
                         <li
                           key={p}
-                          className="flex items-start gap-2.5 text-xs leading-relaxed text-[var(--ink-on-dark)]"
+                          className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink-on-dark)]"
                         >
                           <span
-                            className={`mt-1.5 status-dot ${ACCENT_DOT_CLASS[guide.accentColor]}`}
+                            className={`mt-2 status-dot ${ACCENT_DOT_CLASS[guide.accentColor]}`}
                           />
                           <span>{p}</span>
                         </li>
@@ -100,16 +100,16 @@ export function CareSection({ guides }: CareSectionProps) {
                     </ul>
 
                     {/* Practical Protocol */}
-                    <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-faint)]">
+                    <p className="mt-6 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
                       Practical Protocol
                     </p>
-                    <div className="mt-2.5 divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)]">
+                    <div className="mt-3 divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)]">
                       {guide.protocol.map((item) => (
-                        <div key={item.step} className="p-3.5">
-                          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
+                        <div key={item.step} className="p-4">
+                          <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark)]">
                             {item.step}
                           </p>
-                          <p className="mt-1 text-xs leading-relaxed text-[var(--ink-on-dark-muted)]">
+                          <p className="mt-1.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                             {item.detail}
                           </p>
                         </div>
@@ -117,7 +117,7 @@ export function CareSection({ guides }: CareSectionProps) {
                     </div>
 
                     {guide.footnote && (
-                      <p className="mt-4 font-mono text-[10px] text-[var(--ink-on-dark-faint)]">
+                      <p className="mt-4 font-mono text-xs text-[var(--ink-on-dark-faint)]">
                         Note: {guide.footnote}
                       </p>
                     )}

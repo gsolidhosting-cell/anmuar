@@ -48,8 +48,8 @@
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Layout --- */
-  --nav-height: 60px;
-  --player-height: 68px;
+  --nav-height: 66px;
+  --player-height: 76px;
 }
 
 @theme inline {

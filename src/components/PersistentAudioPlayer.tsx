@@ -186,19 +186,19 @@ export function PersistentAudioPlayer() {
       {/* Main Dock Bar */}
       <div className="mx-auto flex h-[var(--player-height)] max-w-[1440px] items-center justify-between gap-3 px-4 sm:gap-6 sm:px-8">
         {/* Left: Now Playing Info */}
-        <div className="flex min-w-0 flex-1 items-center gap-3 sm:max-w-[340px]">
-          <div className="relative h-10 w-10 shrink-0 overflow-hidden border border-[var(--line-on-dark)] bg-[#141414]">
+        <div className="flex min-w-0 flex-1 items-center gap-3.5 sm:max-w-[360px]">
+          <div className="relative h-11 w-11 shrink-0 overflow-hidden border border-[var(--line-on-dark)] bg-white p-0.5">
             {currentTrack ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={currentTrack.artworkUrl}
                 alt={currentTrack.title}
-                className={`h-full w-full object-cover ${
-                  isPlaying ? "animate-vinyl-spin rounded-full scale-90" : ""
+                className={`h-full w-full object-contain ${
+                  isPlaying ? "animate-vinyl-spin rounded-full scale-95" : ""
                 }`}
               />
             ) : (
-              <div className="flex h-full w-full items-center justify-center">
+              <div className="flex h-full w-full items-center justify-center bg-[#141414]">
                 <span className="h-4 w-4 rounded-full border border-[var(--line-on-dark-strong)]" />
               </div>
             )}
@@ -211,16 +211,16 @@ export function PersistentAudioPlayer() {
                   <span
                     className={`status-dot ${ACCENT_DOT_CLASS[currentTrack.accentColor]}`}
                   />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
                     {currentTrack.catalogRef || "ARCHIVE"}
                   </span>
                   {currentTrack.sourceType === "soundcloud" && (
-                    <span className="hidden items-center gap-1 border border-[var(--accent-emerald)] px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[var(--ink-on-dark)] sm:inline-flex">
+                    <span className="hidden items-center gap-1 border border-[var(--accent-emerald)] px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--ink-on-dark)] sm:inline-flex">
                       {activeEngine === "soundcloud" ? "SC STREAM" : "SC ARCHIVE"}
                     </span>
                   )}
                 </div>
-                <p className="truncate text-xs font-medium tracking-tight text-[var(--ink-on-dark)] sm:text-[13px]">
+                <p className="truncate text-sm font-medium tracking-tight text-[var(--ink-on-dark)]">
                   {currentTrack.title}{" "}
                   <span className="text-[var(--ink-on-dark-muted)]">
                     — {currentTrack.artist}
@@ -233,12 +233,12 @@ export function PersistentAudioPlayer() {
                 onClick={handleQuickStart}
                 className="group text-left"
               >
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]">
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
                   <span className="status-dot bg-[var(--accent-cobalt)]" />
                   <span>ANMUAR AUDIO DECK · READY</span>
                 </div>
-                <p className="truncate text-xs text-[var(--ink-on-dark)] transition group-hover:underline">
-                  Play ANM-052 — Kairo &amp; Sora (Space to toggle)
+                <p className="truncate text-sm text-[var(--ink-on-dark)] transition group-hover:underline">
+                  Play ANM-052 — Kairo &amp; Sora (Space)
                 </p>
               </button>
             )}
@@ -286,7 +286,7 @@ export function PersistentAudioPlayer() {
 
           {/* Scrubber Bar */}
           <div className="hidden w-full items-center gap-2.5 sm:flex">
-            <span className="w-10 text-right font-mono text-[10px] tabular-nums text-[var(--ink-on-dark-muted)]">
+            <span className="w-11 text-right font-mono text-xs tabular-nums text-[var(--ink-on-dark-muted)]">
               {formatDurationSeconds(currentTime)}
             </span>
 
@@ -321,7 +321,7 @@ export function PersistentAudioPlayer() {
               />
             </div>
 
-            <span className="w-10 font-mono text-[10px] tabular-nums text-[var(--ink-on-dark-muted)]">
+            <span className="w-11 font-mono text-xs tabular-nums text-[var(--ink-on-dark-muted)]">
               {formatDurationSeconds(duration)}
             </span>
           </div>
@@ -371,13 +371,13 @@ export function PersistentAudioPlayer() {
             type="button"
             onClick={() => setQueueOpen((prev) => !prev)}
             aria-label="Toggle playback queue"
-            className={`inline-flex items-center gap-1.5 border px-2.5 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] transition ${
+            className={`inline-flex items-center gap-1.5 border px-3 py-2 font-mono text-xs uppercase tracking-[0.14em] transition ${
               queueOpen
                 ? "border-[var(--accent-cobalt)] text-[var(--ink-on-dark)]"
                 : "border-[var(--line-on-dark)] text-[var(--ink-on-dark-muted)] hover:border-[var(--line-on-dark-strong)] hover:text-[var(--ink-on-dark)]"
             }`}
           >
-            <ListMusic className="h-3.5 w-3.5" />
+            <ListMusic className="h-4 w-4" />
             <span className="hidden sm:inline">Queue</span>
             <span>({queue.length})</span>
           </button>

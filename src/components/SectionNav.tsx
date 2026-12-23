@@ -70,19 +70,19 @@ export function SectionNav() {
           <img
             src="/artworks/logo-light.png"
             alt="anmuar"
-            className="h-[19px] w-auto object-contain transition opacity-95 group-hover:opacity-100"
+            className="h-6 w-auto object-contain transition opacity-95 group-hover:opacity-100"
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Primary sections" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary sections" className="hidden items-center gap-8 md:flex">
           {NAV_ITEMS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <Link
                 key={item.id}
                 href={item.href}
-                className={`group relative flex items-center gap-2 py-1 font-mono text-[11px] uppercase tracking-[0.2em] transition ${
+                className={`group relative flex items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.18em] transition ${
                   isActive
                     ? "text-[var(--ink-on-dark)]"
                     : "text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
@@ -104,13 +104,13 @@ export function SectionNav() {
         {/* Right Utility Controls */}
         <div className="flex items-center gap-3">
           {currentTrack && (
-            <span className="hidden items-center gap-2 border border-[var(--line-on-dark)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] xl:inline-flex">
+            <span className="hidden items-center gap-2 border border-[var(--line-on-dark)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.15em] text-[var(--ink-on-dark-muted)] xl:inline-flex">
               <span
                 className={`status-dot ${
                   isPlaying ? "bg-[var(--accent-emerald)] animate-live-dot" : "bg-[var(--ink-on-dark-faint)]"
                 }`}
               />
-              <span className="max-w-[140px] truncate">{currentTrack.catalogRef || "ON AIR"}</span>
+              <span className="max-w-[150px] truncate">{currentTrack.catalogRef || "ON AIR"}</span>
             </span>
           )}
 
@@ -118,9 +118,9 @@ export function SectionNav() {
             type="button"
             onClick={openCart}
             aria-label={`Open vinyl bag, ${itemCount} items`}
-            className="inline-flex items-center gap-2 border border-[var(--line-on-dark-strong)] px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-emerald)]"
+            className="inline-flex items-center gap-2 border border-[var(--line-on-dark-strong)] px-3.5 py-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-emerald)]"
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
+            <ShoppingBag className="h-4 w-4" />
             <span>Bag</span>
             <span className="tabular-nums">({itemCount})</span>
           </button>
@@ -154,10 +154,10 @@ export function SectionNav() {
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-between py-3.5 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark)]"
+                    className="flex items-center justify-between py-4 font-mono text-sm uppercase tracking-[0.2em] text-[var(--ink-on-dark)]"
                   >
                     <span className="flex items-center gap-3">
-                      <span className="text-[10px] text-[var(--ink-on-dark-faint)]">
+                      <span className="text-xs text-[var(--ink-on-dark-faint)]">
                         0{idx + 1}
                       </span>
                       <span>{item.label}</span>

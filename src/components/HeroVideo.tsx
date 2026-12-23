@@ -207,7 +207,7 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
 
       {/* Top Metadata Strip */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between border-b border-[var(--line-on-dark)] px-4 py-4 sm:px-8">
-        <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
+        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)]">
           <span className="status-dot bg-[var(--accent-cobalt)]" />
           <span>Animals · Music · Art</span>
           <span className="hidden text-[var(--ink-on-dark-faint)] sm:inline">/</span>
@@ -220,9 +220,9 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
             type="button"
             onClick={toggleHeroPlayback}
             aria-label={videoPlaying ? "Pause hero film" : "Play hero film"}
-            className="inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] bg-[#0A0A0A]/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] backdrop-blur-sm transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
+            className="inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] bg-[#0A0A0A]/70 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)] backdrop-blur-sm transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
           >
-            {videoPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+            {videoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
             <span className="hidden sm:inline">{videoPlaying ? "Reel On" : "Reel Paused"}</span>
           </button>
 
@@ -231,12 +231,12 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
               type="button"
               onClick={toggleHeroMute}
               aria-label={videoMuted ? "Unmute hero video" : "Mute hero video"}
-              className="inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] bg-[#0A0A0A]/70 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] backdrop-blur-sm transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
+              className="inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] bg-[#0A0A0A]/70 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)] backdrop-blur-sm transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
             >
               {videoMuted ? (
-                <VolumeX className="h-3 w-3" />
+                <VolumeX className="h-3.5 w-3.5" />
               ) : (
-                <Volume2 className="h-3 w-3" />
+                <Volume2 className="h-3.5 w-3.5" />
               )}
               <span className="hidden sm:inline">{videoMuted ? "Muted" : "Sound"}</span>
             </button>
@@ -248,38 +248,38 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
       <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <div className="mb-6 flex items-center gap-4">
+            <div className="mb-7 flex flex-wrap items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/artworks/logo-light.png"
                 alt="anmuar"
-                className="h-8 w-auto object-contain sm:h-10"
+                className="h-10 w-auto object-contain sm:h-12"
               />
               <span className="h-px w-8 bg-[var(--line-on-dark-strong)]" aria-hidden="true" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--ink-on-dark-muted)]">
+              <p className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
                 INDEX 00 / SOUND &amp; ART PLATFORM
               </p>
             </div>
-            <h1 className="max-w-3xl text-4xl font-light leading-[1.04] tracking-[-0.03em] text-[var(--ink-on-dark)] sm:text-6xl lg:text-[72px]">
+            <h1 className="max-w-3xl text-5xl font-light leading-[1.03] tracking-[-0.03em] text-[var(--ink-on-dark)] sm:text-6xl lg:text-[78px]">
               Resonance, stillness, and physical archive.
             </h1>
-            <p className="mt-7 max-w-xl text-sm leading-relaxed text-[var(--ink-on-dark-muted)] sm:text-base">
+            <p className="mt-7 max-w-2xl text-base leading-relaxed text-[var(--ink-on-dark-muted)] sm:text-lg">
               {settings.manifesto}
             </p>
 
             {/* Primary Actions */}
-            <div className="mt-10 flex flex-wrap items-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center gap-3.5">
               <Link
                 href="#records"
-                className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark-strong)] bg-[#0A0A0A]/80 px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
+                className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark-strong)] bg-[#0A0A0A]/80 px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
               >
                 <span>Enter Vinyl Catalogue</span>
-                <ArrowDownRight className="h-3.5 w-3.5" />
+                <ArrowDownRight className="h-4 w-4" />
               </Link>
 
               <Link
                 href="#records-soundcloud"
-                className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark)] px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)] transition hover:border-[var(--accent-emerald)] hover:text-[var(--ink-on-dark)]"
+                className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark)] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)] transition hover:border-[var(--accent-emerald)] hover:text-[var(--ink-on-dark)]"
               >
                 <span className="status-dot bg-[var(--accent-emerald)]" />
                 <span>SoundCloud Archive</span>
@@ -290,8 +290,8 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
           {/* Right Column: Latest Release Quick-Listen Card */}
           {featuredRecord && (
             <div className="lg:col-span-4">
-              <div className="border border-[var(--line-on-dark)] bg-[#0D0D0D]/88 p-5 backdrop-blur-md transition hover:border-[var(--accent-cobalt)]">
-                <div className="mb-4 flex items-center justify-between border-b border-[var(--line-on-dark)] pb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-muted)]">
+              <div className="border border-[var(--line-on-dark)] bg-[#0D0D0D]/90 p-6 backdrop-blur-md transition hover:border-[var(--accent-cobalt)]">
+                <div className="mb-4 flex items-center justify-between border-b border-[var(--line-on-dark)] pb-3 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]">
                   <span className="flex items-center gap-2">
                     <span className="status-dot bg-[var(--accent-ochre)]" />
                     <span>Latest Release</span>
@@ -300,7 +300,7 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
                 </div>
 
                 <div className="flex items-center gap-4">
-                  <div className="h-20 w-20 shrink-0 overflow-hidden border border-[var(--line-on-dark)] bg-white p-1">
+                  <div className="h-24 w-24 shrink-0 overflow-hidden border border-[var(--line-on-dark)] bg-white p-1.5">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={featuredRecord.coverUrl}
@@ -309,32 +309,32 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                    <p className="font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)]">
                       {featuredRecord.formatLabel}
                     </p>
-                    <h2 className="mt-1 truncate text-base font-medium text-[var(--ink-on-dark)]">
+                    <h2 className="mt-1 truncate text-lg font-medium text-[var(--ink-on-dark)]">
                       {featuredRecord.title}
                     </h2>
-                    <p className="truncate text-xs text-[var(--ink-on-dark-muted)]">
+                    <p className="truncate text-sm text-[var(--ink-on-dark-muted)]">
                       {featuredRecord.artist}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line-on-dark)] pt-4">
+                <div className="mt-5 flex items-center justify-between gap-2 border-t border-[var(--line-on-dark)] pt-4">
                   <button
                     type="button"
                     onClick={handlePlayFeatured}
-                    className="inline-flex items-center gap-2 border border-[var(--line-on-dark-strong)] px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
+                    className="inline-flex items-center gap-2 border border-[var(--line-on-dark-strong)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
                   >
                     {isFeaturedPlaying ? (
                       <>
-                        <Pause className="h-3 w-3" />
+                        <Pause className="h-3.5 w-3.5" />
                         <span>Pause Cut</span>
                       </>
                     ) : (
                       <>
-                        <Play className="h-3 w-3" />
+                        <Play className="h-3.5 w-3.5" />
                         <span>Pre-Listen A1</span>
                       </>
                     )}
@@ -342,9 +342,9 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
 
                   <Link
                     href="#records"
-                    className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)] underline-offset-4 transition hover:text-[var(--ink-on-dark)] hover:underline"
+                    className="font-mono text-xs uppercase tracking-[0.15em] text-[var(--ink-on-dark-muted)] underline-offset-4 transition hover:text-[var(--ink-on-dark)] hover:underline"
                   >
-                    Inspect Release →
+                    Inspect →
                   </Link>
                 </div>
               </div>
@@ -369,11 +369,11 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
               className="group flex items-center justify-between px-4 py-3.5 transition hover:bg-[#121212] sm:px-6"
             >
               <div>
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)]">
+                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
                   <span className="text-[var(--ink-on-dark-faint)]">{item.num}</span>
                   <span>{item.label}</span>
                 </div>
-                <p className="mt-0.5 hidden font-mono text-[10px] text-[var(--ink-on-dark-muted)] sm:block">
+                <p className="mt-1 hidden font-mono text-[11px] text-[var(--ink-on-dark-muted)] sm:block">
                   {item.sub}
                 </p>
               </div>

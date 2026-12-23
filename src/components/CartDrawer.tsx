@@ -131,14 +131,14 @@ export function CartDrawer() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <p className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
+                        <p className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.15em] text-[var(--ink-on-light-muted)]">
                           <span className={`status-dot ${ACCENT_DOT_CLASS[item.accentColor]}`} />
                           <span>{item.catalogNumber}</span>
                         </p>
-                        <h3 className="mt-0.5 truncate text-sm font-medium text-[var(--ink-on-light)]">
+                        <h3 className="mt-0.5 truncate text-base font-medium text-[var(--ink-on-light)]">
                           {item.title}
                         </h3>
-                        <p className="text-xs text-[var(--ink-on-light-muted)]">
+                        <p className="text-sm text-[var(--ink-on-light-muted)]">
                           {item.artist} · {item.formatLabel}
                         </p>
                       </div>
@@ -177,7 +177,7 @@ export function CartDrawer() {
                         </button>
                       </div>
 
-                      <span className="font-mono text-xs font-medium tabular-nums">
+                      <span className="font-mono text-sm font-medium tabular-nums">
                         {formatPrice(item.unitPriceCents * item.quantity, item.currency)}
                       </span>
                     </div>
@@ -190,7 +190,7 @@ export function CartDrawer() {
           {/* Shipping Region Estimator */}
           {items.length > 0 && hasPhysicalItems && (
             <div className="mt-6 border-t border-[var(--line-on-light)] pt-5">
-              <p className="mb-2.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-light-muted)]">
+              <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
                 Reinforced Vinyl Mailer Shipping
               </p>
               <div className="space-y-2">
@@ -203,7 +203,7 @@ export function CartDrawer() {
                   return (
                     <label
                       key={opt.id}
-                      className={`flex cursor-pointer items-center justify-between border px-3 py-2.5 text-xs transition ${
+                      className={`flex cursor-pointer items-center justify-between border px-3.5 py-3 text-sm transition ${
                         selected
                           ? "border-[var(--accent-cobalt)] bg-[#ECEAE2]"
                           : "border-[var(--line-on-light)] hover:border-[var(--line-on-light-strong)]"
@@ -221,7 +221,7 @@ export function CartDrawer() {
                           <span className="block font-medium text-[var(--ink-on-light)]">
                             {opt.label}
                           </span>
-                          <span className="font-mono text-[10px] text-[var(--ink-on-light-muted)]">
+                          <span className="font-mono text-xs text-[var(--ink-on-light-muted)]">
                             {opt.eta}
                             {opt.freeOverCents
                               ? ` · Free over ${formatPrice(opt.freeOverCents)}`
@@ -229,7 +229,7 @@ export function CartDrawer() {
                           </span>
                         </span>
                       </span>
-                      <span className="font-mono text-xs tabular-nums">
+                      <span className="font-mono text-sm tabular-nums">
                         {freeUnlocked ? "FREE" : formatPrice(opt.amountCents)}
                       </span>
                     </label>
@@ -243,7 +243,7 @@ export function CartDrawer() {
         {/* Summary & Stripe Checkout Button */}
         {items.length > 0 && (
           <div className="border-t border-[var(--line-on-light)] bg-[#EFECE5] px-6 py-5">
-            <dl className="space-y-2 font-mono text-xs">
+            <dl className="space-y-2 font-mono text-sm">
               <div className="flex justify-between text-[var(--ink-on-light-muted)]">
                 <dt>Subtotal</dt>
                 <dd className="tabular-nums">{formatPrice(subtotalCents)}</dd>
@@ -254,7 +254,7 @@ export function CartDrawer() {
                   {shippingCents === 0 ? "COMPLIMENTARY" : formatPrice(shippingCents)}
                 </dd>
               </div>
-              <div className="flex justify-between border-t border-[var(--line-on-light)] pt-2.5 text-sm font-medium text-[var(--ink-on-light)]">
+              <div className="flex justify-between border-t border-[var(--line-on-light)] pt-2.5 text-base font-medium text-[var(--ink-on-light)]">
                 <dt>Total (EUR)</dt>
                 <dd className="tabular-nums">{formatPrice(totalCents)}</dd>
               </div>
