@@ -199,25 +199,25 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
               aria-hidden="true"
             />
 
-            <div className="animate-logo-marquee items-center">
+            <div className="anmuar-logo-marquee flex-nowrap items-center">
               {[0, 1].map((trackIdx) => (
                 <div
                   key={trackIdx}
                   aria-hidden={trackIdx === 1}
-                  className="flex shrink-0 items-center gap-12 pr-12 sm:gap-20 sm:pr-20"
+                  className="flex shrink-0 flex-nowrap items-center gap-14 pr-14 sm:gap-24 sm:pr-24"
                 >
                   {PARTNER_LOGOS.map((logo) => (
                     <div
                       key={`${trackIdx}-${logo.name}`}
                       title={logo.name}
-                      className="flex shrink-0 items-center justify-center opacity-55 transition duration-300 hover:opacity-100"
+                      className="flex shrink-0 items-center justify-center opacity-60 transition duration-300 hover:opacity-100"
                     >
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={logo.src}
                         alt={trackIdx === 0 ? logo.name : ""}
-                        loading="lazy"
-                        className={`${logo.heightClass} w-auto max-w-[130px] object-contain sm:max-w-[170px]`}
+                        loading="eager"
+                        className={`${logo.heightClass} w-auto max-w-[140px] object-contain sm:max-w-[180px]`}
                       />
                     </div>
                   ))}
