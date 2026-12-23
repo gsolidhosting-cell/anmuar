@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import type { SpaceProject } from "@/types/anmuar";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
@@ -20,6 +20,44 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
   const activeSpace = spaces.find((s) => s.id === selectedId) ?? spaces[0];
   const activeEs =
     locale === "es" && activeSpace ? ES_SPACE_COPY[activeSpace.id] : undefined;
+
+  // 60fps right-to-left single-row logo ticker (zero duplicates, zero CSS cache issues)
+  const marqueeContainerRef = useRef<HTMLDivElement | null>(null);
+  const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
+  const marqueePausedRef = useRef(false);
+
+  useEffect(() => {
+    const container = marqueeContainerRef.current;
+    const track = marqueeTrackRef.current;
+    if (!container || !track) return;
+
+    let rafId = 0;
+    let lastTime = performance.now();
+    // Start centered/visible on load, then glide continuously right-to-left
+    let x = Math.max(0, (container.clientWidth - track.scrollWidth) / 2);
+
+    const step = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (!marqueePausedRef.current) {
+        const speed = window.innerWidth < 640 ? 48 : 64; // px/sec right -> left
+        x -= speed * dt;
+        const trackW = track.scrollWidth;
+        const containerW = container.clientWidth;
+        if (x < -trackW) {
+          x = containerW;
+        }
+        track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, []);
 
   const activeMoodId = activeSpace ? `space-mood-${activeSpace.id}` : "";
   const isMoodPlaying = Boolean(activeMoodId) && currentTrack?.id === activeMoodId && isPlaying;
@@ -182,13 +220,22 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           )}
         </div>
 
-        {/* Authentic Selected Collaborations — Infinite Leftward Monochrome Logo Marquee */}
+        {/* Authentic Selected Collaborations — Single-Row Right-to-Left Carousel (Zero Duplicates) */}
         <div className="mt-20 border-y border-[var(--line-on-dark)] py-16 sm:py-20">
           <p className="mb-12 text-center font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)] sm:mb-14">
             {t.spaces.collaborationsTitle}
           </p>
 
-          <div className="marquee-wrapper relative w-full overflow-hidden py-2">
+          <div
+            ref={marqueeContainerRef}
+            onMouseEnter={() => {
+              marqueePausedRef.current = true;
+            }}
+            onMouseLeave={() => {
+              marqueePausedRef.current = false;
+            }}
+            className="relative w-full overflow-hidden py-3"
+          >
             {/* Soft matte-black edge fades (desktop & mobile) */}
             <div
               className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent sm:w-28"
@@ -199,28 +246,31 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
               aria-hidden="true"
             />
 
-            <div className="anmuar-logo-marquee flex-nowrap items-center">
-              {[0, 1].map((trackIdx) => (
+            <div
+              ref={marqueeTrackRef}
+              style={{
+                display: "flex",
+                flexDirection: "row",
+                flexWrap: "nowrap",
+                alignItems: "center",
+                gap: "clamp(2.75rem, 5vw, 5.5rem)",
+                width: "max-content",
+                willChange: "transform",
+              }}
+            >
+              {PARTNER_LOGOS.map((logo) => (
                 <div
-                  key={trackIdx}
-                  aria-hidden={trackIdx === 1}
-                  className="flex shrink-0 flex-nowrap items-center gap-14 pr-14 sm:gap-24 sm:pr-24"
+                  key={logo.name}
+                  title={logo.name}
+                  className="flex shrink-0 items-center justify-center opacity-60 transition duration-300 hover:opacity-100"
                 >
-                  {PARTNER_LOGOS.map((logo) => (
-                    <div
-                      key={`${trackIdx}-${logo.name}`}
-                      title={logo.name}
-                      className="flex shrink-0 items-center justify-center opacity-60 transition duration-300 hover:opacity-100"
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={logo.src}
-                        alt={trackIdx === 0 ? logo.name : ""}
-                        loading="eager"
-                        className={`${logo.heightClass} w-auto max-w-[140px] object-contain sm:max-w-[180px]`}
-                      />
-                    </div>
-                  ))}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={logo.src}
+                    alt={logo.name}
+                    loading="eager"
+                    className={`${logo.heightClass} w-auto max-w-[140px] object-contain sm:max-w-[180px]`}
+                  />
                 </div>
               ))}
             </div>

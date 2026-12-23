@@ -215,35 +215,6 @@ section[id] {
   animation-play-state: paused;
 }
 
-/* Seamless infinite right-to-left marquee for Selected Collaborations partner logos */
-@keyframes logoMarqueeLeft {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.anmuar-logo-marquee {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: nowrap;
-  width: max-content;
-  animation: logoMarqueeLeft 28s linear infinite !important;
-  will-change: transform;
-}
-
-.marquee-wrapper:hover .anmuar-logo-marquee {
-  animation-play-state: paused !important;
-}
-
-@media (max-width: 640px) {
-  .anmuar-logo-marquee {
-    animation-duration: 18s !important;
-  }
-}
-
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
