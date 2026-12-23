@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import type { SiteSettings, VinylRecord } from "@/types/anmuar";
 import { useAudio } from "@/context/AudioContext";
+import { useLocale } from "@/context/LocaleContext";
 
 interface HeroVideoProps {
   settings: SiteSettings;
@@ -18,6 +19,7 @@ interface HeroVideoProps {
 export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { playTrack, currentTrack, isPlaying } = useAudio();
+  const { t } = useLocale();
 
   const [videoPlaying, setVideoPlaying] = useState(true);
   const [videoMuted, setVideoMuted] = useState(true);
@@ -133,26 +135,26 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
       {/* Top Whisper Bar */}
       <div className="relative z-10 mx-auto flex w-full max-w-[1440px] items-center justify-between px-5 py-6 sm:px-10">
         <p className="font-mono text-xs uppercase tracking-[0.24em] text-[var(--ink-on-dark-muted)]">
-          Animals · Music · Art
+          {t.hero.pillars}
         </p>
 
         <div className="flex items-center gap-5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]">
           <button
             type="button"
             onClick={toggleHeroPlayback}
-            aria-label={videoPlaying ? "Pause hero film" : "Play hero film"}
+            aria-label={videoPlaying ? t.hero.pause : t.hero.play}
             className="transition hover:text-[var(--ink-on-dark)]"
           >
-            [ {videoPlaying ? "Pause" : "Play"} ]
+            [ {videoPlaying ? t.hero.pause : t.hero.play} ]
           </button>
           {hasVideo && (
             <button
               type="button"
               onClick={toggleHeroMute}
-              aria-label={videoMuted ? "Unmute hero video" : "Mute hero video"}
+              aria-label={videoMuted ? t.hero.soundOn : t.hero.soundOff}
               className="transition hover:text-[var(--ink-on-dark)]"
             >
-              [ {videoMuted ? "Sound Off" : "Sound On"} ]
+              [ {videoMuted ? t.hero.soundOff : t.hero.soundOn} ]
             </button>
           )}
         </div>
@@ -163,10 +165,10 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <h1 className="text-4xl font-light leading-[1.06] tracking-[-0.03em] text-[var(--ink-on-dark)] sm:text-6xl lg:text-[68px]">
-              Resonance, stillness, and physical archive.
+              {t.hero.headline}
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-[var(--ink-on-dark-muted)] sm:text-base">
-              Independent electronic label, spatial acoustics, and art platform.
+              {t.hero.subline}
             </p>
           </div>
 
@@ -186,8 +188,8 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
                 />
                 <span>
                   {isFeaturedPlaying
-                    ? `Pause ${featuredRecord.catalogNumber}`
-                    : `Listen ${featuredRecord.catalogNumber}`}
+                    ? `${t.hero.pausePrefix} ${featuredRecord.catalogNumber}`
+                    : `${t.hero.listenPrefix} ${featuredRecord.catalogNumber}`}
                 </span>
               </button>
             )}
@@ -196,7 +198,7 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
               href="#records"
               className="border-b border-[var(--accent-cobalt)] pb-1.5 text-[var(--ink-on-dark)] transition hover:opacity-80"
             >
-              Enter Catalogue ↓
+              {t.hero.enterCatalogue}
             </Link>
           </div>
         </div>

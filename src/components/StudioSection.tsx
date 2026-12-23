@@ -4,7 +4,9 @@ import React from "react";
 import { Pause, Play } from "lucide-react";
 import type { StudioProject } from "@/types/anmuar";
 import { useAudio } from "@/context/AudioContext";
+import { useLocale } from "@/context/LocaleContext";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
+import { ES_STUDIO_COPY } from "@/lib/i18n";
 
 interface StudioSectionProps {
   projects: StudioProject[];
@@ -30,6 +32,7 @@ const STUDIO_PROCESS = [
 
 export function StudioSection({ projects }: StudioSectionProps) {
   const { currentTrack, isPlaying, playTrack } = useAudio();
+  const { locale, t } = useLocale();
 
   const handlePlayExcerpt = (project: StudioProject) => {
     if (!project.audioExcerpt) return;
@@ -57,20 +60,20 @@ export function StudioSection({ projects }: StudioSectionProps) {
           <div className="lg:col-span-7">
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
               <span className="status-dot bg-[var(--accent-ochre)]" />
-              <span>Studio</span>
+              <span>{t.studio.eyebrow}</span>
             </p>
             <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl">
-              Coherence over noise.
+              {t.studio.headline}
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
-            Sonic direction, auditory identities, original film scores, and spatial sound design for cultural institutions.
+            {t.studio.intro}
           </p>
         </div>
 
         {/* Minimal Hairline Process Triad */}
         <div className="mb-16 grid grid-cols-1 gap-8 border-y border-[var(--line-on-dark)] py-8 md:grid-cols-3">
-          {STUDIO_PROCESS.map((phase) => (
+          {t.studio.process.map((phase) => (
             <div key={phase.step}>
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-dark-faint)]">
                 {phase.step}
@@ -90,6 +93,7 @@ export function StudioSection({ projects }: StudioSectionProps) {
           {projects.map((project) => {
             const excerptId = `studio-${project.id}`;
             const active = currentTrack?.id === excerptId && isPlaying;
+            const esCopy = locale === "es" ? ES_STUDIO_COPY[project.id] : undefined;
 
             return (
               <article key={project.id} className="group flex flex-col">
@@ -97,7 +101,7 @@ export function StudioSection({ projects }: StudioSectionProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={project.imageUrl}
-                    alt={`${project.code} ${project.title}`}
+                    alt={`${project.code} ${esCopy?.title || project.title}`}
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
@@ -108,21 +112,21 @@ export function StudioSection({ projects }: StudioSectionProps) {
                     <span className={`status-dot ${ACCENT_DOT_CLASS[project.accentColor]}`} />
                     <span>{project.code}</span>
                     <span className="text-[var(--ink-on-dark-faint)]">·</span>
-                    <span>{project.discipline}</span>
+                    <span>{esCopy?.discipline || project.discipline}</span>
                   </span>
                   <span>{project.year}</span>
                 </div>
 
                 <h3 className="mt-2 text-2xl font-light tracking-tight text-[var(--ink-on-dark)]">
-                  {project.title}
+                  {esCopy?.title || project.title}
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--ink-on-dark-muted)]">
-                  {project.summary}
+                  {esCopy?.summary || project.summary}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-on-dark)] pt-4">
                   <p className="font-mono text-xs text-[var(--ink-on-dark-faint)]">
-                    {project.deliverables.join(" · ")}
+                    {(esCopy?.deliverables || project.deliverables).join(" · ")}
                   </p>
 
                   {project.audioExcerpt && (
@@ -132,7 +136,7 @@ export function StudioSection({ projects }: StudioSectionProps) {
                       className="inline-flex shrink-0 items-center gap-2 border-b border-[var(--accent-cobalt)] pb-0.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:opacity-75"
                     >
                       {active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                      <span>{active ? "Pause Study" : "Listen Study"}</span>
+                      <span>{active ? t.studio.pauseStudy : t.studio.listenStudy}</span>
                     </button>
                   )}
                 </div>

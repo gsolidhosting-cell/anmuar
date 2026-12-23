@@ -4,12 +4,15 @@ import React, { useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import type { CareGuide } from "@/types/anmuar";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
+import { useLocale } from "@/context/LocaleContext";
+import { ES_CARE_COPY } from "@/lib/i18n";
 
 interface CareSectionProps {
   guides: CareGuide[];
 }
 
 export function CareSection({ guides }: CareSectionProps) {
+  const { locale, t } = useLocale();
   const [expandedId, setExpandedId] = useState<string>(guides[0]?.id ?? "");
 
   return (
@@ -23,14 +26,14 @@ export function CareSection({ guides }: CareSectionProps) {
           <div className="lg:col-span-7">
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
               <span className="status-dot bg-[var(--accent-emerald)]" />
-              <span>Care</span>
+              <span>{t.care.eyebrow}</span>
             </p>
             <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl">
-              Preserving matter, sound, and living ecosystems.
+              {t.care.headline}
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
-            Practical archival guides for vinyl preservation and conscious listening—paired with ANMUAR’s ongoing commitment to animal sanctuaries.
+            {t.care.intro}
           </p>
         </div>
 
@@ -38,6 +41,14 @@ export function CareSection({ guides }: CareSectionProps) {
         <div className="divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)]">
           {guides.map((guide) => {
             const isExpanded = expandedId === guide.id;
+            const esCopy = locale === "es" ? ES_CARE_COPY[guide.id] : undefined;
+            const categoryLabel = esCopy?.categoryLabel || guide.categoryLabel;
+            const title = esCopy?.title || guide.title;
+            const summary = esCopy?.summary || guide.summary;
+            const principles = esCopy?.principles || guide.principles;
+            const protocol = esCopy?.protocol || guide.protocol;
+            const footnote = esCopy?.footnote ?? guide.footnote;
+
             return (
               <article key={guide.id}>
                 <button
@@ -51,10 +62,10 @@ export function CareSection({ guides }: CareSectionProps) {
                       <span className={`status-dot ${ACCENT_DOT_CLASS[guide.accentColor]}`} />
                       <span>{guide.code}</span>
                       <span className="text-[var(--ink-on-dark-faint)]">/</span>
-                      <span>{guide.categoryLabel}</span>
+                      <span>{categoryLabel}</span>
                     </div>
                     <h3 className="text-xl font-light tracking-tight text-[var(--ink-on-dark)] transition group-hover:opacity-80 sm:col-span-7 sm:text-2xl">
-                      {guide.title}
+                      {title}
                     </h3>
                     <span className="hidden text-right font-mono text-xs text-[var(--ink-on-dark-faint)] sm:col-span-1 sm:block">
                       {guide.readingTime}
@@ -70,10 +81,10 @@ export function CareSection({ guides }: CareSectionProps) {
                   <div className="grid gap-10 pb-10 pt-2 lg:grid-cols-12">
                     <div className="space-y-5 lg:col-span-5 lg:col-start-1">
                       <p className="text-[15px] leading-relaxed text-[var(--ink-on-dark)]">
-                        {guide.summary}
+                        {summary}
                       </p>
                       <ul className="space-y-2.5">
-                        {guide.principles.map((p) => (
+                        {principles.map((p) => (
                           <li
                             key={p}
                             className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]"
@@ -88,7 +99,7 @@ export function CareSection({ guides }: CareSectionProps) {
                     </div>
 
                     <div className="space-y-5 lg:col-span-6 lg:col-start-7">
-                      {guide.protocol.map((item) => (
+                      {protocol.map((item) => (
                         <div
                           key={item.step}
                           className="border-t border-[var(--line-on-dark)] pt-4 first:border-t-0 first:pt-0"
@@ -102,9 +113,9 @@ export function CareSection({ guides }: CareSectionProps) {
                         </div>
                       ))}
 
-                      {guide.footnote && (
+                      {footnote && (
                         <p className="pt-2 font-mono text-xs text-[var(--ink-on-dark-faint)]">
-                          {guide.footnote}
+                          {footnote}
                         </p>
                       )}
                     </div>

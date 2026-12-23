@@ -5,8 +5,10 @@ import { Pause, Play } from "lucide-react";
 import type { InventoryStatus, RecordFormat, VinylRecord } from "@/types/anmuar";
 import { useAudio } from "@/context/AudioContext";
 import { useCart } from "@/context/CartContext";
+import { useLocale } from "@/context/LocaleContext";
 import { getStatusMeta } from "@/lib/accents";
 import { formatPrice } from "@/lib/format";
+import { ES_RECORD_COPY } from "@/lib/i18n";
 
 interface RecordGridProps {
   records: VinylRecord[];
@@ -30,9 +32,25 @@ const STATUS_FILTERS: Array<{ value: "all" | InventoryStatus; label: string; dot
 export function RecordGrid({ records }: RecordGridProps) {
   const { currentTrack, isPlaying, playTrack } = useAudio();
   const { addRecord, openRecordDrawer } = useCart();
+  const { locale, t } = useLocale();
 
   const [formatFilter, setFormatFilter] = useState<"all" | RecordFormat>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | InventoryStatus>("all");
+
+  const formatFilters: Array<{ value: "all" | RecordFormat; label: string }> = [
+    { value: "all", label: t.records.filterAll },
+    { value: "LP", label: "LP" },
+    { value: '12"', label: '12"' },
+    { value: "limited", label: t.records.filterLimited },
+    { value: "digital", label: t.records.filterDigital },
+  ];
+
+  const statusFilters: Array<{ value: "all" | InventoryStatus; label: string; dot?: string }> = [
+    { value: "all", label: t.records.statusAll },
+    { value: "in_stock", label: t.records.statusInStock, dot: "bg-[var(--accent-emerald)]" },
+    { value: "preorder", label: t.records.statusPreorder, dot: "bg-[var(--accent-ochre)]" },
+    { value: "sold_out", label: t.records.statusSoldOut, dot: "bg-[var(--accent-crimson)]" },
+  ];
 
   const filtered = useMemo(() => {
     return records.filter((rec) => {
@@ -64,7 +82,7 @@ export function RecordGrid({ records }: RecordGridProps) {
       {/* Minimalist Plain-Text Filter Strip */}
       <div className="mb-12 flex flex-col gap-4 border-b border-[var(--line-on-light)] pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-wrap items-center gap-6">
-          {FORMAT_FILTERS.map((f) => {
+          {formatFilters.map((f) => {
             const active = formatFilter === f.value;
             return (
               <button
@@ -84,7 +102,7 @@ export function RecordGrid({ records }: RecordGridProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-5">
-          {STATUS_FILTERS.map((s) => {
+          {statusFilters.map((s) => {
             const active = statusFilter === s.value;
             return (
               <button
@@ -108,7 +126,7 @@ export function RecordGrid({ records }: RecordGridProps) {
       {/* Borderless Gallery Catalogue Grid */}
       {filtered.length === 0 ? (
         <div className="border-y border-[var(--line-on-light)] py-16 text-center font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-light-muted)]">
-          No releases match the selected filters.
+          {t.records.emptyFilter}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
@@ -185,7 +203,9 @@ export function RecordGrid({ records }: RecordGridProps) {
                       {record.title}
                     </button>
                     <p className="mt-0.5 font-mono text-xs text-[var(--ink-on-light-faint)]">
-                      {record.formatLabel}
+                      {locale === "es"
+                        ? ES_RECORD_COPY[record.id]?.formatLabel || record.formatLabel
+                        : record.formatLabel}
                     </p>
                   </div>
 
@@ -206,17 +226,21 @@ export function RecordGrid({ records }: RecordGridProps) {
                         onClick={() => openRecordDrawer(record)}
                         className="text-[var(--ink-on-light-muted)] transition hover:text-[var(--ink-on-light)]"
                       >
-                        Tracklist
+                        {t.records.tracklist}
                       </button>
                       {isSoldOut ? (
-                        <span className="text-[var(--ink-on-light-faint)]">Sold Out</span>
+                        <span className="text-[var(--ink-on-light-faint)]">
+                          {t.records.soldOut}
+                        </span>
                       ) : (
                         <button
                           type="button"
                           onClick={() => addRecord(record)}
                           className="border-b border-[var(--ink-on-light)] pb-0.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-emerald)]"
                         >
-                          {record.inventory.status === "preorder" ? "Preorder" : "+ Bag"}
+                          {record.inventory.status === "preorder"
+                            ? t.records.preorder
+                            : t.records.addBag}
                         </button>
                       )}
                     </div>

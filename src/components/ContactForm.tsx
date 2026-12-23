@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 import type { SiteSettings } from "@/types/anmuar";
+import { useLocale } from "@/context/LocaleContext";
 
 interface ContactFormProps {
   settings: SiteSettings;
@@ -18,6 +19,7 @@ const CHANNELS = [
 ] as const;
 
 export function ContactForm({ settings }: ContactFormProps) {
+  const { t } = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [inquiryType, setInquiryType] = useState<string>("booking");
@@ -62,7 +64,7 @@ export function ContactForm({ settings }: ContactFormProps) {
       if (!res.ok) {
         setStatus({
           type: "error",
-          text: data.error || "Please verify the form fields and try again.",
+          text: data.error || t.contact.errorFallback,
           fieldErrors: data.fieldErrors,
         });
         return;
@@ -70,7 +72,7 @@ export function ContactForm({ settings }: ContactFormProps) {
 
       setStatus({
         type: "success",
-        text: data.message || "Message received by ANMUAR Desk.",
+        text: data.message || t.contact.successFallback,
       });
       setName("");
       setEmail("");
@@ -79,7 +81,7 @@ export function ContactForm({ settings }: ContactFormProps) {
     } catch {
       setStatus({
         type: "error",
-        text: "Network error sending message. Please reach us directly via email.",
+        text: t.contact.networkError,
       });
     } finally {
       setSubmitting(false);
@@ -98,20 +100,20 @@ export function ContactForm({ settings }: ContactFormProps) {
             <div>
               <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
                 <span className="status-dot bg-[var(--accent-crimson)]" />
-                <span>05 / #CONTACT — DIRECT DESK</span>
+                <span>{t.contact.eyebrow}</span>
               </p>
               <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl lg:text-[54px]">
-                Dialogue, booking &amp; collaborations.
+                {t.contact.headline}
               </h2>
               <p className="mt-5 text-base leading-relaxed text-[var(--ink-on-dark-muted)]">
-                For international DJ bookings, spatial sound commissions, vinyl wholesale inquiries, promo submissions, or animal sanctuary collaborations.
+                {t.contact.intro}
               </p>
 
               {/* Direct Channels */}
               <dl className="mt-8 divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)] font-mono text-sm">
                 <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    General &amp; Label
+                    {t.contact.generalLabel}
                   </dt>
                   <dd>
                     <a
@@ -124,7 +126,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    Booking &amp; Curation
+                    {t.contact.bookingLabel}
                   </dt>
                   <dd>
                     <a
@@ -137,7 +139,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    Press &amp; Stockists
+                    {t.contact.pressLabel}
                   </dt>
                   <dd>
                     <a
@@ -150,7 +152,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                 </div>
                 <div className="flex flex-wrap items-center justify-between gap-2 py-4">
                   <dt className="text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    Coordinates
+                    {t.contact.coordsLabel}
                   </dt>
                   <dd className="text-[var(--ink-on-dark-muted)]">{settings.location}</dd>
                 </div>
@@ -204,7 +206,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     htmlFor="contact-name"
                     className="block font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]"
                   >
-                    Name / Collective *
+                    {t.contact.nameLabel}
                   </label>
                   <input
                     id="contact-name"
@@ -212,7 +214,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="Elena Vance / Sala Nua"
+                    placeholder={t.contact.namePlaceholder}
                     className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                   {status.fieldErrors?.name?.[0] && (
@@ -227,7 +229,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     htmlFor="contact-email"
                     className="block font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]"
                   >
-                    Email Address *
+                    {t.contact.emailLabel}
                   </label>
                   <input
                     id="contact-email"
@@ -235,7 +237,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="you@studio.com"
+                    placeholder={t.contact.emailPlaceholder}
                     className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                   {status.fieldErrors?.email?.[0] && (
@@ -252,7 +254,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     htmlFor="contact-channel"
                     className="block font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]"
                   >
-                    Department
+                    {t.contact.deptLabel}
                   </label>
                   <select
                     id="contact-channel"
@@ -260,7 +262,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     onChange={(e) => setInquiryType(e.target.value)}
                     className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-[#080808] px-0 py-3 font-mono text-sm text-[var(--ink-on-dark)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   >
-                    {CHANNELS.map((ch) => (
+                    {t.contact.channels.map((ch) => (
                       <option key={ch.value} value={ch.value}>
                         {ch.label}
                       </option>
@@ -273,7 +275,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     htmlFor="contact-subject"
                     className="block font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]"
                   >
-                    Subject *
+                    {t.contact.subjectLabel}
                   </label>
                   <input
                     id="contact-subject"
@@ -281,7 +283,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     required
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    placeholder="Autumn Listening Room Commission"
+                    placeholder={t.contact.subjectPlaceholder}
                     className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                   {status.fieldErrors?.subject?.[0] && (
@@ -297,7 +299,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                   htmlFor="contact-message"
                   className="block font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)]"
                 >
-                  Message *
+                  {t.contact.messageLabel}
                 </label>
                 <textarea
                   id="contact-message"
@@ -305,7 +307,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                   required
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Share venue context, dates, links, or project brief..."
+                  placeholder={t.contact.messagePlaceholder}
                   className="mt-2 w-full resize-y border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                 />
                 {status.fieldErrors?.message?.[0] && (
@@ -337,7 +339,7 @@ export function ContactForm({ settings }: ContactFormProps) {
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <p className="font-mono text-xs text-[var(--ink-on-dark-faint)]">
-                  Encrypted transmission · Stored via Supabase Service Desk.
+                  {t.contact.encryptedNote}
                 </p>
                 <button
                   type="submit"
@@ -345,7 +347,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                   className="inline-flex items-center justify-center gap-2 border border-[var(--line-on-dark-strong)] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-emerald)] disabled:opacity-50"
                 >
                   <Send className="h-4 w-4" />
-                  <span>{submitting ? "Transmitting..." : "Send Dispatch"}</span>
+                  <span>{submitting ? t.contact.sending : t.contact.sendCta}</span>
                 </button>
               </div>
             </form>
@@ -378,7 +380,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                 #care
               </a>
               <a href="/studio-cms" className="hover:text-[var(--ink-on-dark)]">
-                Editorial CMS
+                {t.contact.cmsLink}
               </a>
             </div>
           </div>

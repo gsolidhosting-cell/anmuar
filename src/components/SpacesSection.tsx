@@ -3,14 +3,19 @@
 import React, { useState } from "react";
 import type { SpaceProject } from "@/types/anmuar";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
+import { useLocale } from "@/context/LocaleContext";
+import { ES_SPACE_COPY } from "@/lib/i18n";
 
 interface SpacesSectionProps {
   spaces: SpaceProject[];
 }
 
 export function SpacesSection({ spaces }: SpacesSectionProps) {
+  const { locale, t } = useLocale();
   const [selectedId, setSelectedId] = useState<string>(spaces[0]?.id ?? "");
   const activeSpace = spaces.find((s) => s.id === selectedId) ?? spaces[0];
+  const activeEs =
+    locale === "es" && activeSpace ? ES_SPACE_COPY[activeSpace.id] : undefined;
 
   return (
     <section
@@ -23,14 +28,14 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           <div className="lg:col-span-7">
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
               <span className="status-dot bg-[var(--accent-magenta)]" />
-              <span>Spaces</span>
+              <span>{t.spaces.eyebrow}</span>
             </p>
             <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl">
-              Sound as architecture.
+              {t.spaces.headline}
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
-            Tailored acoustic curation, listening rooms, and multi-channel sound installations for cultural houses and hospitality venues.
+            {t.spaces.intro}
           </p>
         </div>
 
@@ -63,7 +68,9 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                       {space.code}
                     </span>
                     <span className="truncate text-lg font-light tracking-tight">
-                      {space.title}
+                      {locale === "es"
+                        ? ES_SPACE_COPY[space.id]?.title || space.title
+                        : space.title}
                     </span>
                   </div>
                   <div className="hidden shrink-0 items-center gap-5 font-mono text-xs text-[var(--ink-on-dark-faint)] sm:flex">
@@ -95,17 +102,17 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                   </span>
                 </div>
                 <p className="text-[15px] leading-relaxed text-[var(--ink-on-dark)]">
-                  {activeSpace.summary}
+                  {activeEs?.summary || activeSpace.summary}
                 </p>
                 <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
-                  {activeSpace.curatorialNotes}
+                  {activeEs?.curatorialNotes || activeSpace.curatorialNotes}
                 </p>
               </div>
 
               <dl className="grid grid-cols-2 gap-x-8 gap-y-4 border-t border-[var(--line-on-dark)] pt-5 font-mono text-xs">
                 <div>
                   <dt className="uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    System
+                    {t.spaces.specSystem}
                   </dt>
                   <dd className="mt-1 text-[var(--ink-on-dark)]">
                     {activeSpace.specs.acousticSystem}
@@ -113,7 +120,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                 </div>
                 <div>
                   <dt className="uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    Array
+                    {t.spaces.specArray}
                   </dt>
                   <dd className="mt-1 text-[var(--ink-on-dark)]">
                     {activeSpace.specs.channels}
@@ -121,7 +128,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                 </div>
                 <div>
                   <dt className="uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    Cycle
+                    {t.spaces.specCycle}
                   </dt>
                   <dd className="mt-1 text-[var(--ink-on-dark)]">
                     {activeSpace.specs.programCycle}
@@ -129,7 +136,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                 </div>
                 <div>
                   <dt className="uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
-                    Envelope
+                    {t.spaces.specEnvelope}
                   </dt>
                   <dd className="mt-1 text-[var(--ink-on-dark)]">
                     {activeSpace.specs.surfaceArea}

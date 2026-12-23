@@ -3,10 +3,12 @@
 import React, { useEffect, useState } from "react";
 import { ArrowRight, Minus, Plus, Trash2, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useLocale } from "@/context/LocaleContext";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
 import { formatPrice, SHIPPING_OPTIONS } from "@/lib/format";
 
 export function CartDrawer() {
+  const { t } = useLocale();
   const {
     items,
     isOpen,
@@ -96,7 +98,9 @@ export function CartDrawer() {
         <div className="flex shrink-0 items-center justify-between border-b border-[var(--line-on-light)] px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em]">
             <span className="status-dot bg-[var(--accent-emerald)]" />
-            <span>Vinyl Bag ({items.reduce((a, b) => a + b.quantity, 0)})</span>
+            <span>
+              {t.cart.title} ({items.reduce((a, b) => a + b.quantity, 0)})
+            </span>
           </div>
           <button
             type="button"
@@ -114,10 +118,10 @@ export function CartDrawer() {
             <div className="flex h-full flex-col items-center justify-center text-center">
               <span className="mb-4 h-10 w-10 rounded-full border border-[var(--line-on-light-strong)]" />
               <p className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-light)]">
-                Your archival bag is empty
+                {t.cart.emptyTitle}
               </p>
               <p className="mt-2 max-w-xs text-xs text-[var(--ink-on-light-muted)]">
-                Explore the ANMUAR vinyl catalogue to add 180g pressings, limited editions, or lossless digital releases.
+                {t.cart.emptyDesc}
               </p>
             </div>
           ) : (
@@ -196,7 +200,7 @@ export function CartDrawer() {
           {items.length > 0 && hasPhysicalItems && (
             <div className="mt-6 border-t border-[var(--line-on-light)] pt-5">
               <p className="mb-3 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
-                Reinforced Vinyl Mailer Shipping
+                {t.cart.shippingHeading}
               </p>
               <div className="space-y-2">
                 {SHIPPING_OPTIONS.map((opt) => {
@@ -204,6 +208,7 @@ export function CartDrawer() {
                   const freeUnlocked =
                     typeof opt.freeOverCents === "number" &&
                     subtotalCents >= opt.freeOverCents;
+                  const localizedOpt = t.cart.shippingLabels[opt.id];
 
                   return (
                     <label
@@ -224,18 +229,18 @@ export function CartDrawer() {
                         />
                         <span className="min-w-0">
                           <span className="block font-medium leading-snug text-[var(--ink-on-light)]">
-                            {opt.label}
+                            {localizedOpt?.label || opt.label}
                           </span>
                           <span className="block font-mono text-[11px] text-[var(--ink-on-light-muted)] sm:text-xs">
-                            {opt.eta}
+                            {localizedOpt?.eta || opt.eta}
                             {opt.freeOverCents
-                              ? ` · Free over ${formatPrice(opt.freeOverCents)}`
+                              ? ` · ${t.cart.freeOver} ${formatPrice(opt.freeOverCents)}`
                               : ""}
                           </span>
                         </span>
                       </span>
                       <span className="shrink-0 font-mono text-xs tabular-nums sm:text-sm">
-                        {freeUnlocked ? "FREE" : formatPrice(opt.amountCents)}
+                        {freeUnlocked ? t.cart.free : formatPrice(opt.amountCents)}
                       </span>
                     </label>
                   );
@@ -250,17 +255,19 @@ export function CartDrawer() {
           <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#EFECE5] px-4 pt-4 pb-[calc(1.25rem+env(safe-area-inset-bottom))] sm:px-6 sm:pt-5">
             <dl className="space-y-2 font-mono text-sm">
               <div className="flex justify-between text-[var(--ink-on-light-muted)]">
-                <dt>Subtotal</dt>
+                <dt>{t.cart.subtotal}</dt>
                 <dd className="tabular-nums">{formatPrice(subtotalCents)}</dd>
               </div>
               <div className="flex justify-between text-[var(--ink-on-light-muted)]">
-                <dt>{hasPhysicalItems ? "Estimated Shipping" : "Digital Delivery"}</dt>
+                <dt>
+                  {hasPhysicalItems ? t.cart.estimatedShipping : t.cart.digitalDelivery}
+                </dt>
                 <dd className="tabular-nums">
-                  {shippingCents === 0 ? "COMPLIMENTARY" : formatPrice(shippingCents)}
+                  {shippingCents === 0 ? t.cart.complimentary : formatPrice(shippingCents)}
                 </dd>
               </div>
               <div className="flex justify-between border-t border-[var(--line-on-light)] pt-2.5 text-base font-medium text-[var(--ink-on-light)]">
-                <dt>Total (EUR)</dt>
+                <dt>{t.cart.total}</dt>
                 <dd className="tabular-nums">{formatPrice(totalCents)}</dd>
               </div>
             </dl>
@@ -278,12 +285,12 @@ export function CartDrawer() {
               onClick={handleCheckout}
               className="mt-4 flex w-full items-center justify-center gap-2 border border-[#0A0A0A] bg-[#0A0A0A] py-3.5 font-mono text-xs uppercase tracking-[0.2em] text-[#F4F3EF] transition hover:border-[var(--accent-emerald)] disabled:opacity-50"
             >
-              <span>{checkingOut ? "Verifying Inventory..." : "Proceed to Stripe Checkout"}</span>
+              <span>{checkingOut ? t.cart.verifying : t.cart.checkoutCta}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
 
             <p className="mt-2.5 text-center font-mono text-[10px] text-[var(--ink-on-light-faint)]">
-              Stock &amp; pricing verified atomically server-side via Supabase + Stripe.
+              {t.cart.footerNote}
             </p>
           </div>
         )}

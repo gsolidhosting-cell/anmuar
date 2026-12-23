@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import type { SoundCloudFeedItem, VinylRecord } from "@/types/anmuar";
 import { RecordGrid } from "@/components/RecordGrid";
 import { SoundCloudArchive } from "@/components/SoundCloudArchive";
+import { useLocale } from "@/context/LocaleContext";
 
 interface RecordsSectionProps {
   records: VinylRecord[];
@@ -16,6 +17,7 @@ export function RecordsSection({
   initialSoundCloudItems,
   soundcloudProfileUrl,
 }: RecordsSectionProps) {
+  const { t } = useLocale();
   const [activeTab, setActiveTab] = useState<"catalogue" | "soundcloud">("catalogue");
 
   useEffect(() => {
@@ -40,10 +42,10 @@ export function RecordsSection({
           <div>
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-light-muted)]">
               <span className="status-dot bg-[var(--accent-cobalt)]" />
-              <span>Records</span>
+              <span>{t.records.eyebrow}</span>
             </p>
             <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-light)] sm:text-5xl">
-              {activeTab === "catalogue" ? "Vinyl Catalogue" : "SoundCloud Archive"}
+              {activeTab === "catalogue" ? t.records.catalogueTitle : t.records.soundcloudTitle}
             </h2>
           </div>
 
@@ -63,7 +65,7 @@ export function RecordsSection({
                   : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
               }`}
             >
-              Vinyl Catalogue ({records.length})
+              {t.records.tabCatalogue} ({records.length})
             </button>
 
             <button
@@ -78,7 +80,7 @@ export function RecordsSection({
               }`}
             >
               <span className="status-dot bg-[var(--accent-emerald)]" />
-              <span>SoundCloud Archive ({initialSoundCloudItems.length})</span>
+              <span>{t.records.tabSoundcloud} ({initialSoundCloudItems.length})</span>
             </button>
           </div>
         </div>

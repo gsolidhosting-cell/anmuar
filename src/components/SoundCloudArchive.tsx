@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
 import type { SoundCloudFeedItem } from "@/types/anmuar";
 import { useAudio } from "@/context/AudioContext";
+import { useLocale } from "@/context/LocaleContext";
 import { formatArchivalDate, formatDurationMs } from "@/lib/format";
 
 interface SoundCloudArchiveProps {
@@ -16,6 +17,7 @@ export function SoundCloudArchive({
   profileUrl,
 }: SoundCloudArchiveProps) {
   const { currentTrack, isPlaying, currentTime, duration, playTrack } = useAudio();
+  const { t } = useLocale();
   const [items, setItems] = useState<SoundCloudFeedItem[]>(initialItems);
   const [feedSource, setFeedSource] = useState<"live" | "curated_fallback">("curated_fallback");
 
@@ -73,14 +75,16 @@ export function SoundCloudArchive({
         <div className="flex items-center gap-3">
           <span className="status-dot bg-[var(--accent-emerald)]" />
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light)]">
-            SoundCloud Archive — Mixes, Live Sets &amp; Podcasts
+            {t.soundcloud.heading}
           </p>
         </div>
 
         <div className="flex items-center gap-4 font-mono text-xs uppercase tracking-[0.15em] text-[var(--ink-on-light-muted)]">
           <span className="inline-flex items-center gap-1.5">
             <span className="status-dot bg-[var(--accent-emerald)]" />
-            <span>{feedSource === "live" ? "Synced Live" : "Archival Index"}</span>
+            <span>
+              {feedSource === "live" ? t.soundcloud.syncedLive : t.soundcloud.archivalIndex}
+            </span>
           </span>
           <a
             href={profileUrl}
@@ -88,7 +92,7 @@ export function SoundCloudArchive({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 border border-[var(--line-on-light)] px-3 py-1.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-emerald)]"
           >
-            <span>SoundCloud Profile</span>
+            <span>{t.soundcloud.profile}</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
@@ -206,12 +210,12 @@ export function SoundCloudArchive({
                     {activePlaying ? (
                       <>
                         <Pause className="h-3.5 w-3.5" />
-                        <span>[ PAUSE ]</span>
+                        <span>{t.soundcloud.pauseMix}</span>
                       </>
                     ) : (
                       <>
                         <Play className="h-3.5 w-3.5" />
-                        <span>[ PLAY MIX ]</span>
+                        <span>{t.soundcloud.playMix}</span>
                       </>
                     )}
                   </button>

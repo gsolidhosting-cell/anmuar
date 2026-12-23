@@ -5,21 +5,14 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAudio } from "@/context/AudioContext";
-
-const NAV_ITEMS = [
-  { id: "records", label: "Records", href: "/#records" },
-  { id: "spaces", label: "Spaces", href: "/#spaces" },
-  { id: "studio", label: "Studio", href: "/#studio" },
-  { id: "care", label: "Care", href: "/#care" },
-  { id: "contact", label: "Contact", href: "/#contact" },
-] as const;
+import { useLocale } from "@/context/LocaleContext";
 
 function SocialIcons({ className = "" }: { className?: string }) {
   const iconClass =
-    "text-[var(--ink-on-dark-muted)] opacity-60 transition duration-200 hover:text-[var(--ink-on-dark)] hover:opacity-100";
+    "text-[var(--ink-on-dark-muted)] opacity-70 transition duration-200 hover:text-[var(--ink-on-dark)] hover:opacity-100";
 
   return (
-    <div className={`flex items-center gap-3.5 ${className}`} aria-label="Social links">
+    <div className={`flex items-center gap-4 ${className}`} aria-label="Social links">
       {/* SoundCloud */}
       <a
         href="https://soundcloud.com/anmuar-records"
@@ -29,7 +22,7 @@ function SocialIcons({ className = "" }: { className?: string }) {
         title="SoundCloud"
         className={iconClass}
       >
-        <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M3 15v-2" />
           <path d="M6 16v-5" />
           <path d="M9 16V9" />
@@ -46,10 +39,10 @@ function SocialIcons({ className = "" }: { className?: string }) {
         title="Instagram"
         className={iconClass}
       >
-        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="18" height="18" rx="5" />
           <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="0.7" fill="currentColor" stroke="none" />
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
         </svg>
       </a>
 
@@ -62,7 +55,7 @@ function SocialIcons({ className = "" }: { className?: string }) {
         title="Bandcamp"
         className={iconClass}
       >
-        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" aria-hidden="true">
           <polygon points="3,17 9.5,7 21,7 14.5,17" />
         </svg>
       </a>
@@ -76,7 +69,7 @@ function SocialIcons({ className = "" }: { className?: string }) {
         title="Discogs"
         className={iconClass}
       >
-        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <circle cx="12" cy="12" r="2.2" />
           <path d="M12 6a6 6 0 0 1 5.2 3" />
@@ -89,9 +82,18 @@ function SocialIcons({ className = "" }: { className?: string }) {
 export function SectionNav() {
   const { itemCount, openCart } = useCart();
   const { isPlaying } = useAudio();
+  const { locale, setLocale, t } = useLocale();
   const [activeSection, setActiveSection] = useState<string>("hero");
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { id: "records", label: t.nav.records, href: "/#records" },
+    { id: "spaces", label: t.nav.spaces, href: "/#spaces" },
+    { id: "studio", label: t.nav.studio, href: "/#studio" },
+    { id: "care", label: t.nav.care, href: "/#care" },
+    { id: "contact", label: t.nav.contact, href: "/#contact" },
+  ] as const;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -101,7 +103,7 @@ export function SectionNav() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ["hero", ...NAV_ITEMS.map((n) => n.id)];
+    const sectionIds = ["hero", "records", "spaces", "studio", "care", "contact"];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => Boolean(el));
@@ -155,8 +157,8 @@ export function SectionNav() {
         </Link>
 
         {/* Minimalist Desktop Navigation */}
-        <nav aria-label="Primary sections" className="hidden items-center gap-9 md:flex">
-          {NAV_ITEMS.map((item) => {
+        <nav aria-label="Primary sections" className="hidden items-center gap-8 md:flex">
+          {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <Link
@@ -181,8 +183,8 @@ export function SectionNav() {
           })}
         </nav>
 
-        {/* Minimalist Social Icons + Bag & Mobile Trigger */}
-        <div className="flex items-center gap-5">
+        {/* Social Icons + ES/EN Switcher + Bag & Mobile Trigger */}
+        <div className="flex items-center gap-4 sm:gap-5">
           <SocialIcons className="hidden lg:flex" />
 
           <span
@@ -190,16 +192,54 @@ export function SectionNav() {
             aria-hidden="true"
           />
 
+          {/* Subtle ES / EN Language Switcher */}
+          <div
+            role="group"
+            aria-label={t.nav.language}
+            className="flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.16em]"
+          >
+            <button
+              type="button"
+              onClick={() => setLocale("es")}
+              aria-pressed={locale === "es"}
+              className={`border-b pb-0.5 transition ${
+                locale === "es"
+                  ? "border-[var(--accent-cobalt)] text-[var(--ink-on-dark)]"
+                  : "border-transparent text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
+              }`}
+            >
+              ES
+            </button>
+            <span className="text-[var(--ink-on-dark-faint)]">/</span>
+            <button
+              type="button"
+              onClick={() => setLocale("en")}
+              aria-pressed={locale === "en"}
+              className={`border-b pb-0.5 transition ${
+                locale === "en"
+                  ? "border-[var(--accent-cobalt)] text-[var(--ink-on-dark)]"
+                  : "border-transparent text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
+              }`}
+            >
+              EN
+            </button>
+          </div>
+
+          <span
+            className="hidden h-3.5 w-px bg-[var(--line-on-dark)] sm:block"
+            aria-hidden="true"
+          />
+
           <button
             type="button"
             onClick={openCart}
-            aria-label={`Open vinyl bag, ${itemCount} items`}
+            aria-label={`${t.nav.bag}, ${itemCount}`}
             className="inline-flex items-center gap-2 py-1 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-dark)] transition hover:opacity-75"
           >
             {itemCount > 0 && (
               <span className="status-dot bg-[var(--accent-emerald)]" />
             )}
-            <span>Bag</span>
+            <span>{t.nav.bag}</span>
             <span className="tabular-nums text-[var(--ink-on-dark-muted)]">
               ({itemCount})
             </span>
@@ -232,7 +272,7 @@ export function SectionNav() {
           className="max-h-[calc(100dvh-var(--nav-height))] overflow-y-auto border-b border-[var(--line-on-dark)] bg-[#0A0A0A]/98 px-5 py-6 md:hidden"
         >
           <ul className="divide-y divide-[var(--line-on-dark)]">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <li key={item.id}>
@@ -255,7 +295,7 @@ export function SectionNav() {
 
           <div className="mt-6 flex items-center justify-between border-t border-[var(--line-on-dark)] pt-5">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
-              Channels
+              {t.nav.channels}
             </span>
             <SocialIcons />
           </div>

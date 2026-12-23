@@ -13,6 +13,7 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 import { useAudio } from "@/context/AudioContext";
+import { useLocale } from "@/context/LocaleContext";
 import { ACCENT_DOT_CLASS, ACCENT_CSS_VAR } from "@/lib/accents";
 import { formatDurationSeconds } from "@/lib/format";
 import { SEED_RECORDS } from "@/data/seed";
@@ -38,6 +39,7 @@ export function PersistentAudioPlayer() {
     setVolume,
     toggleMute,
   } = useAudio();
+  const { t } = useLocale();
 
   const [queueOpen, setQueueOpen] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
@@ -107,7 +109,9 @@ export function PersistentAudioPlayer() {
                 : "bg-[var(--accent-cobalt)]"
             }`}
           />
-          <span>{currentTrack ? currentTrack.catalogRef || "Deck" : "Listen"}</span>
+          <span>
+            {currentTrack ? currentTrack.catalogRef || t.player.deck : t.player.listen}
+          </span>
           <Play className="h-3.5 w-3.5" />
         </button>
       </div>
@@ -152,7 +156,9 @@ export function PersistentAudioPlayer() {
             <div className="mb-3 flex items-center justify-between border-b border-[var(--line-on-dark)] pb-2.5">
               <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-dark)]">
                 <span className="status-dot bg-[var(--accent-cobalt)]" />
-                <span>Playback Queue ({queue.length})</span>
+                <span>
+                  {t.player.playbackQueue} ({queue.length})
+                </span>
               </div>
               <div className="flex items-center gap-4">
                 {queue.length > 1 && (
@@ -161,7 +167,7 @@ export function PersistentAudioPlayer() {
                     onClick={clearQueue}
                     className="font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)]"
                   >
-                    Clear Upcoming
+                    {t.player.clearUpcoming}
                   </button>
                 )}
                 <button
@@ -177,7 +183,7 @@ export function PersistentAudioPlayer() {
 
             {queue.length === 0 ? (
               <p className="py-4 font-mono text-xs text-[var(--ink-on-dark-muted)]">
-                Queue is empty. Select any vinyl preview or SoundCloud mix to begin listening.
+                {t.player.emptyQueue}
               </p>
             ) : (
               <ul className="max-h-56 divide-y divide-[var(--line-on-dark)] overflow-y-auto">
@@ -430,7 +436,7 @@ export function PersistentAudioPlayer() {
             }`}
           >
             <ListMusic className="h-4 w-4" />
-            <span className="hidden sm:inline">Queue</span>
+            <span className="hidden sm:inline">{t.player.queue}</span>
             <span>({queue.length})</span>
           </button>
 
@@ -441,8 +447,8 @@ export function PersistentAudioPlayer() {
               setQueueOpen(false);
               setDockDismissed(true);
             }}
-            aria-label="Minimize audio player"
-            title="Minimize player"
+            aria-label={t.player.minimize}
+            title={t.player.minimize}
             className="p-1.5 text-[var(--ink-on-dark-faint)] transition hover:text-[var(--ink-on-dark)]"
           >
             <X className="h-4 w-4" />

@@ -4,12 +4,15 @@ import React, { useEffect } from "react";
 import { ArrowUpRight, Pause, Play, Plus, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAudio } from "@/context/AudioContext";
+import { useLocale } from "@/context/LocaleContext";
 import { ACCENT_DOT_CLASS, getStatusMeta } from "@/lib/accents";
 import { formatPrice } from "@/lib/format";
+import { ES_RECORD_COPY } from "@/lib/i18n";
 
 export function RecordDrawer() {
   const { selectedRecord, closeRecordDrawer, addRecord } = useCart();
   const { currentTrack, isPlaying, playTrack, enqueueTrack } = useAudio();
+  const { locale, t } = useLocale();
 
   useEffect(() => {
     if (!selectedRecord) return;
@@ -28,6 +31,13 @@ export function RecordDrawer() {
   if (!selectedRecord) return null;
 
   const statusMeta = getStatusMeta(selectedRecord.inventory.status);
+  const localizedStatusLabel =
+    selectedRecord.inventory.status === "in_stock"
+      ? t.records.statusInStock
+      : selectedRecord.inventory.status === "preorder"
+      ? t.records.statusPreorder
+      : t.records.statusSoldOut;
+  const esCopy = locale === "es" ? ES_RECORD_COPY[selectedRecord.id] : undefined;
   const availableQty = Math.max(
     0,
     selectedRecord.inventory.stockQty - selectedRecord.inventory.reservedQty
@@ -93,10 +103,10 @@ export function RecordDrawer() {
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
                   <span className={`status-dot ${statusMeta.dotClass}`} />
-                  <span>{statusMeta.label}</span>
+                  <span>{localizedStatusLabel}</span>
                   {!isSoldOut && selectedRecord.format !== "digital" && (
                     <span className="text-[var(--ink-on-light-faint)]">
-                      · {availableQty} left
+                      · {availableQty} {t.records.leftSuffix}
                     </span>
                   )}
                 </div>
@@ -110,7 +120,7 @@ export function RecordDrawer() {
 
               <div className="mt-3 flex items-baseline justify-between font-mono text-xs">
                 <span className="text-[var(--ink-on-light-muted)]">
-                  {selectedRecord.formatLabel}
+                  {esCopy?.formatLabel || selectedRecord.formatLabel}
                 </span>
                 <span className="text-base font-medium tabular-nums">
                   {formatPrice(
@@ -125,11 +135,11 @@ export function RecordDrawer() {
           {/* Editorial Description */}
           <div className="border-b border-[var(--line-on-light)] py-5">
             <p className="text-[15px] leading-relaxed text-[var(--ink-on-light)]">
-              {selectedRecord.description}
+              {esCopy?.description || selectedRecord.description}
             </p>
-            {selectedRecord.pressingDetails && (
+            {(esCopy?.pressingDetails || selectedRecord.pressingDetails) && (
               <p className="mt-3 font-mono text-xs leading-relaxed text-[var(--ink-on-light-muted)]">
-                {selectedRecord.pressingDetails}
+                {esCopy?.pressingDetails || selectedRecord.pressingDetails}
               </p>
             )}
           </div>
@@ -137,8 +147,8 @@ export function RecordDrawer() {
           {/* Interactive Tracklist */}
           <div className="py-5">
             <div className="mb-3 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
-              <span>Tracklist &amp; Instant Preview</span>
-              <span>Click to listen</span>
+              <span>{t.records.tracklistHeading}</span>
+              <span>{t.records.clickToListen}</span>
             </div>
 
             <ul className="divide-y divide-[var(--line-on-light)] border-y border-[var(--line-on-light)]">
@@ -202,7 +212,7 @@ export function RecordDrawer() {
               <div className="mt-4 flex items-center justify-between border border-[var(--line-on-light)] px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
                 <span className="flex items-center gap-2 text-[var(--ink-on-light-muted)]">
                   <span className="status-dot bg-[var(--accent-emerald)]" />
-                  <span>Full Stream Indexed on SoundCloud</span>
+                  <span>{t.records.scIndexed}</span>
                 </span>
                 <a
                   href={selectedRecord.soundcloudUrl}
@@ -231,14 +241,14 @@ export function RecordDrawer() {
             }`}
           >
             {isSoldOut ? (
-              <span>Archive Sold Out</span>
+              <span>{t.records.soldOutCta}</span>
             ) : (
               <>
                 <Plus className="h-3.5 w-3.5" />
                 <span>
                   {selectedRecord.inventory.status === "preorder"
-                    ? "Preorder Edition"
-                    : "Add to Bag"}{" "}
+                    ? t.records.preorderCta
+                    : t.records.addToBagCta}{" "}
                   —{" "}
                   {formatPrice(
                     selectedRecord.inventory.priceCents,
