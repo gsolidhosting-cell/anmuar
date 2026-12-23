@@ -12,24 +12,6 @@ interface StudioSectionProps {
   projects: StudioProject[];
 }
 
-const STUDIO_PROCESS = [
-  {
-    step: "01",
-    title: "Acoustic Audit",
-    detail: "Mapping architectural reverb profiles, brand cadence, and listening context.",
-  },
-  {
-    step: "02",
-    title: "Sonic Grammar",
-    detail: "Hardware synthesis, field-recorded impulses, and bespoke compositions.",
-  },
-  {
-    step: "03",
-    title: "Spatial Integration",
-    detail: "Delivery across vinyl lacquer, film theatrical mixes, and multi-channel spaces.",
-  },
-];
-
 export function StudioSection({ projects }: StudioSectionProps) {
   const { currentTrack, isPlaying, playTrack } = useAudio();
   const { locale, t } = useLocale();

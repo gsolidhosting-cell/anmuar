@@ -14,21 +14,6 @@ interface RecordGridProps {
   records: VinylRecord[];
 }
 
-const FORMAT_FILTERS: Array<{ value: "all" | RecordFormat; label: string }> = [
-  { value: "all", label: "All" },
-  { value: "LP", label: "LP" },
-  { value: '12"', label: '12"' },
-  { value: "limited", label: "Limited" },
-  { value: "digital", label: "Digital" },
-];
-
-const STATUS_FILTERS: Array<{ value: "all" | InventoryStatus; label: string; dot?: string }> = [
-  { value: "all", label: "All Status" },
-  { value: "in_stock", label: "In Stock", dot: "bg-[var(--accent-emerald)]" },
-  { value: "preorder", label: "Preorder", dot: "bg-[var(--accent-ochre)]" },
-  { value: "sold_out", label: "Sold Out", dot: "bg-[var(--accent-crimson)]" },
-];
-
 export function RecordGrid({ records }: RecordGridProps) {
   const { currentTrack, isPlaying, playTrack } = useAudio();
   const { addRecord, openRecordDrawer } = useCart();

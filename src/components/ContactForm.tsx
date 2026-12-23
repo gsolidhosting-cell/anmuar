@@ -9,15 +9,6 @@ interface ContactFormProps {
   settings: SiteSettings;
 }
 
-const CHANNELS = [
-  { value: "booking", label: "Booking & DJ Curation" },
-  { value: "spaces", label: "Spaces & Acoustic Consulting" },
-  { value: "studio", label: "Studio Commissions & Scores" },
-  { value: "press", label: "Press, Promos & Distribution" },
-  { value: "care", label: "ANMUAR Care & Sanctuary Initiatives" },
-  { value: "general", label: "General Desk" },
-] as const;
-
 export function ContactForm({ settings }: ContactFormProps) {
   const { t } = useLocale();
   const [name, setName] = useState("");
