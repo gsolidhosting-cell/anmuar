@@ -486,6 +486,22 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
   },
 ];
 
+export interface PartnerLogo {
+  name: string;
+  src: string;
+  heightClass: string;
+}
+
+export const PARTNER_LOGOS: PartnerLogo[] = [
+  { name: "Nubel, Museo Reina Sofía", src: "/logos/nubel.svg", heightClass: "h-6 sm:h-7" },
+  { name: "Azotea del Círculo de Bellas Artes", src: "/logos/azotea.svg", heightClass: "h-11 sm:h-12" },
+  { name: "Lovo Bar", src: "/logos/lovo-bar.png", heightClass: "h-10 sm:h-11" },
+  { name: "Aarde", src: "/logos/aarde.png", heightClass: "h-9 sm:h-10" },
+  { name: "Hard Rock Hotel Madrid", src: "/logos/hard-rock.png", heightClass: "h-11 sm:h-12" },
+  { name: "Picalagartos", src: "/logos/picalagartos.svg", heightClass: "h-6 sm:h-7" },
+  { name: "GLH", src: "/logos/glh.png", heightClass: "h-7 sm:h-8" },
+];
+
 export const SELECTED_COLLABORATIONS: string[] = [
   "Aarde",
   "Azotea del Círculo de Bellas Artes",

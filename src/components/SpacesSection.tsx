@@ -7,7 +7,7 @@ import { ACCENT_DOT_CLASS } from "@/lib/accents";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 import { ES_SPACE_COPY } from "@/lib/i18n";
-import { SEED_DATES, SELECTED_COLLABORATIONS } from "@/data/seed";
+import { PARTNER_LOGOS, SEED_DATES } from "@/data/seed";
 
 interface SpacesSectionProps {
   spaces: SpaceProject[];
@@ -182,26 +182,28 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           )}
         </div>
 
-        {/* Authentic Selected Collaborations (Pure Editorial Typography, Zero Corporate Logo Clutter) */}
-        <div className="mt-20 border-y border-[var(--line-on-dark)] py-12 text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)]">
+        {/* Authentic Selected Collaborations — Calibrated Monochrome Partner Logos */}
+        <div className="mt-20 border-y border-[var(--line-on-dark)] py-14">
+          <p className="text-center font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)]">
             {t.spaces.collaborationsTitle}
           </p>
-          <p className="mx-auto mt-5 max-w-4xl text-xl font-light leading-relaxed tracking-tight text-[var(--ink-on-dark)] sm:text-2xl">
-            {SELECTED_COLLABORATIONS.map((name, idx) => (
-              <React.Fragment key={name}>
-                <span>{name}</span>
-                {idx < SELECTED_COLLABORATIONS.length - 1 && (
-                  <span
-                    className="mx-3 text-[var(--ink-on-dark-faint)]"
-                    aria-hidden="true"
-                  >
-                    ·
-                  </span>
-                )}
-              </React.Fragment>
+          <div className="mx-auto mt-9 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14 sm:gap-y-10">
+            {PARTNER_LOGOS.map((logo) => (
+              <div
+                key={logo.name}
+                title={logo.name}
+                className="flex items-center justify-center opacity-55 transition duration-300 hover:opacity-100"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={logo.src}
+                  alt={logo.name}
+                  loading="lazy"
+                  className={`${logo.heightClass} w-auto max-w-[170px] object-contain`}
+                />
+              </div>
             ))}
-          </p>
+          </div>
         </div>
 
         {/* Minimalist Upcoming Sessions & Showcases Agenda */}
