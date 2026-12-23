@@ -21,40 +21,39 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
   const activeEs =
     locale === "es" && activeSpace ? ES_SPACE_COPY[activeSpace.id] : undefined;
 
-  // 60fps right-to-left single-row logo ticker (zero duplicates, zero CSS cache issues)
-  const marqueeContainerRef = useRef<HTMLDivElement | null>(null);
+  // 60fps seamless circular right-to-left logo loop (strict single horizontal row)
   const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
+  const firstSegmentRef = useRef<HTMLDivElement | null>(null);
   const marqueePausedRef = useRef(false);
 
   useEffect(() => {
-    const container = marqueeContainerRef.current;
     const track = marqueeTrackRef.current;
-    if (!container || !track) return;
+    const firstSegment = firstSegmentRef.current;
+    if (!track || !firstSegment) return;
 
     let rafId = 0;
     let lastTime = performance.now();
-    // Start centered/visible on load, then glide continuously right-to-left
-    let x = Math.max(0, (container.clientWidth - track.scrollWidth) / 2);
+    let x = 0;
 
     const step = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
 
       if (!marqueePausedRef.current) {
-        const speed = window.innerWidth < 640 ? 48 : 64; // px/sec right -> left
-        x -= speed * dt;
-        const trackW = track.scrollWidth;
-        const containerW = container.clientWidth;
-        if (x < -trackW) {
-          x = containerW;
+        const segmentW = firstSegment.getBoundingClientRect().width;
+        if (segmentW > 0) {
+          const speed = window.innerWidth < 640 ? 44 : 56; // px/sec right -> left
+          x -= speed * dt;
+          if (x <= -segmentW) {
+            x += segmentW;
+          }
+          track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
         }
-        track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
       }
 
       rafId = requestAnimationFrame(step);
     };
 
-    track.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, []);
@@ -220,18 +219,23 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           )}
         </div>
 
-        {/* Authentic Selected Collaborations — Single-Row Right-to-Left Carousel (Zero Duplicates) */}
+        {/* Authentic Selected Collaborations — Seamless Circular Right-to-Left Logo Loop */}
         <div className="mt-20 border-y border-[var(--line-on-dark)] py-16 sm:py-20">
           <p className="mb-12 text-center font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)] sm:mb-14">
             {t.spaces.collaborationsTitle}
           </p>
 
           <div
-            ref={marqueeContainerRef}
             onMouseEnter={() => {
               marqueePausedRef.current = true;
             }}
             onMouseLeave={() => {
+              marqueePausedRef.current = false;
+            }}
+            onTouchStart={() => {
+              marqueePausedRef.current = true;
+            }}
+            onTouchEnd={() => {
               marqueePausedRef.current = false;
             }}
             className="relative w-full overflow-hidden py-3"
@@ -246,6 +250,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
               aria-hidden="true"
             />
 
+            {/* Single horizontal inline-flex ribbon containing seamless loop segments */}
             <div
               ref={marqueeTrackRef}
               style={{
@@ -253,24 +258,45 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                 flexDirection: "row",
                 flexWrap: "nowrap",
                 alignItems: "center",
-                gap: "clamp(2.75rem, 5vw, 5.5rem)",
                 width: "max-content",
                 willChange: "transform",
               }}
             >
-              {PARTNER_LOGOS.map((logo) => (
+              {[0, 1].map((segIdx) => (
                 <div
-                  key={logo.name}
-                  title={logo.name}
-                  className="flex shrink-0 items-center justify-center opacity-60 transition duration-300 hover:opacity-100"
+                  key={segIdx}
+                  ref={segIdx === 0 ? firstSegmentRef : undefined}
+                  aria-hidden={segIdx === 1}
+                  style={{
+                    display: "flex",
+                    flexDirection: "row",
+                    flexWrap: "nowrap",
+                    alignItems: "center",
+                    flexShrink: 0,
+                    gap: "clamp(3rem, 5.5vw, 5.5rem)",
+                    paddingRight: "clamp(3rem, 5.5vw, 5.5rem)",
+                  }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={logo.src}
-                    alt={logo.name}
-                    loading="eager"
-                    className={`${logo.heightClass} w-auto max-w-[140px] object-contain sm:max-w-[180px]`}
-                  />
+                  {PARTNER_LOGOS.map((logo) => (
+                    <a
+                      key={`${segIdx}-${logo.name}`}
+                      href={logo.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={segIdx === 1 ? -1 : 0}
+                      title={logo.name}
+                      aria-label={logo.name}
+                      className="flex shrink-0 items-center justify-center opacity-60 transition duration-300 hover:opacity-100"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={logo.src}
+                        alt={segIdx === 0 ? logo.name : ""}
+                        loading="eager"
+                        className={`${logo.heightClass} w-auto max-w-[140px] object-contain sm:max-w-[180px]`}
+                      />
+                    </a>
+                  ))}
                 </div>
               ))}
             </div>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 66" width="260" height="66" fill="none">
+  <text x="130" y="36" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30" letter-spacing="5" fill="#F4F3EF">HARRISON</text>
+  <line x1="68" y1="45" x2="192" y2="45" stroke="#F4F3EF" stroke-width="0.9" opacity="0.65" />
+  <text x="130" y="61" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="13" letter-spacing="6" fill="#F4F3EF" opacity="0.9">1933</text>
+</svg>

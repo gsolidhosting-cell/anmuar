@@ -489,17 +489,59 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
 export interface PartnerLogo {
   name: string;
   src: string;
+  href: string;
   heightClass: string;
 }
 
 export const PARTNER_LOGOS: PartnerLogo[] = [
-  { name: "Nubel, Museo Reina Sofía", src: "/logos/nubel.svg", heightClass: "h-5 sm:h-7" },
-  { name: "Azotea del Círculo de Bellas Artes", src: "/logos/azotea.svg", heightClass: "h-9 sm:h-12" },
-  { name: "Lovo Bar", src: "/logos/lovo-bar.png", heightClass: "h-8 sm:h-11" },
-  { name: "Aarde", src: "/logos/aarde.png", heightClass: "h-7 sm:h-10" },
-  { name: "Hard Rock Hotel Madrid", src: "/logos/hard-rock.png", heightClass: "h-9 sm:h-12" },
-  { name: "Picalagartos", src: "/logos/picalagartos.svg", heightClass: "h-5 sm:h-7" },
-  { name: "GLH", src: "/logos/glh.png", heightClass: "h-6 sm:h-8" },
+  {
+    name: "Nubel, Museo Reina Sofía",
+    src: "/logos/nubel.svg",
+    href: "https://nubel.es/",
+    heightClass: "h-5 sm:h-7",
+  },
+  {
+    name: "Azotea del Círculo de Bellas Artes",
+    src: "/logos/azotea.svg",
+    href: "https://azoteadelcirculo.azoteagrupo.com/",
+    heightClass: "h-9 sm:h-12",
+  },
+  {
+    name: "Lovo Bar",
+    src: "/logos/lovo-bar.png",
+    href: "https://lovobar.com/",
+    heightClass: "h-8 sm:h-11",
+  },
+  {
+    name: "Aarde",
+    src: "/logos/aarde.png",
+    href: "https://aarde.es/",
+    heightClass: "h-7 sm:h-10",
+  },
+  {
+    name: "Hard Rock Hotel Madrid",
+    src: "/logos/hard-rock.png",
+    href: "https://hotel.hardrock.com/madrid/es/",
+    heightClass: "h-9 sm:h-12",
+  },
+  {
+    name: "Harrison 1933",
+    src: "/logos/harrison.svg",
+    href: "https://glhrestaurants.com/l/restaurantes/harrison/",
+    heightClass: "h-8 sm:h-10",
+  },
+  {
+    name: "Picalagartos",
+    src: "/logos/picalagartos.svg",
+    href: "https://picalagartos.azoteagrupo.com/",
+    heightClass: "h-5 sm:h-7",
+  },
+  {
+    name: "GLH",
+    src: "/logos/glh.png",
+    href: "https://glhrestaurants.com/",
+    heightClass: "h-6 sm:h-8",
+  },
 ];
 
 export const SELECTED_COLLABORATIONS: string[] = [
