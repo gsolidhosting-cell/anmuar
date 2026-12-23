@@ -17,8 +17,31 @@ export function RecordsSection({
   initialSoundCloudItems,
   soundcloudProfileUrl,
 }: RecordsSectionProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [activeTab, setActiveTab] = useState<"catalogue" | "soundcloud">("catalogue");
+  const [listEmail, setListEmail] = useState("");
+  const [listState, setListState] = useState<"idle" | "sending" | "done" | "error">("idle");
+
+  const handleVinylListSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!listEmail.trim() || listState === "sending") return;
+    setListState("sending");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: listEmail, interest: "vinyl_list", locale }),
+      });
+      if (!res.ok) {
+        setListState("error");
+        return;
+      }
+      setListState("done");
+      setListEmail("");
+    } catch {
+      setListState("error");
+    }
+  };
 
   useEffect(() => {
     const syncHash = () => {
@@ -94,6 +117,48 @@ export function RecordsSection({
             profileUrl={soundcloudProfileUrl}
           />
         )}
+
+        {/* Private Vinyl List — 1-Line First-Pressing Alert Strip */}
+        <div className="mt-20 flex flex-col gap-5 border-t border-[var(--line-on-light)] pt-8 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-light)]">
+              <span className="status-dot bg-[var(--accent-ochre)]" />
+              <span>{t.records.vinylListLabel}</span>
+            </p>
+            <p className="mt-1.5 text-sm text-[var(--ink-on-light-muted)]">
+              {t.records.vinylListDesc}
+            </p>
+          </div>
+
+          {listState === "done" ? (
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light)]">
+              <span className="status-dot bg-[var(--accent-emerald)]" />
+              <span>{t.records.vinylListDone}</span>
+            </p>
+          ) : (
+            <form
+              onSubmit={handleVinylListSubmit}
+              className="flex w-full max-w-md items-center gap-4 border-b border-[var(--line-on-light-strong)] pb-2 focus-within:border-[var(--accent-cobalt)]"
+            >
+              <input
+                type="email"
+                required
+                value={listEmail}
+                onChange={(e) => setListEmail(e.target.value)}
+                placeholder={t.records.repressPlaceholder}
+                aria-label={t.records.vinylListLabel}
+                className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-on-light)] placeholder:text-[var(--ink-on-light-faint)] focus:outline-none"
+              />
+              <button
+                type="submit"
+                disabled={listState === "sending"}
+                className="shrink-0 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light)] transition hover:opacity-70 disabled:opacity-40"
+              >
+                {t.records.vinylListCta} →
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </section>
   );

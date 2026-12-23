@@ -42,7 +42,12 @@ export interface VinylRecord {
   accentColor: AccentColor;
   description: string;
   pressingDetails: string;
+  cutSpeed?: "33 RPM" | "45 RPM" | "24-bit WAV";
+  sonicTags?: string[];
+  stockists?: string[];
   soundcloudUrl?: string;
+  bandcampUrl?: string;
+  discogsUrl?: string;
   tracklist: TrackItem[];
   order: number;
   featured?: boolean;
@@ -93,6 +98,22 @@ export interface SpaceProject {
     programCycle: string;
     surfaceArea: string;
   };
+  moodAudio?: {
+    title: string;
+    duration: string;
+    durationSec: number;
+    url: string;
+  };
+}
+
+export interface EventDate {
+  id: string;
+  date: string; // YYYY.MM.DD
+  title: string;
+  venue: string;
+  city: string;
+  kind: "showcase" | "listening" | "residency";
+  ticketUrl: string;
 }
 
 export interface StudioProject {

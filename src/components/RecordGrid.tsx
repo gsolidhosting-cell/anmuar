@@ -229,9 +229,13 @@ export function RecordGrid({ records }: RecordGridProps) {
                         {t.records.tracklist}
                       </button>
                       {isSoldOut ? (
-                        <span className="text-[var(--ink-on-light-faint)]">
+                        <button
+                          type="button"
+                          onClick={() => openRecordDrawer(record)}
+                          className="border-b border-[var(--accent-crimson)]/60 pb-0.5 text-[var(--ink-on-light-muted)] transition hover:text-[var(--ink-on-light)]"
+                        >
                           {t.records.soldOut}
-                        </span>
+                        </button>
                       ) : (
                         <button
                           type="button"

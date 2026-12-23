@@ -1,5 +1,6 @@
 import type {
   CareGuide,
+  EventDate,
   SiteSettings,
   SoundCloudFeedItem,
   SpaceProject,
@@ -55,7 +56,12 @@ export const SEED_RECORDS: VinylRecord[] = [
       "Four extended deep-minimal movements recorded between Lisbon and Berlin. Analog dub chords dissolve into patient percussive lattices designed for both late-night rotary mixers and quiet domestic listening.",
     pressingDetails:
       "Mastered at Calyx Berlin · Lacquer cut at 45 RPM · 180g recycled virgin black vinyl",
+    cutSpeed: "45 RPM",
+    sonicTags: ["Deep Minimal", "Analog Dub", "Afterhours", "118–122 BPM"],
+    stockists: ["Discos Paradiso", "Hard Wax", "Clone", "Juno"],
     soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    bandcampUrl: "https://bandcamp.com",
+    discogsUrl: "https://discogs.com",
     featured: true,
     order: 1,
     tracklist: [
@@ -123,7 +129,12 @@ export const SEED_RECORDS: VinylRecord[] = [
       "A sculptural study in warm modular synthesis and polyrhythmic restraint. Pressed with an archival lithographic circular insert; 15% of net proceeds support ANMUAR Care shelter initiatives.",
     pressingDetails:
       "Half-speed mastered · Heavy matte 350gsm board · Numbered stamp on reverse",
+    cutSpeed: "33 RPM",
+    sonicTags: ["Modular Deep", "Polyrhythmic", "Listening", "115–118 BPM"],
+    stockists: ["Discos Paradiso", "HHV", "Boomkat"],
     soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    bandcampUrl: "https://bandcamp.com",
+    discogsUrl: "https://discogs.com",
     featured: true,
     order: 2,
     tracklist: [
@@ -181,7 +192,12 @@ export const SEED_RECORDS: VinylRecord[] = [
     description:
       "Precision club architecture built around spring-reverb delays, micro-house swing, and crisp sub-bass pressure. Engineered for high-headroom sound systems.",
     pressingDetails: 'Cut loud at 45 RPM · 180g 12" · Anti-static archival inner',
+    cutSpeed: "45 RPM",
+    sonicTags: ["Micro-House", "Club Tool", "Dub Techno", "124 BPM"],
+    stockists: ["Hard Wax", "Juno", "Decks.de"],
     soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    bandcampUrl: "https://bandcamp.com",
+    discogsUrl: "https://discogs.com",
     order: 3,
     tracklist: [
       {
@@ -238,6 +254,11 @@ export const SEED_RECORDS: VinylRecord[] = [
     description:
       "Hypnotic late-hour minimal techno sculpted from tape loops and resonant Buchla harmonics. Recorded live in one take during an overnight session in Barcelona.",
     pressingDetails: "300 copies · Sold out via direct mailorder & select stockists",
+    cutSpeed: "45 RPM",
+    sonicTags: ["Hypnotic Minimal", "Buchla", "Late Hour", "122–124 BPM"],
+    stockists: ["Discos Paradiso", "Hard Wax"],
+    bandcampUrl: "https://bandcamp.com",
+    discogsUrl: "https://discogs.com",
     order: 4,
     tracklist: [
       {
@@ -285,6 +306,11 @@ export const SEED_RECORDS: VinylRecord[] = [
     description:
       "Eight international sound artists weave field recordings of Iberian wildlife with organic electronic percussion. Dedicated to our core pillar of animal welfare and sanctuary preservation.",
     pressingDetails: "Double 180g LP · Gatefold archival typography · Booklet included",
+    cutSpeed: "33 RPM",
+    sonicTags: ["Organic Electronic", "Field Recordings", "Benefit Edition"],
+    stockists: ["Discos Paradiso", "Kompakt", "Rush Hour"],
+    bandcampUrl: "https://bandcamp.com",
+    discogsUrl: "https://discogs.com",
     order: 5,
     tracklist: [
       {
@@ -341,6 +367,10 @@ export const SEED_RECORDS: VinylRecord[] = [
     description:
       "Ambient spatial electronics and electro-acoustic drones composed specifically for architectural listening environments. Delivered lossless at 24-bit/48kHz.",
     pressingDetails: "Lossless WAV/FLAC download · Mastered for spatial playback",
+    cutSpeed: "24-bit WAV",
+    sonicTags: ["Ambient", "Spatial Electronics", "Listening Room"],
+    stockists: ["ANMUAR Direct", "Bandcamp"],
+    bandcampUrl: "https://bandcamp.com",
     order: 6,
     tracklist: [
       {
@@ -456,93 +486,166 @@ export const SEED_SOUNDCLOUD_ARCHIVE: SoundCloudFeedItem[] = [
   },
 ];
 
+export const SELECTED_COLLABORATIONS: string[] = [
+  "Aarde",
+  "Azotea del Círculo de Bellas Artes",
+  "Hard Rock Hotel Madrid",
+  "Harrison 1933",
+  "Lovo Bar",
+  "Nubel, Museo Reina Sofía",
+  "Picalagartos",
+];
+
+export const SEED_DATES: EventDate[] = [
+  {
+    id: "evt-01",
+    date: "2027.01.16",
+    title: "ANMUAR Listening Session — Liminal Horizon",
+    venue: "Nubel, Museo Reina Sofía",
+    city: "Madrid",
+    kind: "listening",
+    ticketUrl: "https://ra.co",
+  },
+  {
+    id: "evt-02",
+    date: "2027.01.30",
+    title: "ANMUAR All-Vinyl Residency (Rotary Set)",
+    venue: "Lovo Bar",
+    city: "Madrid",
+    kind: "residency",
+    ticketUrl: "https://ra.co",
+  },
+  {
+    id: "evt-03",
+    date: "2027.02.14",
+    title: "ANMUAR × Guests — Deep Minimal Showcase",
+    venue: "Azotea del Círculo de Bellas Artes",
+    city: "Madrid",
+    kind: "showcase",
+    ticketUrl: "https://ra.co",
+  },
+  {
+    id: "evt-04",
+    date: "2027.03.06",
+    title: "ANMUAR Label Night — European Edition",
+    venue: "Lux / TBA Listening Room",
+    city: "Lisbon",
+    kind: "showcase",
+    ticketUrl: "https://ra.co",
+  },
+];
+
 export const SEED_SPACES: SpaceProject[] = [
   {
     id: "spc-01",
-    slug: "casa-terra-acoustic-pavilion",
+    slug: "nubel-museo-reina-sofia",
     code: "SPC-01",
-    title: "Casa Terra Acoustic Pavilion",
-    venue: "Casa Terra Cultural House",
-    location: "Lisbon, PT",
-    year: "2026",
-    typology: "Spatial Sound Installation",
+    title: "Nubel, Museo Reina Sofía",
+    venue: "Museo Nacional Centro de Arte Reina Sofía",
+    location: "Madrid, ES",
+    year: "Ongoing",
+    typology: "Cultural Hospitality Sound Direction",
     accentColor: "magenta",
     summary:
-      "A four-channel architectural listening pavilion designed around lime-plaster acoustics, custom birch horn enclosures, and a circadian vinyl-plus-generative music programme.",
+      "Tailored musical curation and artistic direction bridging contemporary art architecture with warm, emotionally resonant electronic soundscapes from day to late evening.",
     curatorialNotes:
-      "Sound moves imperceptibly across three diurnal states: morning electro-acoustic stillness, afternoon organic groove, and nocturnal minimal resonance. Zero harsh SPL peaks; warm analog headroom throughout.",
+      "Sound evolves across three deliberate states—quiet morning acoustics, organic afternoon textures, and deep melodic evening sessions calibrated for architectural reverberation.",
     imageUrl: "/artworks/space-01.jpg",
     specs: {
-      acousticSystem: "Custom Birch Horn + Dual 15\" Sub",
-      channels: "4.2 Quadraphonic Array",
-      programCycle: "09:00 — 01:00 Circadian",
-      surfaceArea: "240 m² · RT60 0.72s",
+      acousticSystem: "Multi-Zone Architectural Array",
+      channels: "Discrete Spatial Zones",
+      programCycle: "Day-to-Night Circadian",
+      surfaceArea: "Museum Wing · Madrid",
+    },
+    moodAudio: {
+      title: "Nubel Mood — Afternoon Resonance",
+      duration: "02:45",
+      durationSec: 165,
+      url: "/audio/anm-052-a1.wav",
     },
   },
   {
     id: "spc-02",
-    slug: "galeria-nua-field-study",
+    slug: "azotea-circulo-bellas-artes",
     code: "SPC-02",
-    title: "Galeria Nua 8-Channel Field",
-    venue: "Galeria Nua Contemporary",
-    location: "Barcelona, ES",
-    year: "2026",
-    typology: "Exhibition Sound Architecture",
+    title: "Azotea del Círculo de Bellas Artes",
+    venue: "Círculo de Bellas Artes",
+    location: "Madrid, ES",
+    year: "2025—2026",
+    typology: "Open-Air Sonic Curation & Sunset Sessions",
     accentColor: "cobalt",
     summary:
-      "Site-specific spatial soundscape accompanying a monochrome sculpture retrospective. Eight concealed point-source transducers create localized listening pockets without acoustic bleed.",
+      "Skyline sound curation and live DJ programming designed for Madrid’s iconic cultural rooftop—balancing open-air acoustic clarity with deep, restrained groove.",
     curatorialNotes:
-      "Commissioned to bridge visual minimalism with tactile low-frequency presence. Visitors shift perceived harmonic overtones simply by walking between concrete columns.",
-    imageUrl: "/artworks/space-02.jpg",
+      "Programmed around sunset transitions with zero sonic fatigue, pairing vinyl selectors and subtle melodic electronics against panoramic architectural sightlines.",
+    imageUrl: "/artworks/space-04.jpg",
     specs: {
-      acousticSystem: "8x Point-Source Architectural Array",
-      channels: "8.0 Discrete Ambisonic",
-      programCycle: "Continuous 11h Loop",
-      surfaceArea: "410 m² · Gallery Vault",
+      acousticSystem: "Directional Open-Air Array",
+      channels: "4.2 Controlled Dispersion",
+      programCycle: "Dusk — Midnight Sessions",
+      surfaceArea: "Rooftop Terrace · Madrid",
+    },
+    moodAudio: {
+      title: "Azotea Mood — Dusk Horizon",
+      duration: "03:10",
+      durationSec: 190,
+      url: "/audio/anm-051-a1.wav",
     },
   },
   {
     id: "spc-03",
-    slug: "hotel-monolito-listening-room",
+    slug: "lovo-bar-listening-direction",
     code: "SPC-03",
-    title: "Hotel Monolito Listening Room",
-    venue: "Hotel Monolito",
+    title: "Lovo Bar & Harrison 1933",
+    venue: "Lovo Bar / Harrison 1933",
     location: "Madrid, ES",
-    year: "2025—Ongoing",
-    typology: "Hospitality Sound Curation",
+    year: "Ongoing",
+    typology: "Nocturnal Listening & Rotary Curation",
     accentColor: "ochre",
     summary:
-      "Permanent musical identity, curated 900-record vinyl library, and acoustic salon consulting for an independent design hotel in central Madrid.",
+      "Intimate nocturnal musical direction, vinyl-forward selector programming, and warm low-end acoustic tuning for cocktail and late-night listening rooms.",
     curatorialNotes:
-      "Includes quarterly library rotations from the ANMUAR archive, rotary booth specification, staff acoustic calibration manuals, and intimate monthly listening sessions.",
+      "Built around tactile headroom and conversational warmth—allowing deep minimal, dub, and balearic cuts to anchor the room without overwhelming dialogue.",
     imageUrl: "/artworks/space-03.jpg",
     specs: {
-      acousticSystem: "Rotary Mixer + Klipschorn Heritage",
-      channels: "2.0 Reference Stereo",
-      programCycle: "24/7 Multi-Zone Curation",
-      surfaceArea: "185 m² · Listening Lounge",
+      acousticSystem: "Warm Reference Sound + Rotary",
+      channels: "2.2 Balanced Room Array",
+      programCycle: "20:00 — 03:00 Nocturnal",
+      surfaceArea: "Intimate Listening Room",
+    },
+    moodAudio: {
+      title: "Lovo Mood — Late Rotary Dub",
+      duration: "03:02",
+      durationSec: 182,
+      url: "/audio/anm-050-a1.wav",
     },
   },
   {
     id: "spc-04",
-    slug: "solstice-open-air-dome",
+    slug: "aarde-and-picalagartos",
     code: "SPC-04",
-    title: "Solstice Open-Air Resonance",
-    venue: "Quarry Amphitheatre",
-    location: "Menorca, ES",
-    year: "2025",
-    typology: "Site-Specific Listening Event",
+    title: "Aarde, Picalagartos & Hard Rock Hotel",
+    venue: "Selected Hospitality Residences",
+    location: "Madrid, ES",
+    year: "2024—2026",
+    typology: "Hospitality Identity & Sonic Programming",
     accentColor: "emerald",
     summary:
-      "Dusk-to-midnight deep listening gathering inside a sandstone quarry. Low-impact directional audio engineered to respect surrounding nocturnal fauna.",
+      "Bespoke musical identities and live curator lineups for flagship Madrid hospitality spaces—treating sound as an essential material alongside lighting and interior design.",
     curatorialNotes:
-      "Zero stage lighting excess—only warm perimeter filaments and natural rock reflections. Acoustic dispersion was measured to keep off-site decibels below ambient wind floor.",
-    imageUrl: "/artworks/space-04.jpg",
+      "Includes seasonal catalogue curation, guest DJ booking, and acoustic coherence across dining rooms, terraces, and hotel lounges.",
+    imageUrl: "/artworks/space-02.jpg",
     specs: {
-      acousticSystem: "Cardioid Directional Line Array",
-      channels: "4.2 Controlled Dispersion",
-      programCycle: "6h Dusk—Midnight",
-      surfaceArea: "Open-Air · 350 Guests",
+      acousticSystem: "Bespoke Multi-Room Sound",
+      channels: "Multi-Zone Synchronized",
+      programCycle: "Full-Day Hospitality Arc",
+      surfaceArea: "Flagship Madrid Venues",
+    },
+    moodAudio: {
+      title: "Aarde Mood — Organic Evening Pulse",
+      duration: "02:55",
+      durationSec: 175,
+      url: "/audio/anm-048-a1.wav",
     },
   },
 ];

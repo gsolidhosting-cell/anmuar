@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowUpRight, Pause, Play, Plus, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { useAudio } from "@/context/AudioContext";
@@ -13,6 +13,38 @@ export function RecordDrawer() {
   const { selectedRecord, closeRecordDrawer, addRecord } = useCart();
   const { currentTrack, isPlaying, playTrack, enqueueTrack } = useAudio();
   const { locale, t } = useLocale();
+  const [repressEmail, setRepressEmail] = useState("");
+  const [repressState, setRepressState] = useState<"idle" | "sending" | "done">("idle");
+
+  useEffect(() => {
+    setRepressEmail("");
+    setRepressState("idle");
+  }, [selectedRecord?.id]);
+
+  const handleRepressAlert = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!selectedRecord || !repressEmail.trim() || repressState === "sending") return;
+    setRepressState("sending");
+    try {
+      const res = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: repressEmail,
+          interest: `repress:${selectedRecord.catalogNumber}`,
+          locale,
+        }),
+      });
+      if (res.ok) {
+        setRepressState("done");
+        setRepressEmail("");
+      } else {
+        setRepressState("idle");
+      }
+    } catch {
+      setRepressState("idle");
+    }
+  };
 
   useEffect(() => {
     if (!selectedRecord) return;
@@ -132,15 +164,43 @@ export function RecordDrawer() {
             </div>
           </div>
 
-          {/* Editorial Description */}
-          <div className="border-b border-[var(--line-on-light)] py-5">
+          {/* Editorial Description + Digger Specs */}
+          <div className="border-b border-[var(--line-on-light)] py-5 space-y-3">
             <p className="text-[15px] leading-relaxed text-[var(--ink-on-light)]">
               {esCopy?.description || selectedRecord.description}
             </p>
             {(esCopy?.pressingDetails || selectedRecord.pressingDetails) && (
-              <p className="mt-3 font-mono text-xs leading-relaxed text-[var(--ink-on-light-muted)]">
+              <p className="font-mono text-xs leading-relaxed text-[var(--ink-on-light-muted)]">
                 {esCopy?.pressingDetails || selectedRecord.pressingDetails}
               </p>
+            )}
+
+            {(selectedRecord.cutSpeed || selectedRecord.sonicTags || selectedRecord.stockists) && (
+              <div className="space-y-2 border-t border-[var(--line-on-light)] pt-3.5 font-mono text-xs">
+                {selectedRecord.cutSpeed && (
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="uppercase tracking-[0.14em] text-[var(--ink-on-light-faint)]">
+                      {t.records.cutSpeedLabel}
+                    </span>
+                    <span className="text-[var(--ink-on-light)]">{selectedRecord.cutSpeed}</span>
+                  </div>
+                )}
+                {selectedRecord.sonicTags && selectedRecord.sonicTags.length > 0 && (
+                  <p className="text-[var(--ink-on-light-muted)]">
+                    {selectedRecord.sonicTags.join(" · ")}
+                  </p>
+                )}
+                {selectedRecord.stockists && selectedRecord.stockists.length > 0 && (
+                  <div className="flex flex-wrap items-baseline justify-between gap-2 pt-1">
+                    <span className="uppercase tracking-[0.14em] text-[var(--ink-on-light-faint)]">
+                      {t.records.stockistsLabel}
+                    </span>
+                    <span className="text-right text-[var(--ink-on-light-muted)]">
+                      {selectedRecord.stockists.join(" · ")}
+                    </span>
+                  </div>
+                )}
+              </div>
             )}
           </div>
 
@@ -208,56 +268,104 @@ export function RecordDrawer() {
               })}
             </ul>
 
-            {selectedRecord.soundcloudUrl && (
-              <div className="mt-4 flex items-center justify-between border border-[var(--line-on-light)] px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em]">
+            {(selectedRecord.soundcloudUrl || selectedRecord.bandcampUrl || selectedRecord.discogsUrl) && (
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[var(--line-on-light)] px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.14em]">
                 <span className="flex items-center gap-2 text-[var(--ink-on-light-muted)]">
                   <span className="status-dot bg-[var(--accent-emerald)]" />
                   <span>{t.records.scIndexed}</span>
                 </span>
-                <a
-                  href={selectedRecord.soundcloudUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
-                >
-                  <span>SoundCloud</span>
-                  <ArrowUpRight className="h-3 w-3" />
-                </a>
+                <div className="flex items-center gap-4">
+                  {selectedRecord.soundcloudUrl && (
+                    <a
+                      href={selectedRecord.soundcloudUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
+                    >
+                      <span>SC</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                  {selectedRecord.bandcampUrl && (
+                    <a
+                      href={selectedRecord.bandcampUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
+                    >
+                      <span>BC</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                  {selectedRecord.discogsUrl && (
+                    <a
+                      href={selectedRecord.discogsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
+                    >
+                      <span>Discogs</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </a>
+                  )}
+                </div>
               </div>
             )}
           </div>
         </div>
 
-        {/* Sticky Footer CTA */}
+        {/* Sticky Footer CTA or Notify-on-Repress Form */}
         <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#EFECE5] px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
-          <button
-            type="button"
-            disabled={isSoldOut}
-            onClick={() => addRecord(selectedRecord)}
-            className={`flex w-full items-center justify-center gap-2 border py-3 font-mono text-xs uppercase tracking-[0.2em] transition ${
-              isSoldOut
-                ? "cursor-not-allowed border-[var(--accent-crimson)]/40 text-[var(--ink-on-light-muted)]"
-                : "border-[#0A0A0A] bg-[#0A0A0A] text-[#F4F3EF] hover:border-[var(--accent-emerald)]"
-            }`}
-          >
-            {isSoldOut ? (
-              <span>{t.records.soldOutCta}</span>
+          {isSoldOut ? (
+            repressState === "done" ? (
+              <p className="flex items-center justify-center gap-2 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light)]">
+                <span className="status-dot bg-[var(--accent-emerald)]" />
+                <span>{t.records.repressSaved}</span>
+              </p>
             ) : (
-              <>
-                <Plus className="h-3.5 w-3.5" />
-                <span>
-                  {selectedRecord.inventory.status === "preorder"
-                    ? t.records.preorderCta
-                    : t.records.addToBagCta}{" "}
-                  —{" "}
-                  {formatPrice(
-                    selectedRecord.inventory.priceCents,
-                    selectedRecord.inventory.currency
-                  )}
-                </span>
-              </>
-            )}
-          </button>
+              <form onSubmit={handleRepressAlert} className="space-y-2.5">
+                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
+                  <span className="status-dot bg-[var(--accent-crimson)]" />
+                  <span>{t.records.repressTitle}</span>
+                </p>
+                <div className="flex gap-2">
+                  <input
+                    type="email"
+                    required
+                    value={repressEmail}
+                    onChange={(e) => setRepressEmail(e.target.value)}
+                    placeholder={t.records.repressPlaceholder}
+                    className="min-w-0 flex-1 border border-[var(--line-on-light-strong)] bg-[#F4F3EF] px-3 py-2.5 text-sm text-[var(--ink-on-light)] placeholder:text-[var(--ink-on-light-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                  />
+                  <button
+                    type="submit"
+                    disabled={repressState === "sending"}
+                    className="shrink-0 border border-[#0A0A0A] bg-[#0A0A0A] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[#F4F3EF] transition hover:border-[var(--accent-ochre)]"
+                  >
+                    {t.records.repressCta}
+                  </button>
+                </div>
+              </form>
+            )
+          ) : (
+            <button
+              type="button"
+              onClick={() => addRecord(selectedRecord)}
+              className="flex w-full items-center justify-center gap-2 border border-[#0A0A0A] bg-[#0A0A0A] py-3 font-mono text-xs uppercase tracking-[0.2em] text-[#F4F3EF] transition hover:border-[var(--accent-emerald)]"
+            >
+              <Plus className="h-3.5 w-3.5" />
+              <span>
+                {selectedRecord.inventory.status === "preorder"
+                  ? t.records.preorderCta
+                  : t.records.addToBagCta}{" "}
+                —{" "}
+                {formatPrice(
+                  selectedRecord.inventory.priceCents,
+                  selectedRecord.inventory.currency
+                )}
+              </span>
+            </button>
+          )}
         </div>
       </div>
     </div>

@@ -50,6 +50,16 @@ export const UI_DICT = {
       addToBagCta: "Añadir a la Bolsa",
       preorderCta: "Reservar Edición",
       soldOutCta: "Edición Agotada",
+      cutSpeedLabel: "Corte",
+      stockistsLabel: "Tiendas / Distribución",
+      repressTitle: "Avisar si hay repress",
+      repressPlaceholder: "tu@email.com",
+      repressCta: "Avisarme",
+      repressSaved: "Te avisaremos si se reimprime esta referencia.",
+      vinylListLabel: "Lista Privada de Vinilo",
+      vinylListDesc: "Avisos prioritarios de prensajes limitados (300 copias) y restocks.",
+      vinylListCta: "Suscribirme",
+      vinylListDone: "Añadido a la lista privada de ANMUAR.",
     },
     soundcloud: {
       heading: "Archivo SoundCloud — Mixes, Live Sets y Podcasts",
@@ -99,7 +109,12 @@ export const UI_DICT = {
       specSystem: "Sistema",
       specArray: "Canales",
       specCycle: "Ciclo",
-      specEnvelope: "Acústica",
+      specEnvelope: "Espacio",
+      hearRoom: "Escuchar Atmósfera",
+      pauseRoom: "Pausar Atmósfera",
+      collaborationsTitle: "Colaboraciones Seleccionadas",
+      datesTitle: "Próximas Sesiones y Showcases",
+      datesCta: "Info / RA ↗",
     },
     studio: {
       eyebrow: "Studio",
@@ -172,6 +187,10 @@ export const UI_DICT = {
         { value: "general", label: "Mesa General" },
       ],
       cmsLink: "CMS Editorial",
+      demosTitle: "Envío de Demos y Press Kit",
+      demosRule:
+        "Demos: únicamente enlaces privados de SoundCloud con descarga habilitada (no aceptamos adjuntos MP3).",
+      pressKitCta: "Solicitar Press Kit / Technical Rider →",
     },
     player: {
       listen: "Escuchar",
@@ -233,6 +252,16 @@ export const UI_DICT = {
       addToBagCta: "Add to Bag",
       preorderCta: "Preorder Edition",
       soldOutCta: "Archive Sold Out",
+      cutSpeedLabel: "Cut",
+      stockistsLabel: "Stockists",
+      repressTitle: "Notify on Repress",
+      repressPlaceholder: "you@email.com",
+      repressCta: "Notify Me",
+      repressSaved: "You will be notified if this edition is repressed.",
+      vinylListLabel: "Private Vinyl List",
+      vinylListDesc: "First-pressing alerts for 300-copy vinyl editions and restocks.",
+      vinylListCta: "Join List",
+      vinylListDone: "Added to the ANMUAR private vinyl list.",
     },
     soundcloud: {
       heading: "SoundCloud Archive — Mixes, Live Sets & Podcasts",
@@ -282,7 +311,12 @@ export const UI_DICT = {
       specSystem: "System",
       specArray: "Array",
       specCycle: "Cycle",
-      specEnvelope: "Envelope",
+      specEnvelope: "Space",
+      hearRoom: "Hear the Room",
+      pauseRoom: "Pause Room",
+      collaborationsTitle: "Selected Collaborations",
+      datesTitle: "Upcoming Sessions & Showcases",
+      datesCta: "Info / RA ↗",
     },
     studio: {
       eyebrow: "Studio",
@@ -355,6 +389,10 @@ export const UI_DICT = {
         { value: "general", label: "General Desk" },
       ],
       cmsLink: "Editorial CMS",
+      demosTitle: "Demo Submissions & Press Kit",
+      demosRule:
+        "Demos: private SoundCloud links with downloads enabled only (no MP3 attachments).",
+      pressKitCta: "Request Label Press Kit / Technical Rider →",
     },
     player: {
       listen: "Listen",
@@ -419,32 +457,32 @@ export const ES_SPACE_COPY: Record<
   { title: string; summary: string; curatorialNotes: string }
 > = {
   "spc-01": {
-    title: "Pabellón Acústico Casa Terra",
+    title: "Nubel, Museo Reina Sofía",
     summary:
-      "Pabellón de escucha arquitectónica de cuatro canales diseñado con paredes de cal, bocinas de madera de abedul y programación circadiana en vinilo y audio generativo.",
+      "Curaduría musical y dirección artística a medida conectando la arquitectura del museo con paisajes electrónicos cálidos y narrativos del día a la noche.",
     curatorialNotes:
-      "El sonido evoluciona suavemente en tres estados diarios: quietud matinal, pulso orgánico vespertino y resonancia minimal nocturna.",
+      "El sonido evoluciona en tres estados deliberados: quietud matinal, texturas orgánicas de tarde y sesiones profundas al caer la noche.",
   },
   "spc-02": {
-    title: "Campo de 8 Canales Galeria Nua",
+    title: "Azotea del Círculo de Bellas Artes",
     summary:
-      "Paisaje sonoro espacial creado a medida para una retrospectiva de escultura monocroma. Ocho transductores ocultos generan bolsas de escucha sin contaminación entre salas.",
+      "Curaduría sonora al aire libre y programación de DJs en directo para la azotea cultural más icónica de Madrid, equilibrando claridad acústica y groove contenido.",
     curatorialNotes:
-      "El visitante percibe armónicos distintos al desplazarse entre las columnas de hormigón visto.",
+      "Diseñado alrededor de la transición del atardecer sin fatiga sonora, uniendo selectores en vinilo y electrónica melódica sutil.",
   },
   "spc-03": {
-    title: "Sala de Escucha Hotel Monolito",
+    title: "Lovo Bar y Harrison 1933",
     summary:
-      "Identidad musical permanente, biblioteca de 900 vinilos curados y consultoría acústica para un hotel independiente de diseño en Madrid.",
+      "Dirección musical nocturna, programación centrada en vinilo y ajuste acústico de graves cálidos para salas de escucha y coctelería de autor.",
     curatorialNotes:
-      "Incluye rotaciones trimestrales del archivo ANMUAR, cabina rotativa y sesiones íntimas de escucha mensual.",
+      "Construido sobre rango dinámico limpio y cercanía conversacional, donde deep minimal, dub y cortes balearic sostienen el espacio.",
   },
   "spc-04": {
-    title: "Resonancia al Aire Libre Solstice",
+    title: "Aarde, Picalagartos y Hard Rock Hotel",
     summary:
-      "Encuentro de escucha profunda al atardecer dentro de una cantera de piedra marés en Menorca, con audio direccional de mínimo impacto para la fauna nocturna.",
+      "Identidades musicales a medida y lineups curados para espacios de referencia en Madrid, tratando el sonido como un material arquitectónico esencial.",
     curatorialNotes:
-      "Sin excesos lumínicos: solo filamentos perimetrales cálidos y reflexión acústica natural de la roca.",
+      "Incluye curaduría estacional de catálogo, booking de selectores invitados y coherencia acústica entre salas, terrazas y lounges.",
   },
 };
 

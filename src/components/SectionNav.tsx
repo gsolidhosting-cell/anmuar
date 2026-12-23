@@ -75,6 +75,18 @@ function SocialIcons({ className = "" }: { className?: string }) {
           <path d="M12 6a6 6 0 0 1 5.2 3" />
         </svg>
       </a>
+
+      {/* Resident Advisor (RA) */}
+      <a
+        href="https://ra.co"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Resident Advisor"
+        title="Resident Advisor"
+        className={`${iconClass} font-mono text-[13px] font-medium tracking-[0.06em] leading-none`}
+      >
+        RA
+      </a>
     </div>
   );
 }

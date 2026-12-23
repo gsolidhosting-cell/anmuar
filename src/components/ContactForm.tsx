@@ -157,6 +157,27 @@ export function ContactForm({ settings }: ContactFormProps) {
                   <dd className="text-[var(--ink-on-dark-muted)]">{settings.location}</dd>
                 </div>
               </dl>
+
+              {/* Underground Pro Standard: Demo Policy & Press Kit Trigger */}
+              <div className="mt-7 space-y-2.5 border-b border-[var(--line-on-dark)] pb-7">
+                <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
+                  {t.contact.demosTitle}
+                </p>
+                <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                  {t.contact.demosRule}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setInquiryType("press");
+                    setSubject("Label Press Kit & Technical Rider Request");
+                    document.getElementById("contact-name")?.focus();
+                  }}
+                  className="inline-block border-b border-[var(--accent-cobalt)] pt-1 pb-0.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:opacity-75"
+                >
+                  {t.contact.pressKitCta}
+                </button>
+              </div>
             </div>
 
             {/* External Essential Links */}

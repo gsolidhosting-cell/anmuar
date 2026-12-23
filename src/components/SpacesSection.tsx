@@ -1,10 +1,13 @@
 "use client";
 
 import React, { useState } from "react";
+import { ArrowUpRight, Pause, Play } from "lucide-react";
 import type { SpaceProject } from "@/types/anmuar";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
+import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 import { ES_SPACE_COPY } from "@/lib/i18n";
+import { SEED_DATES, SELECTED_COLLABORATIONS } from "@/data/seed";
 
 interface SpacesSectionProps {
   spaces: SpaceProject[];
@@ -12,10 +15,29 @@ interface SpacesSectionProps {
 
 export function SpacesSection({ spaces }: SpacesSectionProps) {
   const { locale, t } = useLocale();
+  const { currentTrack, isPlaying, playTrack } = useAudio();
   const [selectedId, setSelectedId] = useState<string>(spaces[0]?.id ?? "");
   const activeSpace = spaces.find((s) => s.id === selectedId) ?? spaces[0];
   const activeEs =
     locale === "es" && activeSpace ? ES_SPACE_COPY[activeSpace.id] : undefined;
+
+  const activeMoodId = activeSpace ? `space-mood-${activeSpace.id}` : "";
+  const isMoodPlaying = Boolean(activeMoodId) && currentTrack?.id === activeMoodId && isPlaying;
+
+  const handlePlayMood = () => {
+    if (!activeSpace?.moodAudio) return;
+    playTrack({
+      id: activeMoodId,
+      sourceType: "direct",
+      title: activeSpace.moodAudio.title,
+      artist: `ANMUAR Spaces · ${activeSpace.title}`,
+      catalogRef: activeSpace.code,
+      artworkUrl: activeSpace.imageUrl,
+      accentColor: activeSpace.accentColor,
+      durationSec: activeSpace.moodAudio.durationSec,
+      srcUrl: activeSpace.moodAudio.url,
+    });
+  };
 
   return (
     <section
@@ -39,7 +61,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           </p>
         </div>
 
-        {/* Pure Editorial Split: Index List (7 cols) + Quiet Active Plate (5 cols) */}
+        {/* Pure Editorial Split: Index List (6 cols) + Active Plate & Mood Audio (6 cols) */}
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           {/* Left: 1px Hairline Index */}
           <div className="divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)] lg:col-span-6">
@@ -82,7 +104,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
             })}
           </div>
 
-          {/* Right: Clean Single Active Dossier (Zero nested boxes) */}
+          {/* Right: Clean Active Dossier + Hear the Room */}
           {activeSpace && (
             <div className="space-y-6 lg:col-span-6">
               <div className="overflow-hidden bg-[#111111]">
@@ -95,11 +117,24 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
               </div>
 
               <div className="space-y-3">
-                <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
                   <span>{activeSpace.venue}</span>
-                  <span>
-                    {activeSpace.location} · {activeSpace.year}
-                  </span>
+                  {activeSpace.moodAudio && (
+                    <button
+                      type="button"
+                      onClick={handlePlayMood}
+                      className="inline-flex items-center gap-2 border-b border-[var(--accent-cobalt)] pb-0.5 text-[var(--ink-on-dark)] transition hover:opacity-75"
+                    >
+                      {isMoodPlaying ? (
+                        <Pause className="h-3.5 w-3.5" />
+                      ) : (
+                        <Play className="h-3.5 w-3.5" />
+                      )}
+                      <span>
+                        {isMoodPlaying ? t.spaces.pauseRoom : t.spaces.hearRoom}
+                      </span>
+                    </button>
+                  )}
                 </div>
                 <p className="text-[15px] leading-relaxed text-[var(--ink-on-dark)]">
                   {activeEs?.summary || activeSpace.summary}
@@ -145,6 +180,69 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
               </dl>
             </div>
           )}
+        </div>
+
+        {/* Authentic Selected Collaborations (Pure Editorial Typography, Zero Corporate Logo Clutter) */}
+        <div className="mt-20 border-y border-[var(--line-on-dark)] py-12 text-center">
+          <p className="font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)]">
+            {t.spaces.collaborationsTitle}
+          </p>
+          <p className="mx-auto mt-5 max-w-4xl text-xl font-light leading-relaxed tracking-tight text-[var(--ink-on-dark)] sm:text-2xl">
+            {SELECTED_COLLABORATIONS.map((name, idx) => (
+              <React.Fragment key={name}>
+                <span>{name}</span>
+                {idx < SELECTED_COLLABORATIONS.length - 1 && (
+                  <span
+                    className="mx-3 text-[var(--ink-on-dark-faint)]"
+                    aria-hidden="true"
+                  >
+                    ·
+                  </span>
+                )}
+              </React.Fragment>
+            ))}
+          </p>
+        </div>
+
+        {/* Minimalist Upcoming Sessions & Showcases Agenda */}
+        <div className="mt-16">
+          <div className="mb-6 flex items-center justify-between">
+            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
+              <span className="status-dot bg-[var(--accent-crimson)]" />
+              <span>{t.spaces.datesTitle}</span>
+            </p>
+          </div>
+
+          <ul className="divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)]">
+            {SEED_DATES.map((ev) => (
+              <li
+                key={ev.id}
+                className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+              >
+                <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1">
+                  <span className="font-mono text-xs tabular-nums text-[var(--ink-on-dark-muted)]">
+                    {ev.date}
+                  </span>
+                  <span className="text-base font-light text-[var(--ink-on-dark)]">
+                    {ev.title}
+                  </span>
+                  <span className="font-mono text-xs text-[var(--ink-on-dark-faint)]">
+                    {ev.venue} · {ev.city}
+                  </span>
+                </div>
+
+                <a
+                  href={ev.ticketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex shrink-0 items-center gap-1 self-start font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] sm:self-auto"
+                >
+                  <span>{t.spaces.datesCta}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
