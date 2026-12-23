@@ -84,7 +84,7 @@ body {
   background-color: var(--surface-dark);
   color: var(--ink-on-dark);
   overflow-x: hidden;
-  padding-bottom: var(--player-height);
+  padding-bottom: 0;
 }
 
 /* Selection styling */

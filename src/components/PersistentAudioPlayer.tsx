@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ListMusic,
   Pause,
@@ -40,6 +40,14 @@ export function PersistentAudioPlayer() {
   } = useAudio();
 
   const [queueOpen, setQueueOpen] = useState(false);
+  const [dockDismissed, setDockDismissed] = useState(false);
+
+  // Automatically re-open the persistent dock whenever a track begins playing
+  useEffect(() => {
+    if (isPlaying && currentTrack) {
+      setDockDismissed(false);
+    }
+  }, [isPlaying, currentTrack]);
 
   const progressPct =
     duration > 0 ? Math.min(100, Math.max(0, (currentTime / duration) * 100)) : 0;
@@ -73,6 +81,38 @@ export function PersistentAudioPlayer() {
       }))
     );
   };
+
+  // Keep the pure-cinema hero completely unobstructed until the user starts playback.
+  // Once active, the player remains persistently docked across every section.
+  if (!currentTrack || dockDismissed) {
+    return (
+      <div className="fixed bottom-5 right-5 z-40 sm:bottom-6 sm:right-8">
+        <button
+          type="button"
+          onClick={() => {
+            setDockDismissed(false);
+            if (!currentTrack) {
+              handleQuickStart();
+            } else {
+              togglePlay();
+            }
+          }}
+          aria-label="Open ANMUAR Audio Deck and play"
+          className="inline-flex items-center gap-2.5 border border-[var(--line-on-dark-strong)] bg-[#0A0A0A]/88 px-4 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark)] backdrop-blur-md transition hover:border-[var(--accent-cobalt)]"
+        >
+          <span
+            className={`status-dot ${
+              isPlaying
+                ? "bg-[var(--accent-emerald)] animate-live-dot"
+                : "bg-[var(--accent-cobalt)]"
+            }`}
+          />
+          <span>{currentTrack ? currentTrack.catalogRef || "Deck" : "Listen"}</span>
+          <Play className="h-3.5 w-3.5" />
+        </button>
+      </div>
+    );
+  }
 
   const handleScrub = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!currentTrack || duration <= 0) return;
@@ -392,6 +432,20 @@ export function PersistentAudioPlayer() {
             <ListMusic className="h-4 w-4" />
             <span className="hidden sm:inline">Queue</span>
             <span>({queue.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (isPlaying) togglePlay();
+              setQueueOpen(false);
+              setDockDismissed(true);
+            }}
+            aria-label="Minimize audio player"
+            title="Minimize player"
+            className="p-1.5 text-[var(--ink-on-dark-faint)] transition hover:text-[var(--ink-on-dark)]"
+          >
+            <X className="h-4 w-4" />
           </button>
         </div>
       </div>

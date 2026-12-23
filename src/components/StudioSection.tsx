@@ -4,7 +4,7 @@ import React from "react";
 import { Pause, Play } from "lucide-react";
 import type { StudioProject } from "@/types/anmuar";
 import { useAudio } from "@/context/AudioContext";
-import { ACCENT_DOT_CLASS, ACCENT_HOVER_BORDER_CLASS } from "@/lib/accents";
+import { ACCENT_DOT_CLASS } from "@/lib/accents";
 
 interface StudioSectionProps {
   projects: StudioProject[];
@@ -13,21 +13,18 @@ interface StudioSectionProps {
 const STUDIO_PROCESS = [
   {
     step: "01",
-    title: "Acoustic & Cultural Audit",
-    detail:
-      "Mapping architectural reverb profiles, brand cadence, and listening context before a single frequency is sculpted.",
+    title: "Acoustic Audit",
+    detail: "Mapping architectural reverb profiles, brand cadence, and listening context.",
   },
   {
     step: "02",
-    title: "Sonic Grammar & Recording",
-    detail:
-      "Hardware synthesis, field-recorded room impulses, and bespoke compositions tuned for spatial warmth and clarity.",
+    title: "Sonic Grammar",
+    detail: "Hardware synthesis, field-recorded impulses, and bespoke compositions.",
   },
   {
     step: "03",
-    title: "Mastering & Spatial Integration",
-    detail:
-      "Delivery across vinyl lacquer, multi-channel installations, film theatrical mixes, and adaptive hospitality systems.",
+    title: "Spatial Integration",
+    detail: "Delivery across vinyl lacquer, film theatrical mixes, and multi-channel spaces.",
   },
 ];
 
@@ -52,133 +49,93 @@ export function StudioSection({ projects }: StudioSectionProps) {
   return (
     <section
       id="studio"
-      className="surface-dark border-t border-[var(--line-on-dark)] bg-[#0C0C0C] py-20 sm:py-28"
+      className="surface-dark border-t border-[var(--line-on-dark)] bg-[#0C0C0C] py-24 sm:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         {/* Header */}
-        <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-dark-muted)]">
               <span className="status-dot bg-[var(--accent-ochre)]" />
-              <span>03 / #STUDIO — SONIC DIRECTION &amp; AUDITORY IDENTITY</span>
+              <span>Studio</span>
             </p>
-            <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl lg:text-[54px]">
+            <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-5xl">
               Coherence over noise.
             </h2>
           </div>
           <p className="text-base leading-relaxed text-[var(--ink-on-dark-muted)] lg:col-span-5">
-            A dedicated creative studio where sound, visual minimalism, and context converge—developing auditory identities, original scores, and spatial sound design for cultural institutions and visionary studios.
+            Sonic direction, auditory identities, original film scores, and spatial sound design for cultural institutions.
           </p>
         </div>
 
-        {/* Process Triad */}
-        <div className="mb-14 grid grid-cols-1 divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] md:grid-cols-3 md:divide-x md:divide-y-0">
+        {/* Minimal Hairline Process Triad */}
+        <div className="mb-16 grid grid-cols-1 gap-8 border-y border-[var(--line-on-dark)] py-8 md:grid-cols-3">
           {STUDIO_PROCESS.map((phase) => (
-            <div key={phase.step} className="p-7">
+            <div key={phase.step}>
               <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-dark-faint)]">
-                PHASE {phase.step}
+                {phase.step}
               </span>
-              <h3 className="mt-2.5 text-lg font-medium text-[var(--ink-on-dark)]">
+              <h3 className="mt-2 text-lg font-light text-[var(--ink-on-dark)]">
                 {phase.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+              <p className="mt-2 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                 {phase.detail}
               </p>
             </div>
           ))}
         </div>
 
-        {/* Selected Works / Case Studies */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Clean Borderless 2-Column Case Studies */}
+        <div className="grid grid-cols-1 gap-x-10 gap-y-16 lg:grid-cols-2">
           {projects.map((project) => {
             const excerptId = `studio-${project.id}`;
             const active = currentTrack?.id === excerptId && isPlaying;
 
             return (
-              <article
-                key={project.id}
-                className={`flex flex-col justify-between border border-[var(--line-on-dark)] bg-[#0A0A0A] transition ${ACCENT_HOVER_BORDER_CLASS[project.accentColor]}`}
-              >
-                <div>
-                  {/* Top Bar */}
-                  <div className="flex items-center justify-between border-b border-[var(--line-on-dark)] px-5 py-3.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
-                    <span className="flex items-center gap-2">
-                      <span className={`status-dot ${ACCENT_DOT_CLASS[project.accentColor]}`} />
-                      <span>{project.code}</span>
-                      <span className="text-[var(--ink-on-dark-faint)]">/</span>
-                      <span>{project.discipline}</span>
-                    </span>
-                    <span>{project.year}</span>
-                  </div>
-
-                  {/* Visual Study Plate */}
-                  <div className="border-b border-[var(--line-on-dark)]">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={project.imageUrl}
-                      alt={`${project.code} ${project.title}`}
-                      loading="lazy"
-                      className="aspect-[16/9] w-full object-cover"
-                    />
-                  </div>
-
-                  {/* Narrative */}
-                  <div className="p-6">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
-                      Partner: {project.client}
-                    </p>
-                    <h3 className="mt-2 text-2xl font-light tracking-tight text-[var(--ink-on-dark)]">
-                      {project.title}
-                    </h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-[var(--ink-on-dark-muted)]">
-                      {project.summary}
-                    </p>
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--ink-on-dark-faint)]">
-                      {project.processNotes}
-                    </p>
-
-                    {/* Deliverables Tags */}
-                    <ul className="mt-5 flex flex-wrap gap-2">
-                      {project.deliverables.map((del) => (
-                        <li
-                          key={del}
-                          className="border border-[var(--line-on-dark)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.12em] text-[var(--ink-on-dark-muted)]"
-                        >
-                          {del}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+              <article key={project.id} className="group flex flex-col">
+                <div className="overflow-hidden bg-[#121212]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={project.imageUrl}
+                    alt={`${project.code} ${project.title}`}
+                    loading="lazy"
+                    className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+                  />
                 </div>
 
-                {/* Audio Study Footer */}
-                {project.audioExcerpt && (
-                  <div className="flex items-center justify-between gap-3 border-t border-[var(--line-on-dark)] px-6 py-4">
-                    <div className="min-w-0">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
-                        Audio Study
-                      </p>
-                      <p className="truncate font-mono text-sm text-[var(--ink-on-dark)]">
-                        {project.audioExcerpt.title}
-                      </p>
-                    </div>
+                <div className="mt-5 flex items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                  <span className="flex items-center gap-2">
+                    <span className={`status-dot ${ACCENT_DOT_CLASS[project.accentColor]}`} />
+                    <span>{project.code}</span>
+                    <span className="text-[var(--ink-on-dark-faint)]">·</span>
+                    <span>{project.discipline}</span>
+                  </span>
+                  <span>{project.year}</span>
+                </div>
+
+                <h3 className="mt-2 text-2xl font-light tracking-tight text-[var(--ink-on-dark)]">
+                  {project.title}
+                </h3>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--ink-on-dark-muted)]">
+                  {project.summary}
+                </p>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-on-dark)] pt-4">
+                  <p className="font-mono text-xs text-[var(--ink-on-dark-faint)]">
+                    {project.deliverables.join(" · ")}
+                  </p>
+
+                  {project.audioExcerpt && (
                     <button
                       type="button"
                       onClick={() => handlePlayExcerpt(project)}
-                      className={`inline-flex shrink-0 items-center gap-2 border px-3.5 py-2 font-mono text-xs uppercase tracking-[0.16em] transition ${
-                        active
-                          ? "border-[var(--accent-cobalt)] text-[var(--ink-on-dark)]"
-                          : "border-[var(--line-on-dark-strong)] text-[var(--ink-on-dark-muted)] hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
-                      }`}
+                      className="inline-flex shrink-0 items-center gap-2 border-b border-[var(--accent-cobalt)] pb-0.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:opacity-75"
                     >
                       {active ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                      <span>{active ? "Pause" : "Listen"}</span>
-                      <span className="text-[var(--ink-on-dark-faint)]">
-                        {project.audioExcerpt.duration}
-                      </span>
+                      <span>{active ? "Pause Study" : "Listen Study"}</span>
                     </button>
-                  </div>
-                )}
+                  )}
+                </div>
               </article>
             );
           })}

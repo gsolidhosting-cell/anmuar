@@ -179,12 +179,12 @@ export function ContactForm({ settings }: ContactFormProps) {
             </div>
           </div>
 
-          {/* Right Column: Validated Form */}
+          {/* Right Column: Validated Minimalist Hairline Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-[var(--line-on-dark)] bg-[#0C0C0C] p-6 sm:p-8"
+              className="border-t border-[var(--line-on-dark)] pt-8 lg:border-t-0 lg:pt-0"
             >
               {/* Hidden honeypot */}
               <input
@@ -213,7 +213,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Elena Vance / Sala Nua"
-                    className="mt-2 w-full border border-[var(--line-on-dark)] bg-[#090909] px-4 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                   {status.fieldErrors?.name?.[0] && (
                     <p className="mt-1.5 font-mono text-xs text-[var(--accent-crimson)]">
@@ -236,7 +236,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@studio.com"
-                    className="mt-2 w-full border border-[var(--line-on-dark)] bg-[#090909] px-4 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                   {status.fieldErrors?.email?.[0] && (
                     <p className="mt-1.5 font-mono text-xs text-[var(--accent-crimson)]">
@@ -258,7 +258,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     id="contact-channel"
                     value={inquiryType}
                     onChange={(e) => setInquiryType(e.target.value)}
-                    className="mt-2 w-full border border-[var(--line-on-dark)] bg-[#090909] px-4 py-3 font-mono text-sm text-[var(--ink-on-dark)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-[#080808] px-0 py-3 font-mono text-sm text-[var(--ink-on-dark)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   >
                     {CHANNELS.map((ch) => (
                       <option key={ch.value} value={ch.value}>
@@ -282,7 +282,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Autumn Listening Room Commission"
-                    className="mt-2 w-full border border-[var(--line-on-dark)] bg-[#090909] px-4 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                    className="mt-2 w-full border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                   />
                   {status.fieldErrors?.subject?.[0] && (
                     <p className="mt-1.5 font-mono text-xs text-[var(--accent-crimson)]">
@@ -306,7 +306,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share venue context, dates, links, or project brief..."
-                  className="mt-2 w-full resize-y border border-[var(--line-on-dark)] bg-[#090909] px-4 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
+                  className="mt-2 w-full resize-y border-b border-[var(--line-on-dark-strong)] bg-transparent px-0 py-3 text-[15px] text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
                 />
                 {status.fieldErrors?.message?.[0] && (
                   <p className="mt-1.5 font-mono text-xs text-[var(--accent-crimson)]">
