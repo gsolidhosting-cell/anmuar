@@ -14,6 +14,78 @@ const NAV_ITEMS = [
   { id: "contact", label: "Contact", href: "/#contact" },
 ] as const;
 
+function SocialIcons({ className = "" }: { className?: string }) {
+  const iconClass =
+    "text-[var(--ink-on-dark-muted)] opacity-60 transition duration-200 hover:text-[var(--ink-on-dark)] hover:opacity-100";
+
+  return (
+    <div className={`flex items-center gap-3.5 ${className}`} aria-label="Social links">
+      {/* SoundCloud */}
+      <a
+        href="https://soundcloud.com/anmuar-records"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="SoundCloud"
+        title="SoundCloud"
+        className={iconClass}
+      >
+        <svg viewBox="0 0 24 24" className="h-[15px] w-[15px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M3 15v-2" />
+          <path d="M6 16v-5" />
+          <path d="M9 16V9" />
+          <path d="M12 16V8.5a4.5 4.5 0 0 1 7.6 2.1A3.2 3.2 0 0 1 18.8 16H12Z" />
+        </svg>
+      </a>
+
+      {/* Instagram */}
+      <a
+        href="https://instagram.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Instagram"
+        title="Instagram"
+        className={iconClass}
+      >
+        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.7" fill="currentColor" stroke="none" />
+        </svg>
+      </a>
+
+      {/* Bandcamp */}
+      <a
+        href="https://bandcamp.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Bandcamp"
+        title="Bandcamp"
+        className={iconClass}
+      >
+        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" aria-hidden="true">
+          <polygon points="3,17 9.5,7 21,7 14.5,17" />
+        </svg>
+      </a>
+
+      {/* Discogs */}
+      <a
+        href="https://discogs.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Discogs"
+        title="Discogs"
+        className={iconClass}
+      >
+        <svg viewBox="0 0 24 24" className="h-[14px] w-[14px]" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <circle cx="12" cy="12" r="2.2" />
+          <path d="M12 6a6 6 0 0 1 5.2 3" />
+        </svg>
+      </a>
+    </div>
+  );
+}
+
 export function SectionNav() {
   const { itemCount, openCart } = useCart();
   const { isPlaying } = useAudio();
@@ -109,8 +181,15 @@ export function SectionNav() {
           })}
         </nav>
 
-        {/* Minimalist Bag & Mobile Trigger */}
-        <div className="flex items-center gap-4">
+        {/* Minimalist Social Icons + Bag & Mobile Trigger */}
+        <div className="flex items-center gap-5">
+          <SocialIcons className="hidden lg:flex" />
+
+          <span
+            className="hidden h-3.5 w-px bg-[var(--line-on-dark)] lg:block"
+            aria-hidden="true"
+          />
+
           <button
             type="button"
             onClick={openCart}
@@ -173,6 +252,13 @@ export function SectionNav() {
               );
             })}
           </ul>
+
+          <div className="mt-6 flex items-center justify-between border-t border-[var(--line-on-dark)] pt-5">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
+              Channels
+            </span>
+            <SocialIcons />
+          </div>
         </nav>
       )}
     </header>
