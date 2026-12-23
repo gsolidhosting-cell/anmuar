@@ -182,27 +182,48 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           )}
         </div>
 
-        {/* Authentic Selected Collaborations — Calibrated Monochrome Partner Logos */}
-        <div className="mt-20 border-y border-[var(--line-on-dark)] py-14">
-          <p className="text-center font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)]">
+        {/* Authentic Selected Collaborations — Infinite Leftward Monochrome Logo Marquee */}
+        <div className="mt-20 border-y border-[var(--line-on-dark)] py-16 sm:py-20">
+          <p className="mb-12 text-center font-mono text-xs uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)] sm:mb-14">
             {t.spaces.collaborationsTitle}
           </p>
-          <div className="mx-auto mt-9 flex max-w-5xl flex-wrap items-center justify-center gap-x-10 gap-y-8 sm:gap-x-14 sm:gap-y-10">
-            {PARTNER_LOGOS.map((logo) => (
-              <div
-                key={logo.name}
-                title={logo.name}
-                className="flex items-center justify-center opacity-55 transition duration-300 hover:opacity-100"
-              >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={logo.src}
-                  alt={logo.name}
-                  loading="lazy"
-                  className={`${logo.heightClass} w-auto max-w-[170px] object-contain`}
-                />
-              </div>
-            ))}
+
+          <div className="marquee-wrapper relative w-full overflow-hidden py-2">
+            {/* Soft matte-black edge fades (desktop & mobile) */}
+            <div
+              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent sm:w-28"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#0A0A0A] via-[#0A0A0A]/80 to-transparent sm:w-28"
+              aria-hidden="true"
+            />
+
+            <div className="animate-logo-marquee items-center">
+              {[0, 1].map((trackIdx) => (
+                <div
+                  key={trackIdx}
+                  aria-hidden={trackIdx === 1}
+                  className="flex shrink-0 items-center gap-12 pr-12 sm:gap-20 sm:pr-20"
+                >
+                  {PARTNER_LOGOS.map((logo) => (
+                    <div
+                      key={`${trackIdx}-${logo.name}`}
+                      title={logo.name}
+                      className="flex shrink-0 items-center justify-center opacity-55 transition duration-300 hover:opacity-100"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={logo.src}
+                        alt={trackIdx === 0 ? logo.name : ""}
+                        loading="lazy"
+                        className={`${logo.heightClass} w-auto max-w-[130px] object-contain sm:max-w-[170px]`}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 

@@ -215,6 +215,42 @@ section[id] {
   animation-play-state: paused;
 }
 
+/* Seamless infinite leftward marquee for Selected Collaborations partner logos */
+@keyframes logoMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-logo-marquee {
+  display: flex;
+  width: max-content;
+  animation: logoMarqueeLeft 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrapper:hover .animate-logo-marquee {
+  animation-play-state: paused;
+}
+
+@media (max-width: 640px) {
+  .animate-logo-marquee {
+    animation-duration: 20s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-logo-marquee {
+    animation: none !important;
+    flex-wrap: wrap;
+    width: 100%;
+    justify-content: center;
+  }
+}
+
 /* Custom thin scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
