@@ -248,9 +248,18 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
       <div className="relative z-10 mx-auto my-auto w-full max-w-[1440px] px-4 py-14 sm:px-8 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.26em] text-[var(--ink-on-dark-muted)]">
-              INDEX 00 / INDEPENDENT SOUND PLATFORM
-            </p>
+            <div className="mb-6 flex items-center gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/artworks/logo-light.png"
+                alt="anmuar"
+                className="h-8 w-auto object-contain sm:h-10"
+              />
+              <span className="h-px w-8 bg-[var(--line-on-dark-strong)]" aria-hidden="true" />
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[var(--ink-on-dark-muted)]">
+                INDEX 00 / SOUND &amp; ART PLATFORM
+              </p>
+            </div>
             <h1 className="max-w-3xl text-4xl font-light leading-[1.04] tracking-[-0.03em] text-[var(--ink-on-dark)] sm:text-6xl lg:text-[72px]">
               Resonance, stillness, and physical archive.
             </h1>

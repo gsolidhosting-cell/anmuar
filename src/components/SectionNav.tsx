@@ -51,6 +51,7 @@ export function SectionNav() {
         <Link
           href="/#hero"
           onClick={() => setMobileOpen(false)}
+          aria-label="anmuar home"
           className="group flex items-center gap-3 text-[var(--ink-on-dark)]"
         >
           <span
@@ -65,9 +66,12 @@ export function SectionNav() {
               }`}
             />
           </span>
-          <span className="font-mono text-sm font-medium tracking-[0.28em]">
-            ANMUAR
-          </span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/artworks/logo-light.png"
+            alt="anmuar"
+            className="h-[19px] w-auto object-contain transition opacity-95 group-hover:opacity-100"
+          />
         </Link>
 
         {/* Desktop Navigation */}

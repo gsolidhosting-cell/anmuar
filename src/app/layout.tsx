@@ -62,6 +62,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: siteUrl,
   },
+  icons: {
+    icon: "/artworks/logo.jpg",
+    apple: "/artworks/logo.jpg",
+  },
 };
 
 export const viewport: Viewport = {

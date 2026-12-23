@@ -355,8 +355,13 @@ export function ContactForm({ settings }: ContactFormProps) {
         {/* Minimal Archival Footer */}
         <footer className="mt-20 border-t border-[var(--line-on-dark)] pt-8">
           <div className="flex flex-col items-start justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-faint)] sm:flex-row sm:items-center">
-            <div className="flex items-center gap-3">
-              <span className="text-[var(--ink-on-dark)]">ANMUAR</span>
+            <div className="flex items-center gap-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/artworks/logo-light.png"
+                alt="anmuar"
+                className="h-4 w-auto object-contain opacity-90"
+              />
               <span>© {new Date().getFullYear()} Animals · Music · Art</span>
             </div>
             <div className="flex flex-wrap items-center gap-5">
