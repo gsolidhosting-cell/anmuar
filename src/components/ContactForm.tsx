@@ -10,7 +10,7 @@ interface ContactFormProps {
 }
 
 export function ContactForm({ settings }: ContactFormProps) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [inquiryType, setInquiryType] = useState<string>("booking");
@@ -155,7 +155,9 @@ export function ContactForm({ settings }: ContactFormProps) {
                   {t.contact.demosTitle}
                 </p>
                 <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
-                  {t.contact.demosRule}
+                  {locale === "es"
+                    ? settings.demosRuleEs || t.contact.demosRule
+                    : settings.demosRuleEn || t.contact.demosRule}
                 </p>
                 <button
                   type="button"
@@ -171,25 +173,43 @@ export function ContactForm({ settings }: ContactFormProps) {
               </div>
             </div>
 
-            {/* External Essential Links */}
+            {/* External Essential Links (CMS-driven from Site Settings) */}
             <div className="mt-8 flex flex-wrap gap-2.5">
               {[
-                { label: "SoundCloud", href: settings.soundcloudProfileUrl, border: "hover:border-[var(--accent-emerald)]" },
-                { label: "Instagram", href: "https://instagram.com", border: "hover:border-[var(--accent-magenta)]" },
-                { label: "Bandcamp", href: "https://bandcamp.com", border: "hover:border-[var(--accent-cobalt)]" },
-                { label: "Discogs", href: "https://discogs.com", border: "hover:border-[var(--accent-ochre)]" },
-              ].map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] ${link.border}`}
-                >
-                  <span>{link.label}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              ))}
+                settings.soundcloudProfileUrl
+                  ? { label: "SoundCloud", href: settings.soundcloudProfileUrl, border: "hover:border-[var(--accent-emerald)]" }
+                  : null,
+                settings.bandcampUrl
+                  ? { label: "Bandcamp", href: settings.bandcampUrl, border: "hover:border-[var(--accent-cobalt)]" }
+                  : null,
+                settings.beatportUrl
+                  ? { label: "Beatport", href: settings.beatportUrl, border: "hover:border-[var(--accent-emerald)]" }
+                  : null,
+                settings.instagramUrl
+                  ? { label: "Instagram", href: settings.instagramUrl, border: "hover:border-[var(--accent-magenta)]" }
+                  : null,
+                settings.discogsUrl
+                  ? { label: "Discogs", href: settings.discogsUrl, border: "hover:border-[var(--accent-ochre)]" }
+                  : null,
+                settings.residentAdvisorUrl
+                  ? { label: "RA", href: settings.residentAdvisorUrl, border: "hover:border-[var(--accent-crimson)]" }
+                  : null,
+              ]
+                .filter(
+                  (x): x is { label: string; href: string; border: string } => Boolean(x)
+                )
+                .map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 border border-[var(--line-on-dark)] px-4 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] ${link.border}`}
+                  >
+                    <span>{link.label}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                ))}
             </div>
           </div>
 

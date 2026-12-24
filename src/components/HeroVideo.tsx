@@ -19,7 +19,16 @@ interface HeroVideoProps {
 export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const { playTrack, currentTrack, isPlaying } = useAudio();
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
+
+  const heroHeadline =
+    locale === "es"
+      ? settings.heroHeadlineEs || t.hero.headline
+      : settings.heroHeadlineEn || t.hero.headline;
+  const heroSubline =
+    locale === "es"
+      ? settings.heroSublineEs || t.hero.subline
+      : settings.heroSublineEn || t.hero.subline;
 
   const [videoPlaying, setVideoPlaying] = useState(true);
   const [videoMuted, setVideoMuted] = useState(true);
@@ -165,10 +174,10 @@ export function HeroVideo({ settings, featuredRecord }: HeroVideoProps) {
         <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <h1 className="text-4xl font-light leading-[1.06] tracking-[-0.03em] text-[var(--ink-on-dark)] sm:text-6xl lg:text-[68px]">
-              {t.hero.headline}
+              {heroHeadline}
             </h1>
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-[var(--ink-on-dark-muted)] sm:text-base">
-              {t.hero.subline}
+              {heroSubline}
             </p>
           </div>
 

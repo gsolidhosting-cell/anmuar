@@ -12,9 +12,10 @@ import { ES_RECORD_COPY } from "@/lib/i18n";
 
 interface RecordGridProps {
   records: VinylRecord[];
+  enableDirectStore?: boolean;
 }
 
-export function RecordGrid({ records }: RecordGridProps) {
+export function RecordGrid({ records, enableDirectStore = false }: RecordGridProps) {
   const { currentTrack, isPlaying, playTrack } = useAudio();
   const { addRecord, openRecordDrawer } = useCart();
   const { locale, t } = useLocale();
@@ -22,13 +23,26 @@ export function RecordGrid({ records }: RecordGridProps) {
   const [formatFilter, setFormatFilter] = useState<"all" | RecordFormat>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | InventoryStatus>("all");
 
-  const formatFilters: Array<{ value: "all" | RecordFormat; label: string }> = [
-    { value: "all", label: t.records.filterAll },
-    { value: "LP", label: "LP" },
-    { value: '12"', label: '12"' },
-    { value: "limited", label: t.records.filterLimited },
-    { value: "digital", label: t.records.filterDigital },
-  ];
+  const hasAnyDirectSale = useMemo(
+    () =>
+      enableDirectStore ||
+      records.some(
+        (rec) => rec.purchaseMode === "direct_vinyl" || rec.purchaseMode === "both"
+      ),
+    [records, enableDirectStore]
+  );
+
+  const availableFormats = useMemo(() => {
+    const present = new Set(records.map((r) => r.format));
+    const all: Array<{ value: "all" | RecordFormat; label: string }> = [
+      { value: "all", label: t.records.filterAll },
+      { value: "LP", label: "LP" },
+      { value: '12"', label: '12"' },
+      { value: "limited", label: t.records.filterLimited },
+      { value: "digital", label: t.records.filterDigital },
+    ];
+    return all.filter((f) => f.value === "all" || present.has(f.value));
+  }, [records, t.records.filterAll, t.records.filterLimited, t.records.filterDigital]);
 
   const statusFilters: Array<{ value: "all" | InventoryStatus; label: string; dot?: string }> = [
     { value: "all", label: t.records.statusAll },
@@ -40,10 +54,12 @@ export function RecordGrid({ records }: RecordGridProps) {
   const filtered = useMemo(() => {
     return records.filter((rec) => {
       if (formatFilter !== "all" && rec.format !== formatFilter) return false;
-      if (statusFilter !== "all" && rec.inventory.status !== statusFilter) return false;
+      if (hasAnyDirectSale && statusFilter !== "all" && rec.inventory.status !== statusFilter) {
+        return false;
+      }
       return true;
     });
-  }, [records, formatFilter, statusFilter]);
+  }, [records, formatFilter, statusFilter, hasAnyDirectSale]);
 
   const handlePlayRelease = (e: React.MouseEvent, record: VinylRecord) => {
     e.stopPropagation();
@@ -65,48 +81,54 @@ export function RecordGrid({ records }: RecordGridProps) {
   return (
     <div>
       {/* Minimalist Plain-Text Filter Strip */}
-      <div className="mb-12 flex flex-col gap-4 border-b border-[var(--line-on-light)] pb-5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-6">
-          {formatFilters.map((f) => {
-            const active = formatFilter === f.value;
-            return (
-              <button
-                key={f.value}
-                type="button"
-                onClick={() => setFormatFilter(f.value)}
-                className={`border-b pb-1 font-mono text-xs uppercase tracking-[0.18em] transition ${
-                  active
-                    ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
-                    : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
+      {(availableFormats.length > 2 || hasAnyDirectSale) && (
+        <div className="mb-12 flex flex-col gap-4 border-b border-[var(--line-on-light)] pb-5 lg:flex-row lg:items-center lg:justify-between">
+          {availableFormats.length > 2 && (
+            <div className="flex flex-wrap items-center gap-6">
+              {availableFormats.map((f) => {
+                const active = formatFilter === f.value;
+                return (
+                  <button
+                    key={f.value}
+                    type="button"
+                    onClick={() => setFormatFilter(f.value)}
+                    className={`border-b pb-1 font-mono text-xs uppercase tracking-[0.18em] transition ${
+                      active
+                        ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
+                        : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
 
-        <div className="flex flex-wrap items-center gap-5">
-          {statusFilters.map((s) => {
-            const active = statusFilter === s.value;
-            return (
-              <button
-                key={s.value}
-                type="button"
-                onClick={() => setStatusFilter(s.value)}
-                className={`inline-flex items-center gap-1.5 border-b pb-1 font-mono text-xs uppercase tracking-[0.16em] transition ${
-                  active
-                    ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
-                    : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
-                }`}
-              >
-                {s.dot && <span className={`status-dot ${s.dot}`} />}
-                <span>{s.label}</span>
-              </button>
-            );
-          })}
+          {hasAnyDirectSale && (
+            <div className="flex flex-wrap items-center gap-5">
+              {statusFilters.map((s) => {
+                const active = statusFilter === s.value;
+                return (
+                  <button
+                    key={s.value}
+                    type="button"
+                    onClick={() => setStatusFilter(s.value)}
+                    className={`inline-flex items-center gap-1.5 border-b pb-1 font-mono text-xs uppercase tracking-[0.16em] transition ${
+                      active
+                        ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
+                        : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
+                    }`}
+                  >
+                    {s.dot && <span className={`status-dot ${s.dot}`} />}
+                    <span>{s.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </div>
-      </div>
+      )}
 
       {/* Borderless Gallery Catalogue Grid */}
       {filtered.length === 0 ? (
@@ -121,9 +143,19 @@ export function RecordGrid({ records }: RecordGridProps) {
               0,
               record.inventory.stockQty - record.inventory.reservedQty
             );
+            const isDirectSale =
+              record.purchaseMode === "direct_vinyl" ||
+              record.purchaseMode === "both" ||
+              enableDirectStore;
             const isSoldOut = record.inventory.status === "sold_out" || availableQty === 0;
             const isCurrentRecordPlaying =
               isPlaying && currentTrack?.catalogRef === record.catalogNumber;
+            const formatLabel =
+              locale === "es"
+                ? record.formatLabelEs ||
+                  ES_RECORD_COPY[record.id]?.formatLabel ||
+                  record.formatLabel
+                : record.formatLabel;
 
             return (
               <article key={record.id} className="group flex flex-col">
@@ -188,22 +220,27 @@ export function RecordGrid({ records }: RecordGridProps) {
                       {record.title}
                     </button>
                     <p className="mt-0.5 font-mono text-xs text-[var(--ink-on-light-faint)]">
-                      {locale === "es"
-                        ? ES_RECORD_COPY[record.id]?.formatLabel || record.formatLabel
-                        : record.formatLabel}
+                      {formatLabel}
                     </p>
                   </div>
 
                   <div className="flex shrink-0 flex-col items-end">
-                    <span className="flex items-center gap-2 font-mono text-sm font-medium tabular-nums text-[var(--ink-on-light)]">
-                      <span>
-                        {formatPrice(record.inventory.priceCents, record.inventory.currency)}
+                    {isDirectSale ? (
+                      <span className="flex items-center gap-2 font-mono text-sm font-medium tabular-nums text-[var(--ink-on-light)]">
+                        <span>
+                          {formatPrice(record.inventory.priceCents, record.inventory.currency)}
+                        </span>
+                        <span
+                          className={`status-dot ${statusMeta.dotClass}`}
+                          title={statusMeta.label}
+                        />
                       </span>
-                      <span
-                        className={`status-dot ${statusMeta.dotClass}`}
-                        title={statusMeta.label}
-                      />
-                    </span>
+                    ) : (
+                      <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-light-muted)]">
+                        <span>{t.records.digitalBadge}</span>
+                        <span className="status-dot bg-[var(--accent-emerald)]" />
+                      </span>
+                    )}
 
                     <div className="mt-2.5 flex items-center gap-4 font-mono text-xs uppercase tracking-[0.14em]">
                       <button
@@ -213,7 +250,16 @@ export function RecordGrid({ records }: RecordGridProps) {
                       >
                         {t.records.tracklist}
                       </button>
-                      {isSoldOut ? (
+
+                      {!isDirectSale ? (
+                        <button
+                          type="button"
+                          onClick={() => openRecordDrawer(record)}
+                          className="border-b border-[var(--ink-on-light)] pb-0.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-cobalt)]"
+                        >
+                          {t.records.getRelease}
+                        </button>
+                      ) : isSoldOut ? (
                         <button
                           type="button"
                           onClick={() => openRecordDrawer(record)}

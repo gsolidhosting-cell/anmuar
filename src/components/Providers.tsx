@@ -2,6 +2,7 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
+import type { SiteSettings } from "@/types/anmuar";
 import { AudioProvider } from "@/context/AudioContext";
 import { CartProvider } from "@/context/CartContext";
 import { LocaleProvider } from "@/context/LocaleContext";
@@ -10,7 +11,17 @@ import { PersistentAudioPlayer } from "@/components/PersistentAudioPlayer";
 import { CartDrawer } from "@/components/CartDrawer";
 import { RecordDrawer } from "@/components/RecordDrawer";
 
-export function Providers({ children }: { children: React.ReactNode }) {
+interface ProvidersProps {
+  children: React.ReactNode;
+  settings: SiteSettings;
+  showDirectBag: boolean;
+}
+
+export function Providers({
+  children,
+  settings,
+  showDirectBag,
+}: ProvidersProps) {
   const pathname = usePathname();
   const isSanityStudio = pathname?.startsWith("/studio-cms");
 
@@ -18,12 +29,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <LocaleProvider>
       <AudioProvider>
         <CartProvider>
-          {!isSanityStudio && <SectionNav />}
+          {!isSanityStudio && (
+            <SectionNav settings={settings} showDirectBag={showDirectBag} />
+          )}
           {children}
           {!isSanityStudio && (
             <>
-              <RecordDrawer />
-              <CartDrawer />
+              <RecordDrawer enableDirectStore={settings.enableDirectStore} />
+              {showDirectBag && <CartDrawer />}
               <PersistentAudioPlayer />
             </>
           )}

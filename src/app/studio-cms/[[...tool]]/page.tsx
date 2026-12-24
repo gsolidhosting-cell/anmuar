@@ -26,9 +26,9 @@ export default function StudioCmsPage() {
           <p className="mt-3 text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
             Set <code className="text-[var(--ink-on-dark)]">NEXT_PUBLIC_SANITY_PROJECT_ID</code> and{" "}
             <code className="text-[var(--ink-on-dark)]">NEXT_PUBLIC_SANITY_DATASET</code> in{" "}
-            <code className="text-[var(--ink-on-dark)]">.env.local</code> to mount the embedded ANMUAR Editorial CMS for{" "}
-            <code>record</code>, <code>space</code>, <code>studioProject</code>, <code>careGuide</code>, and{" "}
-            <code>siteSettings</code>.
+            <code className="text-[var(--ink-on-dark)]">.env.local</code> (or Render Environment Variables) to mount the embedded ANMUAR Editorial CMS for{" "}
+            <code>siteSettings</code>, <code>record</code>, <code>space</code>, <code>partnerLogo</code>,{" "}
+            <code>eventDate</code>, <code>studioProject</code>, and <code>careGuide</code>.
           </p>
           <div className="mt-6">
             <Link

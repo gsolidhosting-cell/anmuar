@@ -9,7 +9,11 @@ import { ACCENT_DOT_CLASS, getStatusMeta } from "@/lib/accents";
 import { formatPrice } from "@/lib/format";
 import { ES_RECORD_COPY } from "@/lib/i18n";
 
-export function RecordDrawer() {
+interface RecordDrawerProps {
+  enableDirectStore?: boolean;
+}
+
+export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
   const { selectedRecord, closeRecordDrawer, addRecord } = useCart();
   const { currentTrack, isPlaying, playTrack, enqueueTrack } = useAudio();
   const { locale, t } = useLocale();
@@ -70,11 +74,75 @@ export function RecordDrawer() {
       ? t.records.statusPreorder
       : t.records.statusSoldOut;
   const esCopy = locale === "es" ? ES_RECORD_COPY[selectedRecord.id] : undefined;
+  const isDirectSale =
+    selectedRecord.purchaseMode === "direct_vinyl" ||
+    selectedRecord.purchaseMode === "both" ||
+    enableDirectStore;
   const availableQty = Math.max(
     0,
     selectedRecord.inventory.stockQty - selectedRecord.inventory.reservedQty
   );
   const isSoldOut = selectedRecord.inventory.status === "sold_out" || availableQty === 0;
+
+  const formatLabel =
+    locale === "es"
+      ? selectedRecord.formatLabelEs || esCopy?.formatLabel || selectedRecord.formatLabel
+      : selectedRecord.formatLabel;
+  const description =
+    locale === "es"
+      ? selectedRecord.descriptionEs || esCopy?.description || selectedRecord.description
+      : selectedRecord.description;
+  const pressingDetails =
+    locale === "es"
+      ? selectedRecord.pressingDetailsEs ||
+        esCopy?.pressingDetails ||
+        selectedRecord.pressingDetails
+      : selectedRecord.pressingDetails;
+
+  const storeLinks = [
+    selectedRecord.bandcampUrl
+      ? {
+          label: "Bandcamp",
+          href: selectedRecord.bandcampUrl,
+          hoverBorder: "hover:border-[var(--accent-cobalt)]",
+        }
+      : null,
+    selectedRecord.beatportUrl
+      ? {
+          label: "Beatport",
+          href: selectedRecord.beatportUrl,
+          hoverBorder: "hover:border-[var(--accent-emerald)]",
+        }
+      : null,
+    selectedRecord.junoUrl
+      ? {
+          label: "Juno",
+          href: selectedRecord.junoUrl,
+          hoverBorder: "hover:border-[var(--accent-ochre)]",
+        }
+      : null,
+    selectedRecord.spotifyUrl
+      ? {
+          label: "Spotify",
+          href: selectedRecord.spotifyUrl,
+          hoverBorder: "hover:border-[var(--accent-emerald)]",
+        }
+      : null,
+    selectedRecord.soundcloudUrl
+      ? {
+          label: "SoundCloud",
+          href: selectedRecord.soundcloudUrl,
+          hoverBorder: "hover:border-[var(--accent-magenta)]",
+        }
+      : null,
+    selectedRecord.discogsUrl
+      ? {
+          label: "Discogs",
+          href: selectedRecord.discogsUrl,
+          hoverBorder: "hover:border-[var(--accent-ochre)]",
+        }
+      : null,
+  ].filter((x): x is { label: string; href: string; hoverBorder: string } => Boolean(x));
 
   const buildQueue = () =>
     selectedRecord.tracklist.map((t) => ({
@@ -134,9 +202,15 @@ export function RecordDrawer() {
             <div className="flex flex-col justify-between">
               <div>
                 <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
-                  <span className={`status-dot ${statusMeta.dotClass}`} />
-                  <span>{localizedStatusLabel}</span>
-                  {!isSoldOut && selectedRecord.format !== "digital" && (
+                  <span
+                    className={`status-dot ${
+                      isDirectSale ? statusMeta.dotClass : "bg-[var(--accent-emerald)]"
+                    }`}
+                  />
+                  <span>
+                    {isDirectSale ? localizedStatusLabel : t.records.digitalBadge}
+                  </span>
+                  {isDirectSale && !isSoldOut && selectedRecord.format !== "digital" && (
                     <span className="text-[var(--ink-on-light-faint)]">
                       · {availableQty} {t.records.leftSuffix}
                     </span>
@@ -151,15 +225,15 @@ export function RecordDrawer() {
               </div>
 
               <div className="mt-3 flex items-baseline justify-between font-mono text-xs">
-                <span className="text-[var(--ink-on-light-muted)]">
-                  {esCopy?.formatLabel || selectedRecord.formatLabel}
-                </span>
-                <span className="text-base font-medium tabular-nums">
-                  {formatPrice(
-                    selectedRecord.inventory.priceCents,
-                    selectedRecord.inventory.currency
-                  )}
-                </span>
+                <span className="text-[var(--ink-on-light-muted)]">{formatLabel}</span>
+                {isDirectSale && (
+                  <span className="text-base font-medium tabular-nums">
+                    {formatPrice(
+                      selectedRecord.inventory.priceCents,
+                      selectedRecord.inventory.currency
+                    )}
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -167,11 +241,11 @@ export function RecordDrawer() {
           {/* Editorial Description + Digger Specs */}
           <div className="border-b border-[var(--line-on-light)] py-5 space-y-3">
             <p className="text-[15px] leading-relaxed text-[var(--ink-on-light)]">
-              {esCopy?.description || selectedRecord.description}
+              {description}
             </p>
-            {(esCopy?.pressingDetails || selectedRecord.pressingDetails) && (
+            {pressingDetails && (
               <p className="font-mono text-xs leading-relaxed text-[var(--ink-on-light-muted)]">
-                {esCopy?.pressingDetails || selectedRecord.pressingDetails}
+                {pressingDetails}
               </p>
             )}
 
@@ -268,55 +342,68 @@ export function RecordDrawer() {
               })}
             </ul>
 
-            {(selectedRecord.soundcloudUrl || selectedRecord.bandcampUrl || selectedRecord.discogsUrl) && (
-              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border border-[var(--line-on-light)] px-3.5 py-2.5 font-mono text-xs uppercase tracking-[0.14em]">
-                <span className="flex items-center gap-2 text-[var(--ink-on-light-muted)]">
-                  <span className="status-dot bg-[var(--accent-emerald)]" />
-                  <span>{t.records.scIndexed}</span>
-                </span>
-                <div className="flex items-center gap-4">
-                  {selectedRecord.soundcloudUrl && (
+            {/* External Digital Stores Block (shown inline when direct sale is also active) */}
+            {isDirectSale && storeLinks.length > 0 && (
+              <div className="mt-5 border-t border-[var(--line-on-light)] pt-4">
+                <p className="mb-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
+                  {t.records.availableOn}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {storeLinks.map((store) => (
                     <a
-                      href={selectedRecord.soundcloudUrl}
+                      key={store.label}
+                      href={store.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
+                      className={`inline-flex items-center gap-1.5 border border-[var(--line-on-light-strong)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-light)] transition ${store.hoverBorder}`}
                     >
-                      <span>SC</span>
-                      <ArrowUpRight className="h-3 w-3" />
+                      <span>{store.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
                     </a>
-                  )}
-                  {selectedRecord.bandcampUrl && (
-                    <a
-                      href={selectedRecord.bandcampUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
-                    >
-                      <span>BC</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
-                  {selectedRecord.discogsUrl && (
-                    <a
-                      href={selectedRecord.discogsUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[var(--ink-on-light)] hover:underline"
-                    >
-                      <span>Discogs</span>
-                      <ArrowUpRight className="h-3 w-3" />
-                    </a>
-                  )}
+                  ))}
                 </div>
               </div>
             )}
           </div>
         </div>
 
-        {/* Sticky Footer CTA or Notify-on-Repress Form */}
+        {/* Sticky Footer: External Digital Store CTAs OR Direct Vinyl Checkout / Repress */}
         <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#EFECE5] px-4 pt-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-6">
-          {isSoldOut ? (
+          {!isDirectSale ? (
+            <div className="space-y-3">
+              <div className="flex items-center justify-between gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
+                <span className="flex items-center gap-2">
+                  <span className="status-dot bg-[var(--accent-cobalt)]" />
+                  <span>{t.records.availableOn}</span>
+                </span>
+              </div>
+
+              {storeLinks.length > 0 ? (
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+                  {storeLinks.map((store, idx) => (
+                    <a
+                      key={store.label}
+                      href={store.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`inline-flex items-center justify-center gap-1.5 border px-3 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition ${
+                        idx === 0
+                          ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#F4F3EF] hover:border-[var(--accent-cobalt)]"
+                          : `border-[var(--line-on-light-strong)] bg-[#F4F3EF] text-[var(--ink-on-light)] ${store.hoverBorder}`
+                      }`}
+                    >
+                      <span>{store.label}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <p className="font-mono text-xs text-[var(--ink-on-light-muted)]">
+                  {t.records.digitalNote}
+                </p>
+              )}
+            </div>
+          ) : isSoldOut ? (
             repressState === "done" ? (
               <p className="flex items-center justify-center gap-2 py-2.5 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light)]">
                 <span className="status-dot bg-[var(--accent-emerald)]" />

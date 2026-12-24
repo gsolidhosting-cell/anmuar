@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { Providers } from "@/components/Providers";
+import { getRecordsCatalogue, getSiteSettings } from "@/lib/catalog";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -74,18 +75,31 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [settings, records] = await Promise.all([
+    getSiteSettings(),
+    getRecordsCatalogue(),
+  ]);
+
+  const showDirectBag =
+    settings.enableDirectStore ||
+    records.some(
+      (r) => r.purchaseMode === "direct_vinyl" || r.purchaseMode === "both"
+    );
+
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <body className="antialiased">
-        <Providers>{children}</Providers>
+        <Providers settings={settings} showDirectBag={showDirectBag}>
+          {children}
+        </Providers>
       </body>
     </html>
   );

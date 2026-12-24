@@ -2,18 +2,23 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Pause, Play } from "lucide-react";
-import type { SpaceProject } from "@/types/anmuar";
+import type { EventDate, PartnerLogoItem, SpaceProject } from "@/types/anmuar";
 import { ACCENT_DOT_CLASS } from "@/lib/accents";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 import { ES_SPACE_COPY } from "@/lib/i18n";
-import { PARTNER_LOGOS, SEED_DATES } from "@/data/seed";
 
 interface SpacesSectionProps {
   spaces: SpaceProject[];
+  partnerLogos: PartnerLogoItem[];
+  eventDates: EventDate[];
 }
 
-export function SpacesSection({ spaces }: SpacesSectionProps) {
+export function SpacesSection({
+  spaces,
+  partnerLogos,
+  eventDates,
+}: SpacesSectionProps) {
   const { locale, t } = useLocale();
   const { currentTrack, isPlaying, playTrack } = useAudio();
   const [selectedId, setSelectedId] = useState<string>(spaces[0]?.id ?? "");
@@ -128,7 +133,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                     </span>
                     <span className="truncate text-lg font-light tracking-tight">
                       {locale === "es"
-                        ? ES_SPACE_COPY[space.id]?.title || space.title
+                        ? space.titleEs || ES_SPACE_COPY[space.id]?.title || space.title
                         : space.title}
                     </span>
                   </div>
@@ -174,10 +179,16 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                   )}
                 </div>
                 <p className="text-[15px] leading-relaxed text-[var(--ink-on-dark)]">
-                  {activeEs?.summary || activeSpace.summary}
+                  {locale === "es"
+                    ? activeSpace.summaryEs || activeEs?.summary || activeSpace.summary
+                    : activeSpace.summary}
                 </p>
                 <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
-                  {activeEs?.curatorialNotes || activeSpace.curatorialNotes}
+                  {locale === "es"
+                    ? activeSpace.curatorialNotesEs ||
+                      activeEs?.curatorialNotes ||
+                      activeSpace.curatorialNotes
+                    : activeSpace.curatorialNotes}
                 </p>
               </div>
 
@@ -277,9 +288,9 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
                     paddingRight: "clamp(3rem, 5.5vw, 5.5rem)",
                   }}
                 >
-                  {PARTNER_LOGOS.map((logo) => (
+                  {partnerLogos.map((logo) => (
                     <a
-                      key={`${segIdx}-${logo.name}`}
+                      key={`${segIdx}-${logo.id ?? logo.name}`}
                       href={logo.href}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -313,7 +324,7 @@ export function SpacesSection({ spaces }: SpacesSectionProps) {
           </div>
 
           <ul className="divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)]">
-            {SEED_DATES.map((ev) => (
+            {eventDates.map((ev) => (
               <li
                 key={ev.id}
                 className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"

@@ -28,8 +28,10 @@ export const UI_DICT = {
     records: {
       eyebrow: "Records",
       catalogueTitle: "Catálogo en Vinilo",
+      catalogueDigitalTitle: "Catálogo de Lanzamientos",
       soundcloudTitle: "Archivo SoundCloud",
       tabCatalogue: "Catálogo Vinilo",
+      tabCatalogueDigital: "Lanzamientos",
       tabSoundcloud: "Archivo SoundCloud",
       filterAll: "Todos",
       filterLimited: "Limitada",
@@ -43,6 +45,11 @@ export const UI_DICT = {
       addBag: "+ Bolsa",
       preorder: "Preventa",
       soldOut: "Agotado",
+      getRelease: "Tiendas ↗",
+      digitalBadge: "Digital",
+      availableOn: "Disponible en Tiendas Digitales",
+      directEdition: "Edición Física Directa",
+      digitalNote: "Distribución oficial en formato lossless vía Bandcamp, Beatport y plataformas.",
       leftSuffix: "disponibles",
       tracklistHeading: "Tracklist y Preescucha Instantánea",
       clickToListen: "Clic para escuchar",
@@ -50,7 +57,7 @@ export const UI_DICT = {
       addToBagCta: "Añadir a la Bolsa",
       preorderCta: "Reservar Edición",
       soldOutCta: "Edición Agotada",
-      cutSpeedLabel: "Corte",
+      cutSpeedLabel: "Formato / Corte",
       stockistsLabel: "Tiendas / Distribución",
       repressTitle: "Avisar si hay repress",
       repressPlaceholder: "tu@email.com",
@@ -58,6 +65,8 @@ export const UI_DICT = {
       repressSaved: "Te avisaremos si se reimprime esta referencia.",
       vinylListLabel: "Lista Privada de Vinilo",
       vinylListDesc: "Avisos prioritarios de prensajes limitados (300 copias) y restocks.",
+      vinylListDigitalLabel: "Lista Privada de Lanzamientos",
+      vinylListDigitalDesc: "Avisos prioritarios de nuevos lanzamientos digitales, promos y futuras ediciones en vinilo.",
       vinylListCta: "Suscribirme",
       vinylListDone: "Añadido a la lista privada de ANMUAR.",
     },
@@ -230,8 +239,10 @@ export const UI_DICT = {
     records: {
       eyebrow: "Records",
       catalogueTitle: "Vinyl Catalogue",
+      catalogueDigitalTitle: "Release Catalogue",
       soundcloudTitle: "SoundCloud Archive",
       tabCatalogue: "Vinyl Catalogue",
+      tabCatalogueDigital: "Releases",
       tabSoundcloud: "SoundCloud Archive",
       filterAll: "All",
       filterLimited: "Limited",
@@ -245,6 +256,11 @@ export const UI_DICT = {
       addBag: "+ Bag",
       preorder: "Preorder",
       soldOut: "Sold Out",
+      getRelease: "Get / Listen ↗",
+      digitalBadge: "Digital",
+      availableOn: "Available on Digital Stores",
+      directEdition: "Direct Physical Edition",
+      digitalNote: "Distributed in lossless audio via official digital stores.",
       leftSuffix: "left",
       tracklistHeading: "Tracklist & Instant Preview",
       clickToListen: "Click to listen",
@@ -252,16 +268,18 @@ export const UI_DICT = {
       addToBagCta: "Add to Bag",
       preorderCta: "Preorder Edition",
       soldOutCta: "Archive Sold Out",
-      cutSpeedLabel: "Cut",
-      stockistsLabel: "Stockists",
+      cutSpeedLabel: "Format / Cut",
+      stockistsLabel: "Stores & Stockists",
       repressTitle: "Notify on Repress",
       repressPlaceholder: "you@email.com",
       repressCta: "Notify Me",
       repressSaved: "You will be notified if this edition is repressed.",
       vinylListLabel: "Private Vinyl List",
       vinylListDesc: "First-pressing alerts for 300-copy vinyl editions and restocks.",
+      vinylListDigitalLabel: "Private Release List",
+      vinylListDigitalDesc: "First alerts for new digital releases, Bandcamp promos, and upcoming vinyl pressings.",
       vinylListCta: "Join List",
-      vinylListDone: "Added to the ANMUAR private vinyl list.",
+      vinylListDone: "Added to the ANMUAR private release list.",
     },
     soundcloud: {
       heading: "SoundCloud Archive — Mixes, Live Sets & Podcasts",
@@ -413,36 +431,36 @@ export const ES_RECORD_COPY: Record<
   { formatLabel: string; description: string; pressingDetails: string }
 > = {
   "anm-052": {
-    formatLabel: "LP Gatefold 180g",
+    formatLabel: "EP Digital · 24-bit WAV / AIFF",
     description:
       "Cuatro movimientos deep-minimal grabados entre Lisboa y Berlín. Acordes dub analógicos disueltos en percusión paciente, diseñados tanto para mixers rotativos nocturnos como para escucha doméstica.",
     pressingDetails:
-      "Masterizado en Calyx Berlin · Corte a 45 RPM · Vinilo virgen reciclado 180g",
+      "Masterizado en Calyx Berlin · Distribución digital lossless en Bandcamp, Beatport y Juno Download",
   },
   "anm-051": {
-    formatLabel: "LP Edición de Arte Limitada",
+    formatLabel: "Digital + Edición de Arte Limitada",
     description:
       "Estudio escultórico en síntesis modular cálida y contención polirrítmica. Incluye lámina circular litográfica numerada a mano; el 15% de los beneficios apoya santuarios de ANMUAR Care.",
     pressingDetails:
-      "Masterizado half-speed · Carpeta mate 350gsm · Sello numerado al dorso",
+      "Masterizado half-speed · Lanzamiento digital lossless en Bandcamp y Beatport",
   },
   "anm-050": {
-    formatLabel: 'Vinilo 12" Alto Gramaje',
+    formatLabel: "EP Club Digital · WAV / AIFF",
     description:
       "Arquitectura de club precisa construida con delays de muelles, micro-house y subgrave profundo. Ingenierizado para sistemas de sonido de alto rango dinámico.",
-    pressingDetails: 'Corte a 45 RPM · 12" 180g · Funda interior antiestática de archivo',
+    pressingDetails: "Masterizado para club · Disponible en Beatport, Bandcamp y Juno Download",
   },
   "anm-049": {
-    formatLabel: 'Prensaje de Archivo 12"',
+    formatLabel: "Lanzamiento de Archivo Digital",
     description:
       "Techno minimal hipnótico esculpido desde loops de cinta y armónicos Buchla. Grabado en directo en una sola toma nocturna en Barcelona.",
-    pressingDetails: "300 copias · Agotado en venta directa y tiendas seleccionadas",
+    pressingDetails: "Grabado en directo en una sola toma · Disponible en tiendas digitales y SoundCloud",
   },
   "anm-048": {
-    formatLabel: "Compilación Doble LP de Archivo",
+    formatLabel: "Compilación Digital de Archivo",
     description:
       "Ocho artistas sonoros entrelazan grabaciones de campo de fauna ibérica con percusión electrónica orgánica. Dedicado a nuestro pilar de bienestar animal.",
-    pressingDetails: "Doble LP 180g · Carpeta desplegable tipográfica · Libreto incluido",
+    pressingDetails: "Compilación 8 tracks lossless · 15% destinado a santuarios de ANMUAR Care",
   },
   "anm-047": {
     formatLabel: "Archivo Digital 24-bit WAV + FLAC",

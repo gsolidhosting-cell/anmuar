@@ -42,12 +42,34 @@ export function CareSection({ guides }: CareSectionProps) {
           {guides.map((guide) => {
             const isExpanded = expandedId === guide.id;
             const esCopy = locale === "es" ? ES_CARE_COPY[guide.id] : undefined;
-            const categoryLabel = esCopy?.categoryLabel || guide.categoryLabel;
-            const title = esCopy?.title || guide.title;
-            const summary = esCopy?.summary || guide.summary;
-            const principles = esCopy?.principles || guide.principles;
-            const protocol = esCopy?.protocol || guide.protocol;
-            const footnote = esCopy?.footnote ?? guide.footnote;
+            const categoryLabel =
+              locale === "es"
+                ? guide.categoryLabelEs || esCopy?.categoryLabel || guide.categoryLabel
+                : guide.categoryLabel;
+            const title =
+              locale === "es"
+                ? guide.titleEs || esCopy?.title || guide.title
+                : guide.title;
+            const summary =
+              locale === "es"
+                ? guide.summaryEs || esCopy?.summary || guide.summary
+                : guide.summary;
+            const principles =
+              locale === "es"
+                ? (guide.principlesEs && guide.principlesEs.length > 0
+                    ? guide.principlesEs
+                    : esCopy?.principles) || guide.principles
+                : guide.principles;
+            const protocol =
+              locale === "es"
+                ? (guide.protocolEs && guide.protocolEs.length > 0
+                    ? guide.protocolEs
+                    : esCopy?.protocol) || guide.protocol
+                : guide.protocol;
+            const footnote =
+              locale === "es"
+                ? guide.footnoteEs || esCopy?.footnote || guide.footnote
+                : guide.footnote;
 
             return (
               <article key={guide.id}>

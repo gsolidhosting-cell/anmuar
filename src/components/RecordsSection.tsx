@@ -10,17 +10,25 @@ interface RecordsSectionProps {
   records: VinylRecord[];
   initialSoundCloudItems: SoundCloudFeedItem[];
   soundcloudProfileUrl: string;
+  enableDirectStore?: boolean;
 }
 
 export function RecordsSection({
   records,
   initialSoundCloudItems,
   soundcloudProfileUrl,
+  enableDirectStore = false,
 }: RecordsSectionProps) {
   const { locale, t } = useLocale();
   const [activeTab, setActiveTab] = useState<"catalogue" | "soundcloud">("catalogue");
   const [listEmail, setListEmail] = useState("");
   const [listState, setListState] = useState<"idle" | "sending" | "done" | "error">("idle");
+
+  const hasDirectStore =
+    enableDirectStore ||
+    records.some(
+      (r) => r.purchaseMode === "direct_vinyl" || r.purchaseMode === "both"
+    );
 
   const handleVinylListSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,7 +76,11 @@ export function RecordsSection({
               <span>{t.records.eyebrow}</span>
             </p>
             <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-light)] sm:text-5xl">
-              {activeTab === "catalogue" ? t.records.catalogueTitle : t.records.soundcloudTitle}
+              {activeTab === "catalogue"
+                ? hasDirectStore
+                  ? t.records.catalogueTitle
+                  : t.records.catalogueDigitalTitle
+                : t.records.soundcloudTitle}
             </h2>
           </div>
 
@@ -88,7 +100,7 @@ export function RecordsSection({
                   : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
               }`}
             >
-              {t.records.tabCatalogue} ({records.length})
+              {hasDirectStore ? t.records.tabCatalogue : t.records.tabCatalogueDigital} ({records.length})
             </button>
 
             <button
@@ -110,7 +122,7 @@ export function RecordsSection({
 
         {/* Active Panel */}
         {activeTab === "catalogue" ? (
-          <RecordGrid records={records} />
+          <RecordGrid records={records} enableDirectStore={enableDirectStore} />
         ) : (
           <SoundCloudArchive
             initialItems={initialSoundCloudItems}
@@ -118,15 +130,21 @@ export function RecordsSection({
           />
         )}
 
-        {/* Private Vinyl List — 1-Line First-Pressing Alert Strip */}
+        {/* Private Release / Vinyl List — 1-Line Alert Strip */}
         <div className="mt-20 flex flex-col gap-5 border-t border-[var(--line-on-light)] pt-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-light)]">
               <span className="status-dot bg-[var(--accent-ochre)]" />
-              <span>{t.records.vinylListLabel}</span>
+              <span>
+                {hasDirectStore
+                  ? t.records.vinylListLabel
+                  : t.records.vinylListDigitalLabel}
+              </span>
             </p>
             <p className="mt-1.5 text-sm text-[var(--ink-on-light-muted)]">
-              {t.records.vinylListDesc}
+              {hasDirectStore
+                ? t.records.vinylListDesc
+                : t.records.vinylListDigitalDesc}
             </p>
           </div>
 

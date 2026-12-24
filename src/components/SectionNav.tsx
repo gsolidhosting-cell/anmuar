@@ -3,95 +3,131 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
+import type { SiteSettings } from "@/types/anmuar";
 import { useCart } from "@/context/CartContext";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 
-function SocialIcons({ className = "" }: { className?: string }) {
+function SocialIcons({
+  settings,
+  className = "",
+}: {
+  settings: SiteSettings;
+  className?: string;
+}) {
   const iconClass =
     "text-[var(--ink-on-dark-muted)] opacity-70 transition duration-200 hover:text-[var(--ink-on-dark)] hover:opacity-100";
 
   return (
     <div className={`flex items-center gap-4 ${className}`} aria-label="Social links">
       {/* SoundCloud */}
-      <a
-        href="https://soundcloud.com/anmuar-records"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="SoundCloud"
-        title="SoundCloud"
-        className={iconClass}
-      >
-        <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M3 15v-2" />
-          <path d="M6 16v-5" />
-          <path d="M9 16V9" />
-          <path d="M12 16V8.5a4.5 4.5 0 0 1 7.6 2.1A3.2 3.2 0 0 1 18.8 16H12Z" />
-        </svg>
-      </a>
+      {settings.soundcloudProfileUrl && (
+        <a
+          href={settings.soundcloudProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="SoundCloud"
+          title="SoundCloud"
+          className={iconClass}
+        >
+          <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 15v-2" />
+            <path d="M6 16v-5" />
+            <path d="M9 16V9" />
+            <path d="M12 16V8.5a4.5 4.5 0 0 1 7.6 2.1A3.2 3.2 0 0 1 18.8 16H12Z" />
+          </svg>
+        </a>
+      )}
 
       {/* Instagram */}
-      <a
-        href="https://instagram.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Instagram"
-        title="Instagram"
-        className={iconClass}
-      >
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <rect x="3" y="3" width="18" height="18" rx="5" />
-          <circle cx="12" cy="12" r="4" />
-          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
-        </svg>
-      </a>
+      {settings.instagramUrl && (
+        <a
+          href={settings.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram"
+          className={iconClass}
+        >
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+      )}
 
       {/* Bandcamp */}
-      <a
-        href="https://bandcamp.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Bandcamp"
-        title="Bandcamp"
-        className={iconClass}
-      >
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" aria-hidden="true">
-          <polygon points="3,17 9.5,7 21,7 14.5,17" />
-        </svg>
-      </a>
+      {settings.bandcampUrl && (
+        <a
+          href={settings.bandcampUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Bandcamp"
+          title="Bandcamp"
+          className={iconClass}
+        >
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinejoin="round" aria-hidden="true">
+            <polygon points="3,17 9.5,7 21,7 14.5,17" />
+          </svg>
+        </a>
+      )}
+
+      {/* Beatport */}
+      {settings.beatportUrl && (
+        <a
+          href={settings.beatportUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Beatport"
+          title="Beatport"
+          className={`${iconClass} font-mono text-[13px] font-medium tracking-[0.06em] leading-none`}
+        >
+          BP
+        </a>
+      )}
 
       {/* Discogs */}
-      <a
-        href="https://discogs.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Discogs"
-        title="Discogs"
-        className={iconClass}
-      >
-        <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="9" />
-          <circle cx="12" cy="12" r="2.2" />
-          <path d="M12 6a6 6 0 0 1 5.2 3" />
-        </svg>
-      </a>
+      {settings.discogsUrl && (
+        <a
+          href={settings.discogsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Discogs"
+          title="Discogs"
+          className={iconClass}
+        >
+          <svg viewBox="0 0 24 24" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.55" strokeLinecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <circle cx="12" cy="12" r="2.2" />
+            <path d="M12 6a6 6 0 0 1 5.2 3" />
+          </svg>
+        </a>
+      )}
 
       {/* Resident Advisor (RA) */}
-      <a
-        href="https://ra.co"
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Resident Advisor"
-        title="Resident Advisor"
-        className={`${iconClass} font-mono text-[13px] font-medium tracking-[0.06em] leading-none`}
-      >
-        RA
-      </a>
+      {settings.residentAdvisorUrl && (
+        <a
+          href={settings.residentAdvisorUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Resident Advisor"
+          title="Resident Advisor"
+          className={`${iconClass} font-mono text-[13px] font-medium tracking-[0.06em] leading-none`}
+        >
+          RA
+        </a>
+      )}
     </div>
   );
 }
 
-export function SectionNav() {
+interface SectionNavProps {
+  settings: SiteSettings;
+  showDirectBag: boolean;
+}
+
+export function SectionNav({ settings, showDirectBag }: SectionNavProps) {
   const { itemCount, openCart } = useCart();
   const { isPlaying } = useAudio();
   const { locale, setLocale, t } = useLocale();
@@ -195,9 +231,9 @@ export function SectionNav() {
           })}
         </nav>
 
-        {/* Social Icons + ES/EN Switcher + Bag & Mobile Trigger */}
+        {/* Social Icons + EN/ES Switcher + Optional Direct Vinyl Bag & Mobile Trigger */}
         <div className="flex shrink-0 items-center gap-3 sm:gap-5">
-          <SocialIcons className="hidden lg:flex" />
+          <SocialIcons settings={settings} className="hidden lg:flex" />
 
           <span
             className="hidden h-3.5 w-px bg-[var(--line-on-dark)] lg:block"
@@ -237,25 +273,29 @@ export function SectionNav() {
             </button>
           </div>
 
-          <span
-            className="hidden h-3.5 w-px bg-[var(--line-on-dark)] sm:block"
-            aria-hidden="true"
-          />
+          {showDirectBag && (
+            <>
+              <span
+                className="hidden h-3.5 w-px bg-[var(--line-on-dark)] sm:block"
+                aria-hidden="true"
+              />
 
-          <button
-            type="button"
-            onClick={openCart}
-            aria-label={`${t.nav.bag}, ${itemCount}`}
-            className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-on-dark)] transition hover:opacity-75 sm:gap-2 sm:text-xs sm:tracking-[0.2em]"
-          >
-            {itemCount > 0 && (
-              <span className="status-dot bg-[var(--accent-emerald)]" />
-            )}
-            <span>{t.nav.bag}</span>
-            <span className="tabular-nums text-[var(--ink-on-dark-muted)]">
-              ({itemCount})
-            </span>
-          </button>
+              <button
+                type="button"
+                onClick={openCart}
+                aria-label={`${t.nav.bag}, ${itemCount}`}
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap py-1 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--ink-on-dark)] transition hover:opacity-75 sm:gap-2 sm:text-xs sm:tracking-[0.2em]"
+              >
+                {itemCount > 0 && (
+                  <span className="status-dot bg-[var(--accent-emerald)]" />
+                )}
+                <span>{t.nav.bag}</span>
+                <span className="tabular-nums text-[var(--ink-on-dark-muted)]">
+                  ({itemCount})
+                </span>
+              </button>
+            </>
+          )}
 
           <button
             type="button"
@@ -309,7 +349,7 @@ export function SectionNav() {
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-dark-faint)]">
               {t.nav.channels}
             </span>
-            <SocialIcons />
+            <SocialIcons settings={settings} />
           </div>
         </nav>
       )}

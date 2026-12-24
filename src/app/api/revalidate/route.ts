@@ -4,6 +4,8 @@ import { revalidatePath, revalidateTag } from "next/cache";
 const TYPE_TO_TAG: Record<string, string[]> = {
   record: ["records"],
   space: ["spaces"],
+  partnerLogo: ["spaces"],
+  eventDate: ["spaces"],
   studioProject: ["studio"],
   careGuide: ["care"],
   siteSettings: ["settings"],

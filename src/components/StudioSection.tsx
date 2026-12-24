@@ -76,6 +76,24 @@ export function StudioSection({ projects }: StudioSectionProps) {
             const excerptId = `studio-${project.id}`;
             const active = currentTrack?.id === excerptId && isPlaying;
             const esCopy = locale === "es" ? ES_STUDIO_COPY[project.id] : undefined;
+            const title =
+              locale === "es"
+                ? project.titleEs || esCopy?.title || project.title
+                : project.title;
+            const discipline =
+              locale === "es"
+                ? project.disciplineEs || esCopy?.discipline || project.discipline
+                : project.discipline;
+            const summary =
+              locale === "es"
+                ? project.summaryEs || esCopy?.summary || project.summary
+                : project.summary;
+            const deliverables =
+              locale === "es"
+                ? (project.deliverablesEs && project.deliverablesEs.length > 0
+                    ? project.deliverablesEs
+                    : esCopy?.deliverables) || project.deliverables
+                : project.deliverables;
 
             return (
               <article key={project.id} className="group flex flex-col">
@@ -83,7 +101,7 @@ export function StudioSection({ projects }: StudioSectionProps) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={project.imageUrl}
-                    alt={`${project.code} ${esCopy?.title || project.title}`}
+                    alt={`${project.code} ${title}`}
                     loading="lazy"
                     className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.02]"
                   />
@@ -94,21 +112,21 @@ export function StudioSection({ projects }: StudioSectionProps) {
                     <span className={`status-dot ${ACCENT_DOT_CLASS[project.accentColor]}`} />
                     <span>{project.code}</span>
                     <span className="text-[var(--ink-on-dark-faint)]">·</span>
-                    <span>{esCopy?.discipline || project.discipline}</span>
+                    <span>{discipline}</span>
                   </span>
                   <span>{project.year}</span>
                 </div>
 
                 <h3 className="mt-2 text-2xl font-light tracking-tight text-[var(--ink-on-dark)]">
-                  {esCopy?.title || project.title}
+                  {title}
                 </h3>
                 <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--ink-on-dark-muted)]">
-                  {esCopy?.summary || project.summary}
+                  {summary}
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line-on-dark)] pt-4">
                   <p className="font-mono text-xs text-[var(--ink-on-dark-faint)]">
-                    {(esCopy?.deliverables || project.deliverables).join(" · ")}
+                    {deliverables.join(" · ")}
                   </p>
 
                   {project.audioExcerpt && (

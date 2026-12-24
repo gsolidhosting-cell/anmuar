@@ -1,6 +1,8 @@
 import React from "react";
 import {
   getCareContent,
+  getEventDates,
+  getPartnerLogos,
   getRecordsCatalogue,
   getSiteSettings,
   getSpacesContent,
@@ -17,14 +19,23 @@ import { ContactForm } from "@/components/ContactForm";
 export const revalidate = 3600;
 
 export default async function HomePage() {
-  const [settings, records, spaces, studioProjects, careGuides] =
-    await Promise.all([
-      getSiteSettings(),
-      getRecordsCatalogue(),
-      getSpacesContent(),
-      getStudioContent(),
-      getCareContent(),
-    ]);
+  const [
+    settings,
+    records,
+    spaces,
+    partnerLogos,
+    eventDates,
+    studioProjects,
+    careGuides,
+  ] = await Promise.all([
+    getSiteSettings(),
+    getRecordsCatalogue(),
+    getSpacesContent(),
+    getPartnerLogos(),
+    getEventDates(),
+    getStudioContent(),
+    getCareContent(),
+  ]);
 
   const featuredRecord = records.find((r) => r.featured) ?? records[0];
 
@@ -36,9 +47,14 @@ export default async function HomePage() {
         records={records}
         initialSoundCloudItems={SEED_SOUNDCLOUD_ARCHIVE}
         soundcloudProfileUrl={settings.soundcloudProfileUrl}
+        enableDirectStore={settings.enableDirectStore}
       />
 
-      <SpacesSection spaces={spaces} />
+      <SpacesSection
+        spaces={spaces}
+        partnerLogos={partnerLogos}
+        eventDates={eventDates}
+      />
 
       <StudioSection projects={studioProjects} />
 
