@@ -171,7 +171,7 @@ export function RecordGrid({ records, enableDirectStore = false }: RecordGridPro
                     }
                   }}
                   aria-label={`Inspect ${record.catalogNumber} ${record.title}`}
-                  className="relative aspect-square cursor-pointer overflow-hidden bg-white p-5 transition duration-300"
+                  className="relative aspect-square cursor-pointer overflow-hidden bg-white p-3.5 transition duration-300 sm:p-5"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -190,7 +190,7 @@ export function RecordGrid({ records, enableDirectStore = false }: RecordGridPro
                         ? `Pause ${record.title}`
                         : `Pre-listen ${record.title}`
                     }
-                    className={`absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A]/90 text-[#F4F3EF] transition ${
+                    className={`absolute bottom-3.5 right-3.5 flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A]/90 text-[#F4F3EF] transition sm:bottom-4 sm:right-4 ${
                       isCurrentRecordPlaying
                         ? "opacity-100 ring-1 ring-[var(--accent-cobalt)]"
                         : "opacity-90 sm:opacity-0 sm:group-hover:opacity-100"
@@ -204,18 +204,38 @@ export function RecordGrid({ records, enableDirectStore = false }: RecordGridPro
                   </button>
                 </div>
 
-                {/* Minimal 2-Line Archival Metadata + Discreet Actions */}
-                <div className="mt-4 flex items-start justify-between gap-4 border-t border-[var(--line-on-light)] pt-3.5">
-                  <div className="min-w-0">
-                    <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)]">
-                      <span>{record.catalogNumber}</span>
-                      <span className="text-[var(--ink-on-light-faint)]">·</span>
-                      <span className="truncate">{record.artist}</span>
-                    </p>
+                {/* Balanced Archival Metadata & Action Bar (Mobile-First + Aligned Desktop Grid) */}
+                <div className="mt-4 flex flex-1 flex-col justify-between border-t border-[var(--line-on-light)] pt-3.5">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <p className="flex min-w-0 items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-light-muted)] sm:text-xs">
+                        <span className="shrink-0">{record.catalogNumber}</span>
+                        <span className="shrink-0 text-[var(--ink-on-light-faint)]">·</span>
+                        <span className="truncate">{record.artist}</span>
+                      </p>
+
+                      {isDirectSale ? (
+                        <span className="flex shrink-0 items-center gap-2 font-mono text-xs font-medium tabular-nums text-[var(--ink-on-light)] sm:text-sm">
+                          <span>
+                            {formatPrice(record.inventory.priceCents, record.inventory.currency)}
+                          </span>
+                          <span
+                            className={`status-dot ${statusMeta.dotClass}`}
+                            title={statusMeta.label}
+                          />
+                        </span>
+                      ) : (
+                        <span className="flex shrink-0 items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--ink-on-light-muted)]">
+                          <span>{t.records.digitalBadge}</span>
+                          <span className="status-dot bg-[var(--accent-emerald)]" />
+                        </span>
+                      )}
+                    </div>
+
                     <button
                       type="button"
                       onClick={() => openRecordDrawer(record)}
-                      className="mt-1 text-left text-lg font-normal tracking-tight text-[var(--ink-on-light)] transition hover:opacity-70"
+                      className="mt-1.5 block w-full text-left text-xl font-normal tracking-tight text-[var(--ink-on-light)] transition hover:opacity-70"
                     >
                       {record.title}
                     </button>
@@ -224,61 +244,42 @@ export function RecordGrid({ records, enableDirectStore = false }: RecordGridPro
                     </p>
                   </div>
 
-                  <div className="flex shrink-0 flex-col items-end">
-                    {isDirectSale ? (
-                      <span className="flex items-center gap-2 font-mono text-sm font-medium tabular-nums text-[var(--ink-on-light)]">
-                        <span>
-                          {formatPrice(record.inventory.priceCents, record.inventory.currency)}
-                        </span>
-                        <span
-                          className={`status-dot ${statusMeta.dotClass}`}
-                          title={statusMeta.label}
-                        />
-                      </span>
-                    ) : (
-                      <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-light-muted)]">
-                        <span>{t.records.digitalBadge}</span>
-                        <span className="status-dot bg-[var(--accent-emerald)]" />
-                      </span>
-                    )}
+                  <div className="mt-4 flex items-center justify-between gap-4 border-t border-[var(--line-on-light)]/70 pt-3 font-mono text-[11px] tracking-[0.16em]">
+                    <button
+                      type="button"
+                      onClick={() => openRecordDrawer(record)}
+                      className="uppercase text-[var(--ink-on-light-muted)] transition hover:text-[var(--ink-on-light)]"
+                    >
+                      {t.records.tracklist}
+                    </button>
 
-                    <div className="mt-2.5 flex items-center gap-4 font-mono text-xs uppercase tracking-[0.14em]">
+                    {!isDirectSale ? (
                       <button
                         type="button"
                         onClick={() => openRecordDrawer(record)}
-                        className="text-[var(--ink-on-light-muted)] transition hover:text-[var(--ink-on-light)]"
+                        className="border-b border-[var(--ink-on-light)] pb-0.5 uppercase text-[var(--ink-on-light)] transition hover:border-[var(--accent-cobalt)]"
                       >
-                        {t.records.tracklist}
+                        {t.records.getRelease}
                       </button>
-
-                      {!isDirectSale ? (
-                        <button
-                          type="button"
-                          onClick={() => openRecordDrawer(record)}
-                          className="border-b border-[var(--ink-on-light)] pb-0.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-cobalt)]"
-                        >
-                          {t.records.getRelease}
-                        </button>
-                      ) : isSoldOut ? (
-                        <button
-                          type="button"
-                          onClick={() => openRecordDrawer(record)}
-                          className="border-b border-[var(--accent-crimson)]/60 pb-0.5 text-[var(--ink-on-light-muted)] transition hover:text-[var(--ink-on-light)]"
-                        >
-                          {t.records.soldOut}
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => addRecord(record)}
-                          className="border-b border-[var(--ink-on-light)] pb-0.5 text-[var(--ink-on-light)] transition hover:border-[var(--accent-emerald)]"
-                        >
-                          {record.inventory.status === "preorder"
-                            ? t.records.preorder
-                            : t.records.addBag}
-                        </button>
-                      )}
-                    </div>
+                    ) : isSoldOut ? (
+                      <button
+                        type="button"
+                        onClick={() => openRecordDrawer(record)}
+                        className="border-b border-[var(--accent-crimson)]/60 pb-0.5 uppercase text-[var(--ink-on-light-muted)] transition hover:text-[var(--ink-on-light)]"
+                      >
+                        {t.records.soldOut}
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => addRecord(record)}
+                        className="border-b border-[var(--ink-on-light)] pb-0.5 uppercase text-[var(--ink-on-light)] transition hover:border-[var(--accent-emerald)]"
+                      >
+                        {record.inventory.status === "preorder"
+                          ? t.records.preorder
+                          : t.records.addBag}
+                      </button>
+                    )}
                   </div>
                 </div>
               </article>
