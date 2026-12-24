@@ -6,7 +6,7 @@ import { getSupabaseAdminClient } from "@/lib/supabase";
 const subscribeSchema = z.object({
   email: z.string().trim().email("Invalid email address").max(160),
   interest: z.string().trim().min(2).max(64).default("vinyl_list"),
-  locale: z.enum(["es", "en"]).default("es"),
+  locale: z.enum(["es", "en"]).default("en"),
 });
 
 export async function POST(req: NextRequest) {

@@ -204,25 +204,12 @@ export function SectionNav() {
             aria-hidden="true"
           />
 
-          {/* Subtle ES / EN Language Switcher */}
+          {/* Subtle EN / ES Language Switcher (English primary) */}
           <div
             role="group"
             aria-label={t.nav.language}
             className="flex shrink-0 items-center gap-1 font-mono text-[11px] uppercase tracking-[0.12em] sm:gap-1.5 sm:text-xs sm:tracking-[0.16em]"
           >
-            <button
-              type="button"
-              onClick={() => setLocale("es")}
-              aria-pressed={locale === "es"}
-              className={`border-b pb-0.5 transition ${
-                locale === "es"
-                  ? "border-[var(--accent-cobalt)] text-[var(--ink-on-dark)]"
-                  : "border-transparent text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
-              }`}
-            >
-              ES
-            </button>
-            <span className="text-[var(--ink-on-dark-faint)]">/</span>
             <button
               type="button"
               onClick={() => setLocale("en")}
@@ -234,6 +221,19 @@ export function SectionNav() {
               }`}
             >
               EN
+            </button>
+            <span className="text-[var(--ink-on-dark-faint)]">/</span>
+            <button
+              type="button"
+              onClick={() => setLocale("es")}
+              aria-pressed={locale === "es"}
+              className={`border-b pb-0.5 transition ${
+                locale === "es"
+                  ? "border-[var(--accent-cobalt)] text-[var(--ink-on-dark)]"
+                  : "border-transparent text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
+              }`}
+            >
+              ES
             </button>
           </div>
 
