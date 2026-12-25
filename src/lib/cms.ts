@@ -32,8 +32,14 @@ export interface SeoSettings {
   keywords: string;
   canonicalUrl: string;
   ogImageUrl: string;
+  googleSiteVerification?: string;
+  googleTagManagerId?: string;
   googleAnalyticsId?: string;
+  googleAdsId?: string;
+  googleAdsContactLabel?: string;
   metaPixelId?: string;
+  tiktokPixelId?: string;
+  enableStructuredData?: boolean;
 }
 
 export interface CmsPayload {
@@ -61,8 +67,14 @@ export function getDefaultCmsPayload(): CmsPayload {
         "ANMUAR, electronic music label, deep minimal, Bandcamp, Beatport, spatial acoustics, sonic direction, SoundCloud archive",
       canonicalUrl: siteUrl,
       ogImageUrl: "/artworks/anmuar3.jpg",
+      googleSiteVerification: "",
+      googleTagManagerId: "",
       googleAnalyticsId: "",
+      googleAdsId: "",
+      googleAdsContactLabel: "",
       metaPixelId: "",
+      tiktokPixelId: "",
+      enableStructuredData: true,
     },
     settings: SEED_SITE_SETTINGS,
     records: SEED_RECORDS,

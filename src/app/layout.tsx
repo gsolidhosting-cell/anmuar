@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { Providers } from "@/components/Providers";
+import { AnalyticsAndPixels } from "@/components/AnalyticsAndPixels";
 import {
   getRecordsCatalogue,
   getSeoSettings,
@@ -69,6 +70,9 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       canonical: seo.canonicalUrl || fallbackUrl,
     },
+    verification: seo.googleSiteVerification
+      ? { google: seo.googleSiteVerification.trim() }
+      : undefined,
     icons: {
       icon: "/artworks/logo.jpg",
       apple: "/artworks/logo.jpg",
@@ -87,7 +91,8 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [settings, records] = await Promise.all([
+  const [seo, settings, records] = await Promise.all([
+    getSeoSettings(),
     getSiteSettings(),
     getRecordsCatalogue(),
   ]);
@@ -104,6 +109,7 @@ export default async function RootLayout({
       className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
     >
       <body className="antialiased">
+        <AnalyticsAndPixels seo={seo} />
         <Providers settings={settings} showDirectBag={showDirectBag}>
           {children}
         </Providers>

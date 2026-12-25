@@ -1,15 +1,23 @@
 import type { MetadataRoute } from "next";
+import { getSeoSettings } from "@/lib/catalog";
 
-export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anmuar.com";
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const seo = await getSeoSettings();
+  const baseUrl = (
+    seo.canonicalUrl ||
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    "https://anmuar.com"
+  ).replace(/\/+$/, "");
+
   return {
     rules: [
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/studio-cms", "/api/", "/checkout/"],
+        disallow: ["/cms", "/studio-cms", "/api/", "/checkout/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
+    host: baseUrl,
   };
 }

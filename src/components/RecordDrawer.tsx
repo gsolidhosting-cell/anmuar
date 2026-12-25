@@ -8,6 +8,7 @@ import { useLocale } from "@/context/LocaleContext";
 import { ACCENT_DOT_CLASS, getStatusMeta } from "@/lib/accents";
 import { formatPrice } from "@/lib/format";
 import { ES_RECORD_COPY } from "@/lib/i18n";
+import { trackReleaseListSignup, trackStoreOutbound } from "@/lib/analytics";
 
 interface RecordDrawerProps {
   enableDirectStore?: boolean;
@@ -40,6 +41,7 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
         }),
       });
       if (res.ok) {
+        trackReleaseListSignup(`repress:${selectedRecord.catalogNumber}`);
         setRepressState("done");
         setRepressEmail("");
       } else {
@@ -355,6 +357,14 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
                       href={store.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackStoreOutbound({
+                          store: store.label,
+                          catalogNumber: selectedRecord.catalogNumber,
+                          title: selectedRecord.title,
+                          url: store.href,
+                        })
+                      }
                       className={`inline-flex items-center gap-1.5 border border-[var(--line-on-light-strong)] px-3 py-1.5 font-mono text-xs uppercase tracking-[0.14em] text-[var(--ink-on-light)] transition ${store.hoverBorder}`}
                     >
                       <span>{store.label}</span>
@@ -386,6 +396,14 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
                       href={store.href}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={() =>
+                        trackStoreOutbound({
+                          store: store.label,
+                          catalogNumber: selectedRecord.catalogNumber,
+                          title: selectedRecord.title,
+                          url: store.href,
+                        })
+                      }
                       className={`inline-flex items-center justify-center gap-1.5 border px-3 py-2.5 font-mono text-xs uppercase tracking-[0.14em] transition ${
                         idx === 0
                           ? "border-[#0A0A0A] bg-[#0A0A0A] text-[#F4F3EF] hover:border-[var(--accent-cobalt)]"

@@ -5,6 +5,7 @@ import type { SoundCloudFeedItem, VinylRecord } from "@/types/anmuar";
 import { RecordGrid } from "@/components/RecordGrid";
 import { SoundCloudArchive } from "@/components/SoundCloudArchive";
 import { useLocale } from "@/context/LocaleContext";
+import { trackReleaseListSignup } from "@/lib/analytics";
 
 interface RecordsSectionProps {
   records: VinylRecord[];
@@ -44,6 +45,7 @@ export function RecordsSection({
         setListState("error");
         return;
       }
+      trackReleaseListSignup("vinyl_list");
       setListState("done");
       setListEmail("");
     } catch {

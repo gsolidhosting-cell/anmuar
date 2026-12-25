@@ -36,6 +36,7 @@ import {
 
 type TabId =
   | "seo"
+  | "pixels_sem"
   | "store_socials"
   | "hero"
   | "records"
@@ -60,6 +61,12 @@ const SECTION_META: Record<TabId, SectionMeta> = {
     subtitle:
       "Optimiza cómo aparece ANMUAR en Google, redes sociales (Open Graph) y enlaces principales.",
     dotClass: "bg-[var(--accent-cobalt)]",
+  },
+  pixels_sem: {
+    title: "Píxeles y SEM",
+    subtitle:
+      "Conecta Google Analytics 4, Google Ads, Meta Pixel, TikTok Pixel, Search Console y JSON-LD.",
+    dotClass: "bg-[var(--accent-ochre)]",
   },
   store_socials: {
     title: "Redes y Modo Tienda",
@@ -390,6 +397,12 @@ export function AnmuarCmsDashboard({
           label: "SEO y Metadatos",
           badge: "Google",
           dotClass: "bg-[var(--accent-cobalt)]",
+        },
+        {
+          id: "pixels_sem",
+          label: "Píxeles y SEM",
+          badge: "Ads",
+          dotClass: "bg-[var(--accent-ochre)]",
         },
         {
           id: "store_socials",
@@ -831,7 +844,163 @@ export function AnmuarCmsDashboard({
                 </div>
               )}
 
-              {/* TAB 2: STORE MODE & SOCIAL CHANNELS */}
+              {/* TAB 2: PÍXELES Y SEM (GA4, GTM, GOOGLE ADS, META, TIKTOK, JSON-LD) */}
+              {activeTab === "pixels_sem" && (
+                <div className="space-y-6">
+                  <CmsCard
+                    title="Google Search Console y Datos Estructurados (SEO Técnico)"
+                    subtitle="Verifica la propiedad en Google y activa Schema.org (Organization + MusicAlbum + MusicEvent)."
+                    dotClass="bg-[var(--accent-cobalt)]"
+                  >
+                    <div className="space-y-4">
+                      <CmsInput
+                        label="Google Search Console (Meta Tag Verification)"
+                        value={draft.seo.googleSiteVerification || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, googleSiteVerification: v },
+                          })
+                        }
+                        placeholder="Ej. AbCdEf1234567890_tu_codigo_de_verificacion"
+                        helper="Copia solo el valor del atributo content='' que te da Google Search Console."
+                      />
+
+                      <CmsToggle
+                        label="Activar JSON-LD (Schema.org MusicAlbum, Organization y MusicEvent)"
+                        description="Genera automáticamente datos estructurados de tu sello, lanzamientos con links a Bandcamp/Beatport y próximas fechas para resultados enriquecidos en Google."
+                        checked={draft.seo.enableStructuredData !== false}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, enableStructuredData: v },
+                          })
+                        }
+                      />
+                    </div>
+                  </CmsCard>
+
+                  <CmsCard
+                    title="Google Analytics 4, Tag Manager y Google Ads (SEM)"
+                    subtitle="Los scripts solo se cargan si rellenas su ID. Deja vacío lo que no utilices."
+                    dotClass="bg-[var(--accent-ochre)]"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <CmsInput
+                        label="Google Analytics 4 (Measurement ID)"
+                        value={draft.seo.googleAnalyticsId || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, googleAnalyticsId: v },
+                          })
+                        }
+                        placeholder="G-XXXXXXXXXX"
+                      />
+                      <CmsInput
+                        label="Google Tag Manager (Opcional)"
+                        value={draft.seo.googleTagManagerId || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, googleTagManagerId: v },
+                          })
+                        }
+                        placeholder="GTM-XXXXXXX"
+                      />
+                      <CmsInput
+                        label="Google Ads ID"
+                        value={draft.seo.googleAdsId || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, googleAdsId: v },
+                          })
+                        }
+                        placeholder="AW-123456789"
+                      />
+                      <CmsInput
+                        label="Google Ads Conversion Label (#contact)"
+                        value={draft.seo.googleAdsContactLabel || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, googleAdsContactLabel: v },
+                          })
+                        }
+                        placeholder="Ej. xYz123AbC_label"
+                        helper="Se dispara automáticamente al enviarse el formulario #contact (leads de Spaces, Studio y Booking)."
+                      />
+                    </div>
+                  </CmsCard>
+
+                  <CmsCard
+                    title="Píxeles Sociales (Instagram / Meta Ads y TikTok Ads)"
+                    subtitle="Ideal para remarketing a oyentes y campañas de lanzamiento de singles/EPs."
+                    dotClass="bg-[var(--accent-magenta)]"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <CmsInput
+                        label="Meta Pixel ID (Instagram & Facebook)"
+                        value={draft.seo.metaPixelId || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, metaPixelId: v },
+                          })
+                        }
+                        placeholder="123456789012345"
+                      />
+                      <CmsInput
+                        label="TikTok Pixel ID (Opcional)"
+                        value={draft.seo.tiktokPixelId || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            seo: { ...draft.seo, tiktokPixelId: v },
+                          })
+                        }
+                        placeholder="CXXXXXXXXXXXXXXX"
+                      />
+                    </div>
+                  </CmsCard>
+
+                  <CmsCard
+                    title="Eventos de Conversión Automatizados en la Web"
+                    subtitle="En cuanto guardes un ID arriba, la web ya envía estos eventos sin configurar nada extra:"
+                    dotClass="bg-[var(--accent-emerald)]"
+                  >
+                    <ul className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A] font-mono text-xs">
+                      <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                        <span className="text-[var(--ink-on-dark)]">
+                          outbound_store_click / OutboundStoreClick
+                        </span>
+                        <span className="text-[var(--ink-on-dark-muted)]">
+                          Clic en Bandcamp, Beatport, Juno, Spotify o SoundCloud
+                        </span>
+                      </li>
+                      <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                        <span className="text-[var(--ink-on-dark)]">
+                          generate_lead / Lead / Google Ads Conversion
+                        </span>
+                        <span className="text-[var(--ink-on-dark-muted)]">
+                          Envío del formulario #contact (Spaces, Booking, Studio)
+                        </span>
+                      </li>
+                      <li className="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+                        <span className="text-[var(--ink-on-dark)]">
+                          sign_up / CompleteRegistration
+                        </span>
+                        <span className="text-[var(--ink-on-dark-muted)]">
+                          Registro en Private Release List o aviso de Repress
+                        </span>
+                      </li>
+                    </ul>
+                  </CmsCard>
+                </div>
+              )}
+
+              {/* TAB 3: STORE MODE & SOCIAL CHANNELS */}
               {activeTab === "store_socials" && (
                 <div className="space-y-6">
                   <CmsCard

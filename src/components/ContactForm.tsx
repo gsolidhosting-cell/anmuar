@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { ArrowUpRight, Send } from "lucide-react";
 import type { SiteSettings } from "@/types/anmuar";
 import { useLocale } from "@/context/LocaleContext";
+import { trackLeadSubmission } from "@/lib/analytics";
 
 interface ContactFormProps {
   settings: SiteSettings;
@@ -61,6 +62,7 @@ export function ContactForm({ settings }: ContactFormProps) {
         return;
       }
 
+      trackLeadSubmission({ inquiryType, subject });
       setStatus({
         type: "success",
         text: data.message || t.contact.successFallback,
