@@ -14,6 +14,7 @@ import type {
   StudioProject,
   VinylRecord,
 } from "@/types/anmuar";
+import { ACCENT_DOT_CLASS } from "@/lib/accents";
 import {
   CmsCard,
   CmsInput,
@@ -29,6 +30,9 @@ const ACCENT_OPTIONS = [
   { value: "emerald", label: "Verde Esmeralda" },
   { value: "magenta", label: "Magenta / Lila" },
 ];
+
+const ADD_BTN_CLASS =
+  "inline-flex items-center gap-1.5 border border-[var(--line-on-dark-strong)] bg-[#0A0A0A] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]";
 
 // ---------------------------------------------------------------------------
 // 1. RECORDS CATALOGUE EDITOR
@@ -100,53 +104,51 @@ export function RecordsEditor({
   };
 
   const removeRecord = (idx: number) => {
-    const copy = records.filter((_, i) => i !== idx);
-    onChange(copy);
+    onChange(records.filter((_, i) => i !== idx));
   };
 
   return (
     <CmsCard
       title="Catálogo de Lanzamientos (#records)"
       subtitle="Edita portadas, enlaces de Bandcamp/Beatport/Spotify, audios de preescucha y textos en inglés y español."
+      dotClass="bg-[var(--accent-cobalt)]"
       action={
-        <button
-          type="button"
-          onClick={addRecord}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3 py-2 text-xs font-semibold text-[#38BDF8] transition hover:bg-[#38BDF8]/25"
-        >
+        <button type="button" onClick={addRecord} className={ADD_BTN_CLASS}>
           <Plus className="h-3.5 w-3.5" />
           <span>Nuevo Lanzamiento</span>
         </button>
       }
     >
-      <div className="space-y-3">
+      <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
         {records.map((rec, idx) => {
           const isOpen = openId === rec.id;
           return (
-            <div
-              key={rec.id}
-              className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#060911]"
-            >
-              <div className="flex items-center justify-between gap-3 px-4 py-3">
+            <div key={rec.id}>
+              <div className="flex items-center justify-between gap-3 px-4 py-3.5">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? "" : rec.id)}
-                  className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                  className="flex min-w-0 flex-1 items-center gap-3.5 text-left"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={rec.coverUrl || "/artworks/anmuar3.jpg"}
                     alt=""
-                    className="h-10 w-10 shrink-0 rounded border border-white/10 bg-black object-cover"
+                    className="h-10 w-10 shrink-0 border border-[var(--line-on-dark)] bg-white object-contain p-0.5"
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-white">
-                      <span className="mr-2 font-mono text-xs text-[#38BDF8]">
+                    <p className="flex items-center gap-2 truncate text-sm font-normal text-[var(--ink-on-dark)]">
+                      <span
+                        className={`status-dot ${ACCENT_DOT_CLASS[rec.accentColor]}`}
+                      />
+                      <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
                         {rec.catalogNumber}
                       </span>
-                      {rec.artist} — {rec.title}
+                      <span className="truncate">
+                        {rec.artist} — {rec.title}
+                      </span>
                     </p>
-                    <p className="font-mono text-[11px] text-slate-400">
+                    <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
                       {rec.purchaseMode === "external_digital"
                         ? "Digital (Bandcamp / Beatport)"
                         : rec.purchaseMode === "direct_vinyl"
@@ -156,19 +158,19 @@ export function RecordsEditor({
                     </p>
                   </div>
                 </button>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => removeRecord(idx)}
                     title="Eliminar"
-                    className="rounded-lg p-2 text-slate-500 hover:bg-rose-500/10 hover:text-rose-400"
+                    className="p-2 text-[var(--ink-on-dark-faint)] transition hover:text-[var(--accent-crimson)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setOpenId(isOpen ? "" : rec.id)}
-                    className="rounded-lg p-2 text-slate-400 hover:text-white"
+                    className="p-2 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)]"
                   >
                     {isOpen ? (
                       <ChevronUp className="h-4 w-4" />
@@ -180,7 +182,7 @@ export function RecordsEditor({
               </div>
 
               {isOpen && (
-                <div className="space-y-5 border-t border-white/[0.08] p-4 sm:p-5">
+                <div className="space-y-5 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
                   <div className="grid gap-4 sm:grid-cols-3">
                     <CmsInput
                       label="Referencia (ANM-XXX)"
@@ -276,11 +278,12 @@ export function RecordsEditor({
                   </div>
 
                   {/* External Digital Store Links */}
-                  <div className="rounded-lg border border-white/[0.07] bg-[#0B0F19] p-4">
-                    <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.16em] text-emerald-400">
-                      Tiendas Digitales y Plataformas (deja vacío las que no uses)
+                  <div className="border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4">
+                    <p className="mb-3.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
+                      <span className="status-dot bg-[var(--accent-emerald)]" />
+                      <span>Tiendas Digitales (deja vacío las que no uses)</span>
                     </p>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
                       <CmsInput
                         label="Bandcamp URL"
                         value={rec.bandcampUrl || ""}
@@ -321,10 +324,11 @@ export function RecordsEditor({
                   </div>
 
                   {/* Tracklist */}
-                  <div className="rounded-lg border border-white/[0.07] bg-[#0B0F19] p-4">
-                    <div className="mb-3 flex items-center justify-between">
-                      <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#38BDF8]">
-                        Tracklist y Preescuchas (MP3 / WAV)
+                  <div className="border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4">
+                    <div className="mb-3.5 flex items-center justify-between">
+                      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
+                        <span className="status-dot bg-[var(--accent-cobalt)]" />
+                        <span>Tracklist y Preescuchas (MP3 / WAV)</span>
                       </p>
                       <button
                         type="button"
@@ -342,7 +346,7 @@ export function RecordsEditor({
                             tracklist: [...rec.tracklist, nextTrack],
                           });
                         }}
-                        className="text-xs font-medium text-[#38BDF8] hover:underline"
+                        className="border-b border-[var(--accent-cobalt)] pb-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:opacity-75"
                       >
                         + Añadir track
                       </button>
@@ -351,7 +355,7 @@ export function RecordsEditor({
                       {rec.tracklist.map((tr, tIdx) => (
                         <div
                           key={tr.id}
-                          className="grid gap-2 rounded-lg border border-white/[0.06] bg-[#060911] p-3 sm:grid-cols-12"
+                          className="grid gap-3 border border-[var(--line-on-dark)] bg-[#0E0E0E] p-3 sm:grid-cols-12"
                         >
                           <div className="sm:col-span-2">
                             <CmsInput
@@ -410,7 +414,7 @@ export function RecordsEditor({
                                   ),
                                 });
                               }}
-                              className="rounded-lg p-2 text-slate-500 hover:text-rose-400"
+                              className="p-2 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
                             >
                               <Trash2 className="h-4 w-4" />
                             </button>
@@ -464,12 +468,9 @@ export function SoundCloudEditor({
     <CmsCard
       title="Archivo SoundCloud — Mixes, Live Sets & Podcasts"
       subtitle="Listado editorial de sesiones conectadas al reproductor persistente inferior."
+      dotClass="bg-[var(--accent-emerald)]"
       action={
-        <button
-          type="button"
-          onClick={addItem}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3 py-2 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25"
-        >
+        <button type="button" onClick={addItem} className={ADD_BTN_CLASS}>
           <Plus className="h-3.5 w-3.5" />
           <span>Nuevo Mix / Set</span>
         </button>
@@ -479,21 +480,21 @@ export function SoundCloudEditor({
         {items.map((item, idx) => (
           <div
             key={item.id}
-            className="space-y-3 rounded-xl border border-white/[0.08] bg-[#060911] p-4"
+            className="space-y-3 border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4"
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono text-xs text-[#38BDF8]">
-                #{idx + 1} · {item.series || "SOUNDCLOUD"}
+            <div className="flex items-center justify-between gap-2 border-b border-[var(--line-on-dark)] pb-2.5">
+              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+                0{idx + 1} · {item.series || "SOUNDCLOUD"}
               </span>
               <button
                 type="button"
                 onClick={() => onChange(items.filter((_, i) => i !== idx))}
-                className="text-slate-500 hover:text-rose-400"
+                className="text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
             </div>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3.5 sm:grid-cols-2">
               <CmsInput
                 label="Título del mix / set"
                 value={item.title}
@@ -589,62 +590,63 @@ export function SpacesEditor({
     <CmsCard
       title="Spaces & Instalaciones Acústicas (#spaces)"
       subtitle="Salas, hoteles y espacios culturales comisariados por ANMUAR."
+      dotClass="bg-[var(--accent-magenta)]"
       action={
-        <button
-          type="button"
-          onClick={addSpace}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3 py-2 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25"
-        >
+        <button type="button" onClick={addSpace} className={ADD_BTN_CLASS}>
           <Plus className="h-3.5 w-3.5" />
           <span>Nuevo Espacio</span>
         </button>
       }
     >
-      <div className="space-y-3">
+      <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
         {spaces.map((sp, idx) => {
           const isOpen = openId === sp.id;
           return (
-            <div
-              key={sp.id}
-              className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#060911]"
-            >
-              <div className="flex items-center justify-between px-4 py-3">
+            <div key={sp.id}>
+              <div className="flex items-center justify-between px-4 py-3.5">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? "" : sp.id)}
                   className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <span className="font-mono text-xs text-fuchsia-400">
+                  <span
+                    className={`status-dot ${ACCENT_DOT_CLASS[sp.accentColor]}`}
+                  />
+                  <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
                     {sp.code}
                   </span>
-                  <span className="truncate text-sm font-medium text-white">
+                  <span className="truncate text-sm font-normal text-[var(--ink-on-dark)]">
                     {sp.title}
                   </span>
-                  <span className="hidden font-mono text-xs text-slate-500 sm:inline">
+                  <span className="hidden font-mono text-xs text-[var(--ink-on-dark-faint)] sm:inline">
                     {sp.location} · {sp.year}
                   </span>
                 </button>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => onChange(spaces.filter((_, i) => i !== idx))}
-                    className="rounded-lg p-1.5 text-slate-500 hover:text-rose-400"
+                    className="p-1.5 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setOpenId(isOpen ? "" : sp.id)}
-                    className="p-1.5 text-slate-400"
+                    className="p-1.5 text-[var(--ink-on-dark-muted)]"
                   >
-                    {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
 
               {isOpen && (
-                <div className="space-y-4 border-t border-white/[0.08] p-4 sm:p-5">
-                  <div className="grid gap-3 sm:grid-cols-3">
+                <div className="space-y-4 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
+                  <div className="grid gap-3.5 sm:grid-cols-3">
                     <CmsInput
                       label="Código (SPC-XX)"
                       value={sp.code}
@@ -661,7 +663,7 @@ export function SpacesEditor({
                       onChange={(v) => updateSpace(idx, { titleEs: v })}
                     />
                   </div>
-                  <div className="grid gap-3 sm:grid-cols-3">
+                  <div className="grid gap-3.5 sm:grid-cols-3">
                     <CmsInput
                       label="Venue / Lugar"
                       value={sp.venue}
@@ -685,7 +687,7 @@ export function SpacesEditor({
                     folder="spaces"
                     accept="image/*"
                   />
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea
                       label="Resumen (EN)"
                       value={sp.summary}
@@ -697,7 +699,7 @@ export function SpacesEditor({
                       onChange={(v) => updateSpace(idx, { summaryEs: v })}
                     />
                   </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsInput
                       label="Sistema Acústico"
                       value={sp.specs.acousticSystem}
@@ -754,12 +756,9 @@ export function PartnerLogosEditor({
     <CmsCard
       title="Selected Collaborations — Carrusel de Logos"
       subtitle="Logos monocromáticos en loop infinito con enlace oficial a cada espacio."
+      dotClass="bg-[var(--accent-magenta)]"
       action={
-        <button
-          type="button"
-          onClick={addLogo}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3 py-2 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25"
-        >
+        <button type="button" onClick={addLogo} className={ADD_BTN_CLASS}>
           <Plus className="h-3.5 w-3.5" />
           <span>Añadir Logo</span>
         </button>
@@ -769,7 +768,7 @@ export function PartnerLogosEditor({
         {logos.map((logo, idx) => (
           <div
             key={logo.id ?? `${logo.name}-${idx}`}
-            className="grid gap-3 rounded-xl border border-white/[0.08] bg-[#060911] p-4 sm:grid-cols-12"
+            className="grid gap-3 border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4 sm:grid-cols-12"
           >
             <div className="sm:col-span-3">
               <CmsInput
@@ -810,7 +809,7 @@ export function PartnerLogosEditor({
               <button
                 type="button"
                 onClick={() => onChange(logos.filter((_, i) => i !== idx))}
-                className="rounded-lg p-2 text-slate-500 hover:text-rose-400"
+                className="p-2 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -851,12 +850,9 @@ export function EventDatesEditor({
     <CmsCard
       title="Próximas Sesiones y Showcases"
       subtitle="Agenda de eventos mostrada al final de la sección #spaces."
+      dotClass="bg-[var(--accent-crimson)]"
       action={
-        <button
-          type="button"
-          onClick={addDate}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3 py-2 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25"
-        >
+        <button type="button" onClick={addDate} className={ADD_BTN_CLASS}>
           <Plus className="h-3.5 w-3.5" />
           <span>Nueva Fecha</span>
         </button>
@@ -866,7 +862,7 @@ export function EventDatesEditor({
         {dates.map((ev, idx) => (
           <div
             key={ev.id}
-            className="grid gap-3 rounded-xl border border-white/[0.08] bg-[#060911] p-4 sm:grid-cols-12"
+            className="grid gap-3 border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4 sm:grid-cols-12"
           >
             <div className="sm:col-span-2">
               <CmsInput
@@ -916,7 +912,7 @@ export function EventDatesEditor({
               <button
                 type="button"
                 onClick={() => onChange(dates.filter((_, i) => i !== idx))}
-                className="rounded-lg p-2 text-slate-500 hover:text-rose-400"
+                className="p-2 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
               >
                 <Trash2 className="h-4 w-4" />
               </button>
@@ -950,6 +946,7 @@ export function StudioProjectsEditor({
     <CmsCard
       title="Studio — Casos de Dirección Sonora (#studio)"
       subtitle="Proyectos de identidad auditiva, bandas sonoras y diseño espacial."
+      dotClass="bg-[var(--accent-ochre)]"
       action={
         <button
           type="button"
@@ -977,54 +974,58 @@ export function StudioProjectsEditor({
             ]);
             setOpenId(id);
           }}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[#38BDF8]/15 px-3 py-2 text-xs font-semibold text-[#38BDF8] hover:bg-[#38BDF8]/25"
+          className={ADD_BTN_CLASS}
         >
           <Plus className="h-3.5 w-3.5" />
           <span>Nuevo Proyecto</span>
         </button>
       }
     >
-      <div className="space-y-3">
+      <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
         {projects.map((pr, idx) => {
           const isOpen = openId === pr.id;
           return (
-            <div
-              key={pr.id}
-              className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#060911]"
-            >
-              <div className="flex items-center justify-between px-4 py-3">
+            <div key={pr.id}>
+              <div className="flex items-center justify-between px-4 py-3.5">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? "" : pr.id)}
                   className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <span className="font-mono text-xs text-amber-400">
+                  <span
+                    className={`status-dot ${ACCENT_DOT_CLASS[pr.accentColor]}`}
+                  />
+                  <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
                     {pr.code}
                   </span>
-                  <span className="truncate text-sm font-medium text-white">
+                  <span className="truncate text-sm font-normal text-[var(--ink-on-dark)]">
                     {pr.title}
                   </span>
                 </button>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => onChange(projects.filter((_, i) => i !== idx))}
-                    className="p-1.5 text-slate-500 hover:text-rose-400"
+                    className="p-1.5 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
                   <button
                     type="button"
                     onClick={() => setOpenId(isOpen ? "" : pr.id)}
-                    className="p-1.5 text-slate-400"
+                    className="p-1.5 text-[var(--ink-on-dark-muted)]"
                   >
-                    {isOpen ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
                   </button>
                 </div>
               </div>
               {isOpen && (
-                <div className="space-y-4 border-t border-white/[0.08] p-4">
-                  <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-4 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsInput
                       label="Título (EN)"
                       value={pr.title}
@@ -1053,7 +1054,7 @@ export function StudioProjectsEditor({
                     folder="studio"
                     accept="image/*"
                   />
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea
                       label="Resumen (EN)"
                       value={pr.summary}
@@ -1097,37 +1098,38 @@ export function CareGuidesEditor({
     <CmsCard
       title="Care — Guías de Vinilo, Escucha y Santuarios (#care)"
       subtitle="Guías desplegables editables en inglés y español."
+      dotClass="bg-[var(--accent-emerald)]"
     >
-      <div className="space-y-3">
+      <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
         {guides.map((g, idx) => {
           const isOpen = openId === g.id;
           return (
-            <div
-              key={g.id}
-              className="overflow-hidden rounded-xl border border-white/[0.08] bg-[#060911]"
-            >
+            <div key={g.id}>
               <button
                 type="button"
                 onClick={() => setOpenId(isOpen ? "" : g.id)}
-                className="flex w-full items-center justify-between px-4 py-3 text-left"
+                className="flex w-full items-center justify-between px-4 py-3.5 text-left"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-xs text-emerald-400">
+                  <span
+                    className={`status-dot ${ACCENT_DOT_CLASS[g.accentColor]}`}
+                  />
+                  <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
                     {g.code}
                   </span>
-                  <span className="text-sm font-medium text-white">
+                  <span className="text-sm font-normal text-[var(--ink-on-dark)]">
                     {g.title}
                   </span>
                 </div>
                 {isOpen ? (
-                  <ChevronUp className="h-4 w-4 text-slate-400" />
+                  <ChevronUp className="h-4 w-4 text-[var(--ink-on-dark-muted)]" />
                 ) : (
-                  <ChevronDown className="h-4 w-4 text-slate-400" />
+                  <ChevronDown className="h-4 w-4 text-[var(--ink-on-dark-muted)]" />
                 )}
               </button>
               {isOpen && (
-                <div className="space-y-4 border-t border-white/[0.08] p-4">
-                  <div className="grid gap-3 sm:grid-cols-2">
+                <div className="space-y-4 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsInput
                       label="Título (EN)"
                       value={g.title}
@@ -1139,7 +1141,7 @@ export function CareGuidesEditor({
                       onChange={(v) => update(idx, { titleEs: v })}
                     />
                   </div>
-                  <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea
                       label="Resumen (EN)"
                       value={g.summary}
@@ -1203,41 +1205,39 @@ export function InboxViewer({
       <CmsCard
         title={`Mensajes de #contact (${messages.length})`}
         subtitle="Solicitudes de booking, prensa, Spaces, Studio y demos recibidas desde la web."
+        dotClass="bg-[var(--accent-crimson)]"
       >
         {messages.length === 0 ? (
-          <p className="py-6 text-center text-xs text-slate-500">
+          <p className="py-8 text-center font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
             Todavía no hay mensajes registrados en Supabase.
           </p>
         ) : (
-          <div className="space-y-3">
+          <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
             {messages.map((m) => (
-              <div
-                key={m.id}
-                className="rounded-lg border border-white/[0.08] bg-[#060911] p-4"
-              >
+              <div key={m.id} className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded bg-[#38BDF8]/15 px-2 py-0.5 font-mono text-[10px] uppercase text-[#38BDF8]">
+                  <div className="flex items-center gap-2.5">
+                    <span className="border border-[var(--line-on-dark-strong)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ink-on-dark)]">
                       {m.inquiry_type}
                     </span>
-                    <span className="text-sm font-medium text-white">
+                    <span className="text-sm font-medium text-[var(--ink-on-dark)]">
                       {m.subject}
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-500">
+                  <span className="font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
                     {new Date(m.created_at).toLocaleString("es-ES")}
                   </span>
                 </div>
-                <p className="mt-1 text-xs text-slate-400">
+                <p className="mt-1.5 font-mono text-xs text-[var(--ink-on-dark-muted)]">
                   {m.name} ·{" "}
                   <a
                     href={`mailto:${m.email}`}
-                    className="text-[#38BDF8] hover:underline"
+                    className="border-b border-[var(--accent-cobalt)] text-[var(--ink-on-dark)] hover:opacity-80"
                   >
                     {m.email}
                   </a>
                 </p>
-                <p className="mt-2.5 whitespace-pre-wrap text-sm text-slate-300">
+                <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                   {m.message}
                 </p>
               </div>
@@ -1249,39 +1249,41 @@ export function InboxViewer({
       <CmsCard
         title={`Lista Privada y Alertas (${subscribers.length})`}
         subtitle="Suscriptores captados en la Private Release List y avisos de repress."
+        dotClass="bg-[var(--accent-ochre)]"
         action={
           subscribers.length > 0 ? (
-            <button
-              type="button"
-              onClick={copyEmails}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs text-slate-200 hover:border-[#38BDF8]"
-            >
+            <button type="button" onClick={copyEmails} className={ADD_BTN_CLASS}>
               {copied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-400" />
+                <Check className="h-3.5 w-3.5 text-[var(--accent-emerald)]" />
               ) : (
                 <Copy className="h-3.5 w-3.5" />
               )}
-              <span>{copied ? "Emails copiados" : "Copiar todos los emails"}</span>
+              <span>{copied ? "Emails copiados" : "Copiar emails"}</span>
             </button>
           ) : undefined
         }
       >
         {subscribers.length === 0 ? (
-          <p className="py-6 text-center text-xs text-slate-500">
+          <p className="py-8 text-center font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-faint)]">
             Todavía no hay suscriptores registrados.
           </p>
         ) : (
-          <div className="divide-y divide-white/[0.06] rounded-lg border border-white/[0.08] bg-[#060911]">
+          <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
             {subscribers.map((s) => (
               <div
                 key={s.id}
-                className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-xs"
               >
-                <span className="font-medium text-slate-200">{s.email}</span>
-                <div className="flex items-center gap-3 font-mono text-[11px] text-slate-500">
-                  <span className="text-emerald-400">{s.interest}</span>
+                <span className="text-[var(--ink-on-dark)]">{s.email}</span>
+                <div className="flex items-center gap-4 font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
+                  <span className="flex items-center gap-1.5 text-[var(--ink-on-dark-muted)]">
+                    <span className="status-dot bg-[var(--accent-emerald)]" />
+                    <span>{s.interest}</span>
+                  </span>
                   <span>{s.locale.toUpperCase()}</span>
-                  <span>{new Date(s.created_at).toLocaleDateString("es-ES")}</span>
+                  <span>
+                    {new Date(s.created_at).toLocaleDateString("es-ES")}
+                  </span>
                 </div>
               </div>
             ))}

@@ -6,23 +6,28 @@ import { Upload, Loader2 } from "lucide-react";
 export function CmsCard({
   title,
   subtitle,
+  dotClass = "bg-[var(--accent-cobalt)]",
   action,
   children,
 }: {
   title: string;
   subtitle?: string;
+  dotClass?: string;
   action?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-white/[0.08] bg-[#0B0F19] p-5 sm:p-6">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <section className="border border-[var(--line-on-dark)] bg-[#0E0E0E] p-5 sm:p-7">
+      <div className="mb-6 flex flex-wrap items-start justify-between gap-4 border-b border-[var(--line-on-dark)] pb-4">
         <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-[#38BDF8]">
-            {title}
+          <h3 className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-dark)]">
+            <span className={`status-dot ${dotClass}`} />
+            <span>{title}</span>
           </h3>
           {subtitle && (
-            <p className="mt-1 text-xs text-slate-400">{subtitle}</p>
+            <p className="mt-1.5 text-sm text-[var(--ink-on-dark-muted)]">
+              {subtitle}
+            </p>
           )}
         </div>
         {action}
@@ -52,15 +57,19 @@ export function CmsInput({
   const overLimit = counter ? counter.current > counter.max : false;
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <label className="text-xs font-medium text-slate-300">{label}</label>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+          {label}
+        </label>
         {counter && (
           <span
             className={`font-mono text-[11px] tabular-nums ${
-              overLimit ? "text-rose-400" : "text-slate-500"
+              overLimit
+                ? "text-[var(--accent-crimson)]"
+                : "text-[var(--ink-on-dark-faint)]"
             }`}
           >
-            {counter.current} / {counter.max} caracteres
+            {counter.current} / {counter.max}
           </span>
         )}
       </div>
@@ -69,9 +78,13 @@ export function CmsInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full rounded-lg border border-white/[0.09] bg-[#060911] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 transition focus:border-[#38BDF8] focus:outline-none"
+        className="w-full border border-[var(--line-on-dark)] bg-[#0A0A0A] px-3.5 py-2.5 text-sm text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] transition focus:border-[var(--accent-cobalt)] focus:outline-none"
       />
-      {helper && <p className="mt-1 text-[11px] text-slate-500">{helper}</p>}
+      {helper && (
+        <p className="mt-1.5 font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
+          {helper}
+        </p>
+      )}
     </div>
   );
 }
@@ -94,15 +107,19 @@ export function CmsTextarea({
   const overLimit = counter ? counter.current > counter.max : false;
   return (
     <div>
-      <div className="mb-1.5 flex items-center justify-between gap-2">
-        <label className="text-xs font-medium text-slate-300">{label}</label>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <label className="font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
+          {label}
+        </label>
         {counter && (
           <span
             className={`font-mono text-[11px] tabular-nums ${
-              overLimit ? "text-rose-400" : "text-slate-500"
+              overLimit
+                ? "text-[var(--accent-crimson)]"
+                : "text-[var(--ink-on-dark-faint)]"
             }`}
           >
-            {counter.current} / {counter.max} caracteres
+            {counter.current} / {counter.max}
           </span>
         )}
       </div>
@@ -111,7 +128,7 @@ export function CmsTextarea({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full resize-y rounded-lg border border-white/[0.09] bg-[#060911] px-3.5 py-2.5 text-sm leading-relaxed text-slate-100 placeholder:text-slate-600 transition focus:border-[#38BDF8] focus:outline-none"
+        className="w-full resize-y border border-[var(--line-on-dark)] bg-[#0A0A0A] px-3.5 py-2.5 text-sm leading-relaxed text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] transition focus:border-[var(--accent-cobalt)] focus:outline-none"
       />
     </div>
   );
@@ -130,16 +147,16 @@ export function CmsSelect({
 }) {
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-slate-300">
+      <label className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
         {label}
       </label>
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-white/[0.09] bg-[#060911] px-3.5 py-2.5 text-sm text-slate-100 transition focus:border-[#38BDF8] focus:outline-none"
+        className="w-full border border-[var(--line-on-dark)] bg-[#0A0A0A] px-3.5 py-2.5 font-mono text-xs text-[var(--ink-on-dark)] transition focus:border-[var(--accent-cobalt)] focus:outline-none"
       >
         {options.map((o) => (
-          <option key={o.value} value={o.value} className="bg-[#0B0F19]">
+          <option key={o.value} value={o.value} className="bg-[#0A0A0A]">
             {o.label}
           </option>
         ))}
@@ -160,11 +177,20 @@ export function CmsToggle({
   onChange: (next: boolean) => void;
 }) {
   return (
-    <div className="flex items-center justify-between gap-4 rounded-lg border border-white/[0.08] bg-[#060911] px-4 py-3.5">
+    <div className="flex items-center justify-between gap-4 border border-[var(--line-on-dark)] bg-[#0A0A0A] px-4 py-4">
       <div>
-        <p className="text-sm font-medium text-slate-100">{label}</p>
+        <p className="flex items-center gap-2 text-sm font-normal text-[var(--ink-on-dark)]">
+          <span
+            className={`status-dot ${
+              checked ? "bg-[var(--accent-emerald)]" : "bg-[var(--ink-on-dark-faint)]"
+            }`}
+          />
+          <span>{label}</span>
+        </p>
         {description && (
-          <p className="mt-0.5 text-xs text-slate-400">{description}</p>
+          <p className="mt-1.5 text-xs leading-relaxed text-[var(--ink-on-dark-muted)]">
+            {description}
+          </p>
         )}
       </div>
       <button
@@ -172,13 +198,17 @@ export function CmsToggle({
         role="switch"
         aria-checked={checked}
         onClick={() => onChange(!checked)}
-        className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition ${
-          checked ? "bg-emerald-500" : "bg-slate-700"
+        className={`relative inline-flex h-6 w-12 shrink-0 items-center border transition ${
+          checked
+            ? "border-[var(--accent-emerald)] bg-[#111111]"
+            : "border-[var(--line-on-dark-strong)] bg-[#0A0A0A]"
         }`}
       >
         <span
-          className={`inline-block h-4 w-4 transform rounded-full bg-white transition ${
-            checked ? "translate-x-6" : "translate-x-1"
+          className={`inline-block h-3.5 w-3.5 transform transition ${
+            checked
+              ? "translate-x-7 bg-[var(--accent-emerald)]"
+              : "translate-x-1 bg-[var(--ink-on-dark-muted)]"
           }`}
         />
       </button>
@@ -236,12 +266,12 @@ export function MediaUploadField({
 
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-medium text-slate-300">
+      <label className="mb-2 block font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
         {label}
       </label>
       <div className="flex items-center gap-2">
         {kind === "image" && value && (
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black p-1">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden border border-[var(--line-on-dark)] bg-[#0A0A0A] p-1">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={value}
@@ -255,7 +285,7 @@ export function MediaUploadField({
           value={value}
           onChange={(e) => onChange(e.target.value)}
           placeholder={placeholder || "/artworks/... o https://..."}
-          className="min-w-0 flex-1 rounded-lg border border-white/[0.09] bg-[#060911] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-[#38BDF8] focus:outline-none"
+          className="min-w-0 flex-1 border border-[var(--line-on-dark)] bg-[#0A0A0A] px-3.5 py-2.5 font-mono text-xs text-[var(--ink-on-dark)] placeholder:text-[var(--ink-on-dark-faint)] focus:border-[var(--accent-cobalt)] focus:outline-none"
         />
         <input
           ref={inputRef}
@@ -268,17 +298,21 @@ export function MediaUploadField({
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-3 py-2.5 text-xs font-medium text-slate-200 transition hover:border-[#38BDF8] hover:text-white disabled:opacity-50"
+          className="inline-flex shrink-0 items-center gap-1.5 border border-[var(--line-on-dark-strong)] bg-[#111111] px-3.5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)] disabled:opacity-50"
         >
           {uploading ? (
             <Loader2 className="h-3.5 w-3.5 animate-spin" />
           ) : (
             <Upload className="h-3.5 w-3.5" />
           )}
-          <span>{uploading ? "Subiendo..." : "Subir"}</span>
+          <span>{uploading ? "Subiendo" : "Subir"}</span>
         </button>
       </div>
-      {err && <p className="mt-1 text-xs text-rose-400">{err}</p>}
+      {err && (
+        <p className="mt-1.5 font-mono text-xs text-[var(--accent-crimson)]">
+          {err}
+        </p>
+      )}
     </div>
   );
 }
