@@ -23,17 +23,18 @@ export function Providers({
   showDirectBag,
 }: ProvidersProps) {
   const pathname = usePathname();
-  const isSanityStudio = pathname?.startsWith("/studio-cms");
+  const isCmsRoute =
+    pathname?.startsWith("/cms") || pathname?.startsWith("/studio-cms");
 
   return (
     <LocaleProvider>
       <AudioProvider>
         <CartProvider>
-          {!isSanityStudio && (
+          {!isCmsRoute && (
             <SectionNav settings={settings} showDirectBag={showDirectBag} />
           )}
           {children}
-          {!isSanityStudio && (
+          {!isCmsRoute && (
             <>
               <RecordDrawer enableDirectStore={settings.enableDirectStore} />
               {showDirectBag && <CartDrawer />}

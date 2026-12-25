@@ -1,21 +1,7 @@
 import {
-  fetchSanityCareGuides,
-  fetchSanityEventDates,
-  fetchSanityPartnerLogos,
-  fetchSanityRecords,
-  fetchSanitySiteSettings,
-  fetchSanitySpaces,
-  fetchSanityStudioProjects,
-} from "@/sanity/lib/queries";
-import {
-  PARTNER_LOGOS,
-  SEED_CARE_GUIDES,
-  SEED_DATES,
   SEED_RECORDS,
-  SEED_SITE_SETTINGS,
-  SEED_SPACES,
-  SEED_STUDIO_PROJECTS,
 } from "@/data/seed";
+import { getCmsPayloadCached, type SeoSettings } from "@/lib/cms";
 import { getSupabasePublicClient } from "@/lib/supabase";
 import type {
   CareGuide,
@@ -23,16 +9,11 @@ import type {
   InventoryRecord,
   PartnerLogoItem,
   SiteSettings,
+  SoundCloudFeedItem,
   SpaceProject,
   StudioProject,
   VinylRecord,
 } from "@/types/anmuar";
-
-const LOGO_SIZE_CLASS: Record<"compact" | "standard" | "tall", string> = {
-  compact: "h-5 sm:h-7",
-  standard: "h-7 sm:h-10",
-  tall: "h-9 sm:h-12",
-};
 
 export async function getLiveInventoryMap(): Promise<Map<string, InventoryRecord>> {
   const map = new Map<string, InventoryRecord>();
@@ -72,19 +53,33 @@ export async function getLiveInventoryMap(): Promise<Map<string, InventoryRecord
   return map;
 }
 
+export async function getSeoSettings(): Promise<SeoSettings> {
+  const cms = await getCmsPayloadCached();
+  return cms.seo;
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  const cms = await getCmsPayloadCached();
+  return cms.settings;
+}
+
 export async function getRecordsCatalogue(): Promise<VinylRecord[]> {
-  const [sanityRecords, inventoryMap] = await Promise.all([
-    fetchSanityRecords(),
+  const [cms, inventoryMap] = await Promise.all([
+    getCmsPayloadCached(),
     getLiveInventoryMap(),
   ]);
 
-  if (!sanityRecords || sanityRecords.length === 0) {
-    return SEED_RECORDS.map((seed) => {
-      const live = inventoryMap.get(seed.id);
-      if (!live) return seed;
+  return cms.records
+    .slice()
+    .sort((a, b) => (a.order ?? 100) - (b.order ?? 100))
+    .map((rec) => {
+      const live =
+        inventoryMap.get(rec.id) ??
+        inventoryMap.get(rec.catalogNumber.toLowerCase());
+      if (!live) return rec;
       return {
-        ...seed,
-        sku: live.sku,
+        ...rec,
+        sku: live.sku || rec.sku,
         inventory: {
           inventoryId: live.id,
           priceCents: live.price_cents,
@@ -95,105 +90,34 @@ export async function getRecordsCatalogue(): Promise<VinylRecord[]> {
         },
       };
     });
-  }
+}
 
-  return sanityRecords.map((doc) => {
-    const live = inventoryMap.get(doc.id) ?? inventoryMap.get(doc.catalogNumber.toLowerCase());
-    const year = doc.releaseDate
-      ? new Date(doc.releaseDate).getUTCFullYear()
-      : new Date().getUTCFullYear();
-
-    return {
-      id: doc.id,
-      slug: doc.slug || doc.catalogNumber.toLowerCase(),
-      catalogNumber: doc.catalogNumber,
-      sku: live?.sku ?? doc.sku,
-      purchaseMode: doc.purchaseMode || "external_digital",
-      title: doc.title,
-      artist: doc.artist,
-      format: doc.format,
-      formatLabel: doc.formatLabel,
-      formatLabelEs: doc.formatLabelEs,
-      editionNote: doc.editionNote,
-      releaseDate: doc.releaseDate,
-      year,
-      coverUrl: doc.coverUrl || "/artworks/anmuar3.jpg",
-      accentColor: doc.accentColor || "cobalt",
-      description: doc.description,
-      descriptionEs: doc.descriptionEs,
-      pressingDetails: doc.pressingDetails || "",
-      pressingDetailsEs: doc.pressingDetailsEs,
-      cutSpeed: doc.cutSpeed,
-      sonicTags: doc.sonicTags,
-      stockists: doc.stockists,
-      soundcloudUrl: doc.soundcloudUrl,
-      bandcampUrl: doc.bandcampUrl,
-      beatportUrl: doc.beatportUrl,
-      junoUrl: doc.junoUrl,
-      spotifyUrl: doc.spotifyUrl,
-      discogsUrl: doc.discogsUrl,
-      featured: doc.featured,
-      order: doc.order ?? 100,
-      tracklist: doc.tracklist ?? [],
-      inventory: {
-        inventoryId: live?.id ?? doc.id,
-        priceCents: live?.price_cents ?? 1200,
-        currency: live?.currency ?? "EUR",
-        stockQty: live?.stock_qty ?? 999,
-        reservedQty: live?.reserved_qty ?? 0,
-        status: live?.status ?? "in_stock",
-      },
-    };
-  });
+export async function getSoundCloudInitialArchive(): Promise<SoundCloudFeedItem[]> {
+  const cms = await getCmsPayloadCached();
+  return cms.soundcloudItems;
 }
 
 export async function getSpacesContent(): Promise<SpaceProject[]> {
-  const data = await fetchSanitySpaces();
-  return data && data.length > 0 ? data : SEED_SPACES;
+  const cms = await getCmsPayloadCached();
+  return cms.spaces;
 }
 
 export async function getPartnerLogos(): Promise<PartnerLogoItem[]> {
-  const data = await fetchSanityPartnerLogos();
-  if (!data || data.length === 0) return PARTNER_LOGOS;
-
-  const valid = data
-    .filter((item) => Boolean(item.src))
-    .map((item) => ({
-      id: item.id,
-      name: item.name,
-      src: item.src!,
-      href: item.href,
-      heightClass: LOGO_SIZE_CLASS[item.sizePreset || "standard"],
-    }));
-
-  return valid.length > 0 ? valid : PARTNER_LOGOS;
+  const cms = await getCmsPayloadCached();
+  return cms.partnerLogos;
 }
 
 export async function getEventDates(): Promise<EventDate[]> {
-  const data = await fetchSanityEventDates();
-  return data && data.length > 0 ? data : SEED_DATES;
+  const cms = await getCmsPayloadCached();
+  return cms.eventDates;
 }
 
 export async function getStudioContent(): Promise<StudioProject[]> {
-  const data = await fetchSanityStudioProjects();
-  return data && data.length > 0 ? data : SEED_STUDIO_PROJECTS;
+  const cms = await getCmsPayloadCached();
+  return cms.studioProjects;
 }
 
 export async function getCareContent(): Promise<CareGuide[]> {
-  const data = await fetchSanityCareGuides();
-  return data && data.length > 0 ? data : SEED_CARE_GUIDES;
-}
-
-export async function getSiteSettings(): Promise<SiteSettings> {
-  const data = await fetchSanitySiteSettings();
-  if (!data) return SEED_SITE_SETTINGS;
-
-  // Merge non-null Sanity values cleanly over defaults
-  const merged: SiteSettings = { ...SEED_SITE_SETTINGS };
-  for (const [k, v] of Object.entries(data)) {
-    if (v !== null && v !== undefined && v !== "") {
-      (merged as unknown as Record<string, unknown>)[k] = v;
-    }
-  }
-  return merged;
+  const cms = await getCmsPayloadCached();
+  return cms.careGuides;
 }

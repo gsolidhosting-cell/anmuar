@@ -5,10 +5,10 @@ import {
   getPartnerLogos,
   getRecordsCatalogue,
   getSiteSettings,
+  getSoundCloudInitialArchive,
   getSpacesContent,
   getStudioContent,
 } from "@/lib/catalog";
-import { SEED_SOUNDCLOUD_ARCHIVE } from "@/data/seed";
 import { HeroVideo } from "@/components/HeroVideo";
 import { RecordsSection } from "@/components/RecordsSection";
 import { SpacesSection } from "@/components/SpacesSection";
@@ -16,12 +16,13 @@ import { StudioSection } from "@/components/StudioSection";
 import { CareSection } from "@/components/CareSection";
 import { ContactForm } from "@/components/ContactForm";
 
-export const revalidate = 3600;
+export const revalidate = 60;
 
 export default async function HomePage() {
   const [
     settings,
     records,
+    soundcloudItems,
     spaces,
     partnerLogos,
     eventDates,
@@ -30,6 +31,7 @@ export default async function HomePage() {
   ] = await Promise.all([
     getSiteSettings(),
     getRecordsCatalogue(),
+    getSoundCloudInitialArchive(),
     getSpacesContent(),
     getPartnerLogos(),
     getEventDates(),
@@ -45,7 +47,7 @@ export default async function HomePage() {
 
       <RecordsSection
         records={records}
-        initialSoundCloudItems={SEED_SOUNDCLOUD_ARCHIVE}
+        initialSoundCloudItems={soundcloudItems}
         soundcloudProfileUrl={settings.soundcloudProfileUrl}
         enableDirectStore={settings.enableDirectStore}
       />

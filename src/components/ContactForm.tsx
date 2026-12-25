@@ -411,7 +411,7 @@ export function ContactForm({ settings }: ContactFormProps) {
               <a href="#care" className="hover:text-[var(--ink-on-dark)]">
                 #care
               </a>
-              <a href="/studio-cms" className="hover:text-[var(--ink-on-dark)]">
+              <a href="/cms" className="hover:text-[var(--ink-on-dark)]">
                 {t.contact.cmsLink}
               </a>
             </div>

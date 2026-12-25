@@ -1,7 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
 import { Providers } from "@/components/Providers";
-import { getRecordsCatalogue, getSiteSettings } from "@/lib/catalog";
+import {
+  getRecordsCatalogue,
+  getSeoSettings,
+  getSiteSettings,
+} from "@/lib/catalog";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -18,56 +22,59 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anmuar.com";
+export async function generateMetadata(): Promise<Metadata> {
+  const seo = await getSeoSettings();
+  const fallbackUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://anmuar.com";
+  let metadataBase: URL;
+  try {
+    metadataBase = new URL(seo.canonicalUrl || fallbackUrl);
+  } catch {
+    metadataBase = new URL(fallbackUrl);
+  }
 
-export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
-  title: {
-    default: "ANMUAR — Records, Spaces, Studio & Care",
-    template: "%s · ANMUAR",
-  },
-  description:
-    "Independent creative platform for electronic music, vinyl editions, spatial acoustic curation, sonic direction, and animal stewardship.",
-  keywords: [
-    "ANMUAR",
-    "electronic music label",
-    "vinyl catalogue",
-    "deep minimal",
-    "spatial acoustics",
-    "sonic direction",
-    "SoundCloud archive",
-  ],
-  openGraph: {
-    type: "website",
-    url: siteUrl,
-    siteName: "ANMUAR",
-    title: "ANMUAR — Animals · Music · Art",
-    description:
-      "Independent record label, physical vinyl archive, spatial sound curation, and editorial studio.",
-    images: [
-      {
-        url: "/artworks/anmuar3.jpg",
-        width: 800,
-        height: 800,
-        alt: "ANMUAR Circular Edition Study",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "ANMUAR — Records, Spaces, Studio & Care",
-    description:
-      "Independent electronic music platform, heavyweight vinyl catalogue, and acoustic curation.",
-    images: ["/artworks/anmuar3.jpg"],
-  },
-  alternates: {
-    canonical: siteUrl,
-  },
-  icons: {
-    icon: "/artworks/logo.jpg",
-    apple: "/artworks/logo.jpg",
-  },
-};
+  const keywords = seo.keywords
+    .split(",")
+    .map((k) => k.trim())
+    .filter(Boolean);
+
+  return {
+    metadataBase,
+    title: {
+      default: seo.metaTitle || "ANMUAR — Records, Spaces, Studio & Care",
+      template: `%s · ${seo.siteName || "ANMUAR"}`,
+    },
+    description: seo.metaDescription,
+    keywords,
+    openGraph: {
+      type: "website",
+      url: seo.canonicalUrl || fallbackUrl,
+      siteName: seo.siteName || "ANMUAR",
+      title: seo.metaTitle || "ANMUAR — Animals · Music · Art",
+      description: seo.metaDescription,
+      images: [
+        {
+          url: seo.ogImageUrl || "/artworks/anmuar3.jpg",
+          width: 1200,
+          height: 630,
+          alt: seo.companyName || "ANMUAR",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: seo.metaTitle,
+      description: seo.metaDescription,
+      images: [seo.ogImageUrl || "/artworks/anmuar3.jpg"],
+    },
+    alternates: {
+      canonical: seo.canonicalUrl || fallbackUrl,
+    },
+    icons: {
+      icon: "/artworks/logo.jpg",
+      apple: "/artworks/logo.jpg",
+    },
+  };
+}
 
 export const viewport: Viewport = {
   themeColor: "#0A0A0A",
