@@ -1,37 +1,144 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import type { SoundCloudFeedItem, VinylRecord } from "@/types/anmuar";
+import React, { useState } from "react";
+import type { SiteSettings, VinylRecord } from "@/types/anmuar";
 import { RecordGrid } from "@/components/RecordGrid";
-import { SoundCloudArchive } from "@/components/SoundCloudArchive";
 import { useLocale } from "@/context/LocaleContext";
 import { trackReleaseListSignup } from "@/lib/analytics";
 
 interface RecordsSectionProps {
   records: VinylRecord[];
-  initialSoundCloudItems: SoundCloudFeedItem[];
-  soundcloudProfileUrl: string;
-  enableDirectStore?: boolean;
+  settings: SiteSettings;
 }
 
-export function RecordsSection({
-  records,
-  initialSoundCloudItems,
-  soundcloudProfileUrl,
-  enableDirectStore = false,
-}: RecordsSectionProps) {
+export function PlatformIcons({
+  settings,
+  tone = "light",
+}: {
+  settings: SiteSettings;
+  tone?: "light" | "dark";
+}) {
+  const iconClass =
+    tone === "light"
+      ? "text-[var(--ink-on-light-muted)] transition duration-200 hover:text-[var(--ink-on-light)]"
+      : "text-[var(--ink-on-dark-muted)] transition duration-200 hover:text-[var(--ink-on-dark)]";
+
+  return (
+    <div className="flex items-center gap-5" aria-label="Official platforms">
+      {settings.instagramUrl && (
+        <a
+          href={settings.instagramUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram"
+          className={iconClass}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-[17px] w-[17px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+      )}
+
+      {settings.soundcloudProfileUrl && (
+        <a
+          href={settings.soundcloudProfileUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="SoundCloud"
+          title="SoundCloud"
+          className={iconClass}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-[18px] w-[18px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M3 15v-2" />
+            <path d="M6 16v-5" />
+            <path d="M9 16V9" />
+            <path d="M12 16V8.5a4.5 4.5 0 0 1 7.6 2.1A3.2 3.2 0 0 1 18.8 16H12Z" />
+          </svg>
+        </a>
+      )}
+
+      {settings.bandcampUrl && (
+        <a
+          href={settings.bandcampUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Bandcamp"
+          title="Bandcamp"
+          className={iconClass}
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="h-[17px] w-[17px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <polygon points="3,17 9.5,7 21,7 14.5,17" />
+          </svg>
+        </a>
+      )}
+
+      {settings.beatportUrl && (
+        <a
+          href={settings.beatportUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Beatport"
+          title="Beatport"
+          className={iconClass}
+        >
+          {/* Minimalist monochrome Beatport headphones/mark */}
+          <svg
+            viewBox="0 0 24 24"
+            className="h-[17px] w-[17px]"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M9 4v9.5" />
+            <circle cx="12.5" cy="14.5" r="4.5" />
+            <path d="M9 7.5 13 4" />
+          </svg>
+        </a>
+      )}
+    </div>
+  );
+}
+
+export function RecordsSection({ records, settings }: RecordsSectionProps) {
   const { locale, t } = useLocale();
-  const [activeTab, setActiveTab] = useState<"catalogue" | "soundcloud">("catalogue");
   const [listEmail, setListEmail] = useState("");
-  const [listState, setListState] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [listState, setListState] = useState<
+    "idle" | "sending" | "done" | "error"
+  >("idle");
 
-  const hasDirectStore =
-    enableDirectStore ||
-    records.some(
-      (r) => r.purchaseMode === "direct_vinyl" || r.purchaseMode === "both"
-    );
-
-  const handleVinylListSubmit = async (e: React.FormEvent) => {
+  const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!listEmail.trim() || listState === "sending") return;
     setListState("sending");
@@ -39,13 +146,17 @@ export function RecordsSection({
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: listEmail, interest: "vinyl_list", locale }),
+        body: JSON.stringify({
+          email: listEmail,
+          interest: "news_releases",
+          locale,
+        }),
       });
       if (!res.ok) {
         setListState("error");
         return;
       }
-      trackReleaseListSignup("vinyl_list");
+      trackReleaseListSignup("news_releases");
       setListState("done");
       setListEmail("");
     } catch {
@@ -53,128 +164,65 @@ export function RecordsSection({
     }
   };
 
-  useEffect(() => {
-    const syncHash = () => {
-      if (window.location.hash === "#records-soundcloud") {
-        setActiveTab("soundcloud");
-      }
-    };
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, []);
-
   return (
-    <section
-      id="records"
-      className="surface-light py-24 sm:py-32"
-    >
+    <section id="records" className="surface-light py-24 sm:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
-        {/* Clean Archival Header + Tab Switch */}
-        <div className="mb-12 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        {/* Minimal Archival Header */}
+        <div className="mb-14 flex flex-col gap-6 border-b border-[var(--line-on-light)] pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.22em] text-[var(--ink-on-light-muted)]">
-              <span className="status-dot bg-[var(--accent-cobalt)]" />
-              <span>{t.records.eyebrow}</span>
+            <p className="text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
+              {t.records.eyebrow}
             </p>
-            <h2 className="mt-3 text-4xl font-light tracking-[-0.025em] text-[var(--ink-on-light)] sm:text-5xl">
-              {activeTab === "catalogue"
-                ? hasDirectStore
-                  ? t.records.catalogueTitle
-                  : t.records.catalogueDigitalTitle
-                : t.records.soundcloudTitle}
-            </h2>
+            <div className="mt-2.5 flex items-baseline gap-3">
+              <h2 className="text-3xl font-normal tracking-[-0.025em] text-[var(--ink-on-light)] sm:text-4xl">
+                {t.records.catalogueTitle}
+              </h2>
+              <span className="font-mono text-xs tabular-nums text-[var(--ink-on-light-faint)]">
+                ({records.length})
+              </span>
+            </div>
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Records views"
-            className="flex flex-wrap items-center gap-7 font-mono text-xs uppercase tracking-[0.18em]"
-          >
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "catalogue"}
-              onClick={() => setActiveTab("catalogue")}
-              className={`border-b pb-1.5 transition ${
-                activeTab === "catalogue"
-                  ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
-                  : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
-              }`}
-            >
-              {hasDirectStore ? t.records.tabCatalogue : t.records.tabCatalogueDigital} ({records.length})
-            </button>
-
-            <button
-              type="button"
-              role="tab"
-              aria-selected={activeTab === "soundcloud"}
-              onClick={() => setActiveTab("soundcloud")}
-              className={`inline-flex items-center gap-2 border-b pb-1.5 transition ${
-                activeTab === "soundcloud"
-                  ? "border-[var(--accent-cobalt)] text-[var(--ink-on-light)]"
-                  : "border-transparent text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
-              }`}
-            >
-              <span className="status-dot bg-[var(--accent-emerald)]" />
-              <span>{t.records.tabSoundcloud} ({initialSoundCloudItems.length})</span>
-            </button>
-          </div>
+          <PlatformIcons settings={settings} tone="light" />
         </div>
 
-        {/* Active Panel */}
-        {activeTab === "catalogue" ? (
-          <RecordGrid records={records} enableDirectStore={enableDirectStore} />
-        ) : (
-          <SoundCloudArchive
-            initialItems={initialSoundCloudItems}
-            profileUrl={soundcloudProfileUrl}
-          />
-        )}
+        {/* Clean Release Catalogue Grid */}
+        <RecordGrid
+          records={records}
+          enableDirectStore={Boolean(settings.enableDirectStore)}
+          showFilters={Boolean(settings.showRecordFilters || settings.enableDirectStore)}
+        />
 
-        {/* Private Release / Vinyl List — 1-Line Alert Strip */}
-        <div className="mt-20 flex flex-col gap-5 border-t border-[var(--line-on-light)] pt-8 lg:flex-row lg:items-end lg:justify-between">
-          <div>
-            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-[var(--ink-on-light)]">
-              <span className="status-dot bg-[var(--accent-ochre)]" />
-              <span>
-                {hasDirectStore
-                  ? t.records.vinylListLabel
-                  : t.records.vinylListDigitalLabel}
-              </span>
-            </p>
-            <p className="mt-1.5 text-sm text-[var(--ink-on-light-muted)]">
-              {hasDirectStore
-                ? t.records.vinylListDesc
-                : t.records.vinylListDigitalDesc}
-            </p>
-          </div>
+        {/* Ultra-Discreet Newsletter: News & Releases */}
+        <div className="mt-24 flex flex-col gap-5 border-t border-[var(--line-on-light)] pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm font-medium tracking-[-0.01em] text-[var(--ink-on-light)]">
+            {t.records.newsTitle}
+          </p>
 
           {listState === "done" ? (
-            <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-light)]">
-              <span className="status-dot bg-[var(--accent-emerald)]" />
-              <span>{t.records.vinylListDone}</span>
+            <p className="text-xs text-[var(--ink-on-light-muted)]">
+              {t.records.newsDone}
             </p>
           ) : (
             <form
-              onSubmit={handleVinylListSubmit}
-              className="flex w-full max-w-md items-center gap-4 border-b border-[var(--line-on-light-strong)] pb-2 focus-within:border-[var(--accent-cobalt)]"
+              onSubmit={handleSubscribe}
+              className="flex w-full max-w-sm items-center gap-4 border-b border-[var(--line-on-light-strong)] pb-2 focus-within:border-[var(--ink-on-light)]"
             >
               <input
                 type="email"
                 required
                 value={listEmail}
                 onChange={(e) => setListEmail(e.target.value)}
-                placeholder={t.records.repressPlaceholder}
-                aria-label={t.records.vinylListLabel}
+                placeholder={t.records.newsPlaceholder}
+                aria-label={t.records.newsTitle}
                 className="min-w-0 flex-1 bg-transparent text-sm text-[var(--ink-on-light)] placeholder:text-[var(--ink-on-light-faint)] focus:outline-none"
               />
               <button
                 type="submit"
                 disabled={listState === "sending"}
-                className="shrink-0 font-mono text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light)] transition hover:opacity-70 disabled:opacity-40"
+                className="shrink-0 text-xs font-medium text-[var(--ink-on-light)] transition hover:opacity-65 disabled:opacity-40"
               >
-                {t.records.vinylListCta} →
+                {t.records.newsCta}
               </button>
             </form>
           )}

@@ -571,13 +571,17 @@ export function AnmuarCmsDashboard({
       {/* Bottom Utility Actions */}
       <div className="space-y-2 border-t border-[var(--line-on-dark)] p-3.5">
         <a
-          href="/"
+          href={draft?.settings.maintenanceMode ? "/?preview=anmuar" : "/"}
           target="_blank"
           rel="noopener noreferrer"
           className="flex w-full items-center justify-center gap-2 border border-[var(--line-on-dark)] bg-[#0E0E0E] py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]"
         >
           <ExternalLink className="h-3.5 w-3.5" />
-          <span>Ver web en vivo</span>
+          <span>
+            {draft?.settings.maintenanceMode
+              ? "Ver preview privado"
+              : "Ver web en vivo"}
+          </span>
         </a>
         <button
           type="button"
@@ -1000,25 +1004,89 @@ export function AnmuarCmsDashboard({
                 </div>
               )}
 
-              {/* TAB 3: STORE MODE & SOCIAL CHANNELS */}
+              {/* TAB 3: MAINTENANCE, FUTURE FEATURES & SOCIAL CHANNELS */}
               {activeTab === "store_socials" && (
                 <div className="space-y-6">
                   <CmsCard
-                    title="Modo de Tienda Híbrido (Digital hoy / Vinilos mañana)"
-                    subtitle="Controla en un clic si los visitantes ven enlaces directos a Bandcamp/Beatport o el carrito físico con Stripe."
-                    dotClass="bg-[var(--accent-emerald)]"
+                    title="Estado de la Web (Mantenimiento)"
+                    subtitle="Cuando está activo, los visitantes ven la pantalla minimalista de mantenimiento. Tú siempre puedes revisar la web en /?preview=anmuar."
+                    dotClass="bg-[var(--accent-ochre)]"
                   >
                     <CmsToggle
-                      label="Activar Tienda Directa de Vinilos (Bag + Stripe Checkout)"
-                      description="Apagado (OFF): se oculta Bag (0) del menú y cada lanzamiento redirige a Bandcamp, Beatport, Juno y Spotify. Encendido (ON): activa precios, stock en Supabase y pagos con Stripe."
-                      checked={Boolean(draft.settings.enableDirectStore)}
+                      label="Modo Mantenimiento (Ocultar web al público)"
+                      description="Encendido (ON): muestra la pantalla de mantenimiento en la portada. Apagado (OFF): la web queda pública para todo el mundo."
+                      checked={Boolean(draft.settings.maintenanceMode)}
                       onChange={(v) =>
                         setDraft({
                           ...draft,
-                          settings: { ...draft.settings, enableDirectStore: v },
+                          settings: { ...draft.settings, maintenanceMode: v },
                         })
                       }
                     />
+                  </CmsCard>
+
+                  <CmsCard
+                    title="Módulos Preparados para el Futuro (Ocultos por defecto)"
+                    subtitle="Enciende cualquiera de estos módulos en 1 clic cuando ANMUAR incorpore vinilos físicos, eventos propios o casos reales."
+                    dotClass="bg-[var(--accent-emerald)]"
+                  >
+                    <div className="space-y-3">
+                      <CmsToggle
+                        label="Activar Tienda Directa de Vinilos (Bag + Stripe Checkout)"
+                        description="Muestra precios, carrito y pasarela Stripe en #records."
+                        checked={Boolean(draft.settings.enableDirectStore)}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, enableDirectStore: v },
+                          })
+                        }
+                      />
+                      <CmsToggle
+                        label="Mostrar filtros All / Vinyl / Digital en Records"
+                        description="Oculto mientras todos los lanzamientos sean digitales."
+                        checked={Boolean(draft.settings.showRecordFilters)}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, showRecordFilters: v },
+                          })
+                        }
+                      />
+                      <CmsToggle
+                        label="Mostrar Upcoming Sessions & Showcases en Space"
+                        description="Actívalo cuando ANMUAR publique eventos o showcases propios."
+                        checked={Boolean(draft.settings.showUpcomingDates)}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, showUpcomingDates: v },
+                          })
+                        }
+                      />
+                      <CmsToggle
+                        label="Mostrar proyectos adicionales en Studio"
+                        description="Actívalo cuando añadas proyectos reales de producción o audiovisuales."
+                        checked={Boolean(draft.settings.showStudioProjects)}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, showStudioProjects: v },
+                          })
+                        }
+                      />
+                      <CmsToggle
+                        label="Mostrar proyectos / iniciativas en Care"
+                        description="Actívalo cuando existan iniciativas benéficas o colaboraciones confirmadas."
+                        checked={Boolean(draft.settings.showCareGuides)}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, showCareGuides: v },
+                          })
+                        }
+                      />
+                    </div>
                   </CmsCard>
 
                   <CmsCard
@@ -1146,47 +1214,30 @@ export function AnmuarCmsDashboard({
                   </CmsCard>
 
                   <CmsCard
-                    title="Titulares Bilingües (Inglés Principal / Español)"
+                    title="Texto de Presentación (Debajo del Vídeo B&N)"
+                    subtitle="Texto breve y editorial que presenta la filosofía de ANMUAR justo debajo del vídeo principal."
                     dotClass="bg-[var(--accent-ochre)]"
                   >
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <CmsInput
-                        label="Titular Hero (Inglés — Principal)"
-                        value={draft.settings.heroHeadlineEn || ""}
+                      <CmsTextarea
+                        label="Presentación Home (Inglés — Principal)"
+                        rows={5}
+                        value={draft.settings.homeIntroEn || ""}
                         onChange={(v) =>
                           setDraft({
                             ...draft,
-                            settings: { ...draft.settings, heroHeadlineEn: v },
-                          })
-                        }
-                      />
-                      <CmsInput
-                        label="Titular Hero (Español)"
-                        value={draft.settings.heroHeadlineEs || ""}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, heroHeadlineEs: v },
+                            settings: { ...draft.settings, homeIntroEn: v },
                           })
                         }
                       />
                       <CmsTextarea
-                        label="Subtítulo Hero (Inglés)"
-                        value={draft.settings.heroSublineEn || ""}
+                        label="Presentación Home (Español)"
+                        rows={5}
+                        value={draft.settings.homeIntroEs || ""}
                         onChange={(v) =>
                           setDraft({
                             ...draft,
-                            settings: { ...draft.settings, heroSublineEn: v },
-                          })
-                        }
-                      />
-                      <CmsTextarea
-                        label="Subtítulo Hero (Español)"
-                        value={draft.settings.heroSublineEs || ""}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, heroSublineEs: v },
+                            settings: { ...draft.settings, homeIntroEs: v },
                           })
                         }
                       />
@@ -1213,10 +1264,39 @@ export function AnmuarCmsDashboard({
               )}
 
               {activeTab === "spaces" && (
-                <SpacesEditor
-                  spaces={draft.spaces}
-                  onChange={(spaces) => setDraft({ ...draft, spaces })}
-                />
+                <div className="space-y-6">
+                  <CmsCard
+                    title="Introducción de Space (Music for Spaces)"
+                    dotClass="bg-[var(--accent-magenta)]"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <CmsTextarea
+                        label="Texto introductorio (EN)"
+                        value={draft.settings.spaceIntroEn || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, spaceIntroEn: v },
+                          })
+                        }
+                      />
+                      <CmsTextarea
+                        label="Texto introductorio (ES)"
+                        value={draft.settings.spaceIntroEs || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, spaceIntroEs: v },
+                          })
+                        }
+                      />
+                    </div>
+                  </CmsCard>
+                  <SpacesEditor
+                    spaces={draft.spaces}
+                    onChange={(spaces) => setDraft({ ...draft, spaces })}
+                  />
+                </div>
               )}
 
               {activeTab === "logos" && (
@@ -1234,91 +1314,114 @@ export function AnmuarCmsDashboard({
               )}
 
               {activeTab === "studio" && (
-                <StudioProjectsEditor
-                  projects={draft.studioProjects}
-                  onChange={(studioProjects) =>
-                    setDraft({ ...draft, studioProjects })
-                  }
-                />
+                <div className="space-y-6">
+                  <CmsCard
+                    title="Texto Editorial de Studio (#studio)"
+                    subtitle="Texto visible actualmente en la sección Studio."
+                    dotClass="bg-[var(--accent-ochre)]"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <CmsTextarea
+                        label="Texto Studio (EN)"
+                        rows={5}
+                        value={draft.settings.studioBodyEn || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, studioBodyEn: v },
+                          })
+                        }
+                      />
+                      <CmsTextarea
+                        label="Texto Studio (ES)"
+                        rows={5}
+                        value={draft.settings.studioBodyEs || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, studioBodyEs: v },
+                          })
+                        }
+                      />
+                    </div>
+                  </CmsCard>
+                  <StudioProjectsEditor
+                    projects={draft.studioProjects}
+                    onChange={(studioProjects) =>
+                      setDraft({ ...draft, studioProjects })
+                    }
+                  />
+                </div>
               )}
 
               {activeTab === "care" && (
-                <CareGuidesEditor
-                  guides={draft.careGuides}
-                  onChange={(careGuides) => setDraft({ ...draft, careGuides })}
-                />
+                <div className="space-y-6">
+                  <CmsCard
+                    title="Texto Editorial de Care — Bienestar Animal (#care)"
+                    subtitle="Texto visible actualmente en la sección Care."
+                    dotClass="bg-[var(--accent-emerald)]"
+                  >
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <CmsTextarea
+                        label="Texto Care (EN)"
+                        rows={5}
+                        value={draft.settings.careBodyEn || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, careBodyEn: v },
+                          })
+                        }
+                      />
+                      <CmsTextarea
+                        label="Texto Care (ES)"
+                        rows={5}
+                        value={draft.settings.careBodyEs || ""}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, careBodyEs: v },
+                          })
+                        }
+                      />
+                    </div>
+                  </CmsCard>
+                  <CareGuidesEditor
+                    guides={draft.careGuides}
+                    onChange={(careGuides) => setDraft({ ...draft, careGuides })}
+                  />
+                </div>
               )}
 
               {activeTab === "contact" && (
                 <CmsCard
-                  title="Correos Directos, Ubicación y Política de Demos"
+                  title="Canales Directos de Contacto"
+                  subtitle="Correos diferenciados que aparecen en la sección #contact."
                   dotClass="bg-[var(--accent-crimson)]"
                 >
-                  <div className="space-y-4">
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <CmsInput
-                        label="Email General y Sello"
-                        value={draft.settings.contactEmail}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, contactEmail: v },
-                          })
-                        }
-                      />
-                      <CmsInput
-                        label="Email Booking y Curaduría"
-                        value={draft.settings.bookingEmail}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, bookingEmail: v },
-                          })
-                        }
-                      />
-                      <CmsInput
-                        label="Email Prensa y Tiendas"
-                        value={draft.settings.pressEmail}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, pressEmail: v },
-                          })
-                        }
-                      />
-                      <CmsInput
-                        label="Coordenadas / Ciudades"
-                        value={draft.settings.location}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, location: v },
-                          })
-                        }
-                      />
-                    </div>
-                    <div className="grid gap-4 sm:grid-cols-2">
-                      <CmsTextarea
-                        label="Norma de Demos (Inglés)"
-                        value={draft.settings.demosRuleEn || ""}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, demosRuleEn: v },
-                          })
-                        }
-                      />
-                      <CmsTextarea
-                        label="Norma de Demos (Español)"
-                        value={draft.settings.demosRuleEs || ""}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, demosRuleEs: v },
-                          })
-                        }
-                      />
-                    </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <CmsInput
+                      label="General enquiries"
+                      value={draft.settings.contactEmail}
+                      onChange={(v) =>
+                        setDraft({
+                          ...draft,
+                          settings: { ...draft.settings, contactEmail: v },
+                        })
+                      }
+                      placeholder="info@anmuar.com"
+                    />
+                    <CmsInput
+                      label="ANMUAR Records (Demos)"
+                      value={draft.settings.demosEmail || ""}
+                      onChange={(v) =>
+                        setDraft({
+                          ...draft,
+                          settings: { ...draft.settings, demosEmail: v },
+                        })
+                      }
+                      placeholder="demos@anmuar.com"
+                    />
                   </div>
                 </CmsCard>
               )}

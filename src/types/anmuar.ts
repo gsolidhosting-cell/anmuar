@@ -51,6 +51,7 @@ export interface VinylRecord {
   cutSpeed?: "33 RPM" | "45 RPM" | "24-bit WAV";
   sonicTags?: string[];
   stockists?: string[];
+  smartLinkUrl?: string;
   soundcloudUrl?: string;
   bandcampUrl?: string;
   beatportUrl?: string;
@@ -95,6 +96,7 @@ export interface SpaceProject {
   titleEs?: string;
   venue: string;
   location: string;
+  locationEs?: string;
   year: string;
   typology: string;
   accentColor: AccentColor;
@@ -103,6 +105,8 @@ export interface SpaceProject {
   curatorialNotes: string;
   curatorialNotesEs?: string;
   imageUrl: string;
+  videoUrl?: string;
+  spotifyPlaylistUrl?: string;
   specs: {
     acousticSystem: string;
     channels: string;
@@ -191,6 +195,19 @@ export interface SiteSettings {
   siteTitle: string;
   tagline: string;
   manifesto: string;
+  maintenanceMode?: boolean;
+  showRecordFilters?: boolean;
+  showUpcomingDates?: boolean;
+  showStudioProjects?: boolean;
+  showCareGuides?: boolean;
+  homeIntroEn?: string;
+  homeIntroEs?: string;
+  spaceIntroEn?: string;
+  spaceIntroEs?: string;
+  studioBodyEn?: string;
+  studioBodyEs?: string;
+  careBodyEn?: string;
+  careBodyEs?: string;
   heroHeadlineEn?: string;
   heroHeadlineEs?: string;
   heroSublineEn?: string;
@@ -205,6 +222,7 @@ export interface SiteSettings {
   discogsUrl?: string;
   residentAdvisorUrl?: string;
   contactEmail: string;
+  demosEmail?: string;
   bookingEmail: string;
   pressEmail: string;
   location: string;

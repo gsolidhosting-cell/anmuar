@@ -15,15 +15,15 @@
   --line-on-dark: rgba(244, 243, 239, 0.14);
   --line-on-dark-strong: rgba(244, 243, 239, 0.28);
 
-  /* --- Monochrome Light Archival Surfaces (#records Catalogue & SoundCloud Archive) --- */
-  --surface-light: #f4f3ef;
-  --surface-light-elevated: #eae8e1;
-  --surface-light-subtle: #e2e0d8;
-  --ink-on-light: #0a0a0a;
-  --ink-on-light-muted: #5a5954;
-  --ink-on-light-faint: #8a8881;
-  --line-on-light: rgba(10, 10, 10, 0.14);
-  --line-on-light-strong: rgba(10, 10, 10, 0.32);
+  /* --- Monochrome Light Archival Surfaces (#records Catalogue) --- */
+  --surface-light: #efefed;
+  --surface-light-elevated: #e7e7e4;
+  --surface-light-subtle: #dfdfd9;
+  --ink-on-light: #0e0e0e;
+  --ink-on-light-muted: #595956;
+  --ink-on-light-faint: #868682;
+  --line-on-light: rgba(14, 14, 14, 0.11);
+  --line-on-light-strong: rgba(14, 14, 14, 0.26);
 
   /* --- Five Chromatic Accents (Extracted from anmuar1, anmuar2, anmuar3) --- */
   /* STRICT RULE: 1px hairlines, 1px hover/active micro-borders, 6px status dots, 1px thread ONLY */
@@ -43,13 +43,13 @@
     var(--accent-magenta) 100%
   );
 
-  /* --- Typography --- */
-  --font-sans: var(--font-space-grotesk), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* --- Typography (Roobert Regular & Medium aesthetic) --- */
+  --font-sans: "Roobert", var(--font-roobert), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Layout --- */
-  --nav-height: 66px;
-  --player-height: 76px;
+  --nav-height: 70px;
+  --player-height: 68px;
 }
 
 @theme inline {

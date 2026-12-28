@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Providers } from "@/components/Providers";
 import { AnalyticsAndPixels } from "@/components/AnalyticsAndPixels";
 import {
@@ -9,10 +9,11 @@ import {
 } from "@/lib/catalog";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+// Closest open-source geometric neo-grotesque twin to Roobert Regular (400) & Medium (500)
+const roobertFallback = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  variable: "--font-space-grotesk",
+  weight: ["400", "500"],
+  variable: "--font-roobert",
   display: "swap",
 });
 
@@ -106,7 +107,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${spaceGrotesk.variable} ${ibmPlexMono.variable}`}
+      className={`${roobertFallback.variable} ${ibmPlexMono.variable}`}
     >
       <body className="antialiased">
         <AnalyticsAndPixels seo={seo} />

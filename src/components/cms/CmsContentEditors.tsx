@@ -53,19 +53,19 @@ export function RecordsEditor({
   };
 
   const addRecord = () => {
-    const num = 53 + records.length;
-    const id = `anm-0${num}-${Date.now().toString().slice(-3)}`;
+    const num = String(records.length + 1).padStart(3, "0");
+    const id = `anmuar${num}-${Date.now().toString().slice(-3)}`;
     const next: VinylRecord = {
       id,
       slug: id,
-      catalogNumber: `ANM-0${num}`,
-      sku: `ANM-0${num}-DGTL`,
+      catalogNumber: `ANMUAR${num}`,
+      sku: `ANMUAR${num}`,
       purchaseMode: "external_digital",
       title: "New Release",
       artist: "Artist Name",
       format: "digital",
-      formatLabel: "Digital EP · 24-bit WAV",
-      formatLabelEs: "EP Digital · 24-bit WAV",
+      formatLabel: "Digital",
+      formatLabelEs: "Digital",
       releaseDate: new Date().toISOString().slice(0, 10),
       year: new Date().getFullYear(),
       coverUrl: "/artworks/anmuar3.jpg",
@@ -74,19 +74,19 @@ export function RecordsEditor({
       descriptionEs: "",
       pressingDetails: "",
       pressingDetailsEs: "",
+      smartLinkUrl: "https://go.protonradio.com/r/",
       bandcampUrl: "",
       beatportUrl: "",
       spotifyUrl: "",
       soundcloudUrl: "https://soundcloud.com/anmuar-records",
       tracklist: [
         {
-          id: `${id}-a1`,
-          position: "A1",
+          id: `${id}-1`,
+          position: "1",
           title: "Track One",
           duration: "06:00",
           durationSec: 360,
           previewUrl: "/audio/anm-052-a1.wav",
-          bpm: 120,
         },
       ],
       order: records.length + 1,
@@ -185,7 +185,7 @@ export function RecordsEditor({
                 <div className="space-y-5 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
                   <div className="grid gap-4 sm:grid-cols-3">
                     <CmsInput
-                      label="Referencia (ANM-XXX)"
+                      label="Referencia (ANMUAR001)"
                       value={rec.catalogNumber}
                       onChange={(v) => updateRec(idx, { catalogNumber: v })}
                     />
@@ -200,6 +200,14 @@ export function RecordsEditor({
                       onChange={(v) => updateRec(idx, { title: v })}
                     />
                   </div>
+
+                  <CmsInput
+                    label="Smart Link Proton (Botón Listen & Buy)"
+                    value={rec.smartLinkUrl || ""}
+                    onChange={(v) => updateRec(idx, { smartLinkUrl: v })}
+                    placeholder="https://go.protonradio.com/r/rlqNX_Kdy5bWc"
+                    helper="Enlace único que abre Beatport, Bandcamp, Spotify y el resto de plataformas en nueva pestaña."
+                  />
 
                   <div className="grid gap-4 sm:grid-cols-3">
                     <CmsSelect
@@ -646,76 +654,79 @@ export function SpacesEditor({
 
               {isOpen && (
                 <div className="space-y-4 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
-                  <div className="grid gap-3.5 sm:grid-cols-3">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsInput
-                      label="Código (SPC-XX)"
-                      value={sp.code}
-                      onChange={(v) => updateSpace(idx, { code: v })}
-                    />
-                    <CmsInput
-                      label="Título (EN)"
+                      label="Nombre del establecimiento (EN)"
                       value={sp.title}
                       onChange={(v) => updateSpace(idx, { title: v })}
                     />
                     <CmsInput
-                      label="Título (ES)"
+                      label="Nombre del establecimiento (ES)"
                       value={sp.titleEs || ""}
                       onChange={(v) => updateSpace(idx, { titleEs: v })}
                     />
                   </div>
-                  <div className="grid gap-3.5 sm:grid-cols-3">
+                  <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsInput
-                      label="Venue / Lugar"
-                      value={sp.venue}
-                      onChange={(v) => updateSpace(idx, { venue: v })}
-                    />
-                    <CmsInput
-                      label="Ciudad"
+                      label="Ciudad y País (EN)"
                       value={sp.location}
                       onChange={(v) => updateSpace(idx, { location: v })}
+                      placeholder="Madrid, Spain"
                     />
                     <CmsInput
-                      label="Año"
-                      value={sp.year}
-                      onChange={(v) => updateSpace(idx, { year: v })}
+                      label="Ciudad y País (ES)"
+                      value={sp.locationEs || ""}
+                      onChange={(v) => updateSpace(idx, { locationEs: v })}
+                      placeholder="Madrid, España"
                     />
                   </div>
-                  <MediaUploadField
-                    label="Fotografía del espacio"
-                    value={sp.imageUrl}
-                    onChange={(v) => updateSpace(idx, { imageUrl: v })}
-                    folder="spaces"
-                    accept="image/*"
+                  <div className="grid gap-3.5 sm:grid-cols-2">
+                    <MediaUploadField
+                      label="Fotografía del establecimiento"
+                      value={sp.imageUrl}
+                      onChange={(v) => updateSpace(idx, { imageUrl: v })}
+                      folder="spaces"
+                      accept="image/*"
+                    />
+                    <MediaUploadField
+                      label="Vídeo del establecimiento (Opcional MP4)"
+                      value={sp.videoUrl || ""}
+                      onChange={(v) => updateSpace(idx, { videoUrl: v })}
+                      folder="spaces"
+                      accept="video/mp4,video/webm"
+                      kind="video"
+                    />
+                  </div>
+                  <CmsInput
+                    label="Playlist de Spotify (Botón Hear the Room)"
+                    value={sp.spotifyPlaylistUrl || ""}
+                    onChange={(v) => updateSpace(idx, { spotifyPlaylistUrl: v })}
+                    placeholder="https://open.spotify.com/playlist/..."
+                    helper="Si lo dejas vacío, el botón de muestra musical se oculta automáticamente en este espacio."
                   />
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea
-                      label="Resumen (EN)"
+                      label="Descripción del lugar (EN)"
                       value={sp.summary}
                       onChange={(v) => updateSpace(idx, { summary: v })}
                     />
                     <CmsTextarea
-                      label="Resumen (ES)"
+                      label="Descripción del lugar (ES)"
                       value={sp.summaryEs || ""}
                       onChange={(v) => updateSpace(idx, { summaryEs: v })}
                     />
                   </div>
                   <div className="grid gap-3.5 sm:grid-cols-2">
-                    <CmsInput
-                      label="Sistema Acústico"
-                      value={sp.specs.acousticSystem}
-                      onChange={(v) =>
-                        updateSpace(idx, {
-                          specs: { ...sp.specs, acousticSystem: v },
-                        })
-                      }
+                    <CmsTextarea
+                      label="Ambiente / Selección musical (EN)"
+                      value={sp.curatorialNotes}
+                      onChange={(v) => updateSpace(idx, { curatorialNotes: v })}
                     />
-                    <CmsInput
-                      label="Canales / Array"
-                      value={sp.specs.channels}
+                    <CmsTextarea
+                      label="Ambiente / Selección musical (ES)"
+                      value={sp.curatorialNotesEs || ""}
                       onChange={(v) =>
-                        updateSpace(idx, {
-                          specs: { ...sp.specs, channels: v },
-                        })
+                        updateSpace(idx, { curatorialNotesEs: v })
                       }
                     />
                   </div>

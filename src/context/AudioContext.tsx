@@ -26,6 +26,8 @@ interface AudioContextValue {
   removeFromQueue: (trackId: string) => void;
   clearQueue: () => void;
   togglePlay: () => void;
+  pausePlayback: () => void;
+  stopPlayback: () => void;
   nextTrack: () => void;
   prevTrack: () => void;
   seekTo: (seconds: number) => void;
@@ -269,6 +271,28 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     }
   }, [isPlaying]);
 
+  const pausePlayback = useCallback(() => {
+    scBridgeRef.current?.pause();
+    if (audioRef.current && !audioRef.current.paused) {
+      audioRef.current.pause();
+    }
+    setIsPlaying(false);
+  }, []);
+
+  const stopPlayback = useCallback(() => {
+    scBridgeRef.current?.pause();
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+    }
+    setIsPlaying(false);
+    setIsLoading(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setCurrentTrack(null);
+    currentTrackRef.current = null;
+  }, []);
+
   const nextTrack = useCallback(() => {
     const q = queueRef.current;
     const curr = currentTrackRef.current;
@@ -390,6 +414,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         removeFromQueue,
         clearQueue,
         togglePlay,
+        pausePlayback,
+        stopPlayback,
         nextTrack,
         prevTrack,
         seekTo,

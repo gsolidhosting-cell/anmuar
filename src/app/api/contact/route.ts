@@ -9,14 +9,14 @@ const contactSchema = z.object({
   email: z.string().trim().email("Please enter a valid email address").max(160),
   inquiryType: z
     .enum(["booking", "spaces", "studio", "press", "care", "general"])
+    .optional()
     .default("general"),
-  subject: z.string().trim().min(3, "Please enter a brief subject").max(160),
+  subject: z.string().trim().max(160).optional().default("Website Enquiry"),
   message: z
     .string()
     .trim()
-    .min(12, "Message should be at least 12 characters")
+    .min(4, "Please write a brief message")
     .max(4000),
-  // Honeypot field for silent spam filtering
   website: z.string().max(0).optional(),
 });
 
@@ -29,7 +29,8 @@ async function sendResendNotification(payload: {
 }) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_NOTIFICATION_TO;
-  const from = process.env.CONTACT_NOTIFICATION_FROM || "ANMUAR Desk <noreply@anmuar.com>";
+  const from =
+    process.env.CONTACT_NOTIFICATION_FROM || "ANMUAR <noreply@anmuar.com>";
 
   if (!apiKey || apiKey.includes("your_resend") || !to) return;
 
@@ -44,11 +45,9 @@ async function sendResendNotification(payload: {
         from,
         to: [to],
         reply_to: payload.email,
-        subject: `[ANMUAR / ${payload.inquiryType.toUpperCase()}] ${payload.subject}`,
+        subject: `[ANMUAR] ${payload.subject || payload.name}`,
         text: [
           `From: ${payload.name} <${payload.email}>`,
-          `Channel: ${payload.inquiryType}`,
-          `Subject: ${payload.subject}`,
           "",
           payload.message,
         ].join("\n"),
@@ -85,7 +84,7 @@ export async function POST(req: NextRequest) {
     if (!parsed.success) {
       return NextResponse.json(
         {
-          error: "Please check the highlighted fields.",
+          error: "Please check the fields and try again.",
           fieldErrors: parsed.error.flatten().fieldErrors,
         },
         { status: 400 }
@@ -93,7 +92,12 @@ export async function POST(req: NextRequest) {
     }
 
     const { name, email, inquiryType, subject, message } = parsed.data;
-    const ipHash = crypto.createHash("sha256").update(ip).digest("hex").slice(0, 16);
+    const cleanSubject = subject.trim() || "Website Enquiry";
+    const ipHash = crypto
+      .createHash("sha256")
+      .update(ip)
+      .digest("hex")
+      .slice(0, 16);
 
     const supabaseAdmin = getSupabaseAdminClient();
     let persisted = false;
@@ -103,7 +107,7 @@ export async function POST(req: NextRequest) {
         name,
         email,
         inquiry_type: inquiryType,
-        subject,
+        subject: cleanSubject,
         message,
         ip_hash: ipHash,
       });
@@ -111,21 +115,29 @@ export async function POST(req: NextRequest) {
       if (error) {
         console.error("[Contact] Supabase insert failed:", error);
         return NextResponse.json(
-          { error: "Could not store your message. Please email hello@anmuar.com directly." },
+          {
+            error:
+              "Could not store your message. Please email info@anmuar.com directly.",
+          },
           { status: 500 }
         );
       }
       persisted = true;
     }
 
-    // Fire optional Resend notification hook
-    await sendResendNotification({ name, email, inquiryType, subject, message });
+    await sendResendNotification({
+      name,
+      email,
+      inquiryType,
+      subject: cleanSubject,
+      message,
+    });
 
     return NextResponse.json(
       {
         ok: true,
         persisted,
-        message: "Transmission received. The ANMUAR desk will reply within 48 hours.",
+        message: "Thank you. Your message has been sent.",
       },
       { status: 201 }
     );

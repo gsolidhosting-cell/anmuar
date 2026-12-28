@@ -6,7 +6,6 @@ import {
   getRecordsCatalogue,
   getSeoSettings,
   getSiteSettings,
-  getSoundCloudInitialArchive,
   getSpacesContent,
   getStudioContent,
 } from "@/lib/catalog";
@@ -16,15 +15,22 @@ import { SpacesSection } from "@/components/SpacesSection";
 import { StudioSection } from "@/components/StudioSection";
 import { CareSection } from "@/components/CareSection";
 import { ContactForm } from "@/components/ContactForm";
+import { MaintenanceScreen } from "@/components/MaintenanceScreen";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ preview?: string }>;
+}) {
+  const resolvedParams = await searchParams;
+  const isPreview = resolvedParams?.preview === "anmuar";
+
   const [
     seo,
     settings,
     records,
-    soundcloudItems,
     spaces,
     partnerLogos,
     eventDates,
@@ -34,7 +40,6 @@ export default async function HomePage() {
     getSeoSettings(),
     getSiteSettings(),
     getRecordsCatalogue(),
-    getSoundCloudInitialArchive(),
     getSpacesContent(),
     getPartnerLogos(),
     getEventDates(),
@@ -42,7 +47,12 @@ export default async function HomePage() {
     getCareContent(),
   ]);
 
-  const featuredRecord = records.find((r) => r.featured) ?? records[0];
+  // Show sleek ANMUAR maintenance screen publicly while maintenanceMode is active
+  // Bypass privately using /?preview=anmuar
+  if (settings.maintenanceMode && !isPreview) {
+    return <MaintenanceScreen settings={settings} />;
+  }
+
   const baseUrl = (
     seo.canonicalUrl ||
     process.env.NEXT_PUBLIC_SITE_URL ||
@@ -54,8 +64,6 @@ export default async function HomePage() {
     settings.bandcampUrl,
     settings.beatportUrl,
     settings.instagramUrl,
-    settings.discogsUrl,
-    settings.residentAdvisorUrl,
   ].filter(Boolean);
 
   const jsonLd =
@@ -67,7 +75,6 @@ export default async function HomePage() {
               "@type": "Organization",
               "@id": `${baseUrl}/#organization`,
               name: seo.siteName || "ANMUAR",
-              alternateName: seo.companyName || "ANMUAR — Animals · Music · Art",
               url: baseUrl,
               logo: `${baseUrl}/artworks/logo-dark.png`,
               description: seo.metaDescription,
@@ -84,7 +91,7 @@ export default async function HomePage() {
             },
             {
               "@type": "ItemList",
-              name: "ANMUAR Records Catalogue",
+              name: "ANMUAR Records",
               itemListElement: records.map((rec, index) => ({
                 "@type": "ListItem",
                 position: index + 1,
@@ -96,27 +103,12 @@ export default async function HomePage() {
                     ? rec.coverUrl
                     : `${baseUrl}${rec.coverUrl}`,
                   datePublished: rec.releaseDate,
-                  sameAs: [
-                    rec.bandcampUrl,
-                    rec.beatportUrl,
-                    rec.spotifyUrl,
-                    rec.soundcloudUrl,
-                    rec.discogsUrl,
-                  ].filter(Boolean),
+                  sameAs: [rec.smartLinkUrl, rec.bandcampUrl, rec.beatportUrl].filter(
+                    Boolean
+                  ),
                 },
               })),
             },
-            ...eventDates.map((ev) => ({
-              "@type": "MusicEvent",
-              name: ev.title,
-              location: {
-                "@type": "Place",
-                name: ev.venue,
-                address: ev.city,
-              },
-              url: ev.ticketUrl,
-              organizer: { "@id": `${baseUrl}/#organization` },
-            })),
           ],
         }
       : null;
@@ -129,24 +121,21 @@ export default async function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       )}
-      <HeroVideo settings={settings} featuredRecord={featuredRecord} />
 
-      <RecordsSection
-        records={records}
-        initialSoundCloudItems={soundcloudItems}
-        soundcloudProfileUrl={settings.soundcloudProfileUrl}
-        enableDirectStore={settings.enableDirectStore}
-      />
+      <HeroVideo settings={settings} />
+
+      <RecordsSection records={records} settings={settings} />
 
       <SpacesSection
         spaces={spaces}
         partnerLogos={partnerLogos}
         eventDates={eventDates}
+        settings={settings}
       />
 
-      <StudioSection projects={studioProjects} />
+      <StudioSection settings={settings} projects={studioProjects} />
 
-      <CareSection guides={careGuides} />
+      <CareSection settings={settings} guides={careGuides} />
 
       <ContactForm settings={settings} />
     </main>
