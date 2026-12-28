@@ -43,8 +43,8 @@
     var(--accent-magenta) 100%
   );
 
-  /* --- Typography (Roobert Regular & Medium aesthetic) --- */
-  --font-sans: "Roobert", var(--font-roobert), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* --- Typography (Satoshi Regular 400 & Medium 500 via Fontshare) --- */
+  --font-sans: "Satoshi", var(--font-roobert), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Layout --- */

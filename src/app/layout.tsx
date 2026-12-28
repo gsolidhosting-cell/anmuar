@@ -109,6 +109,18 @@ export default async function RootLayout({
       lang="en"
       className={`${roobertFallback.variable} ${ibmPlexMono.variable}`}
     >
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" />
+        <link
+          rel="preconnect"
+          href="https://cdn.fontshare.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="stylesheet"
+          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap"
+        />
+      </head>
       <body className="antialiased">
         <AnalyticsAndPixels seo={seo} />
         <Providers settings={settings} showDirectBag={showDirectBag}>
