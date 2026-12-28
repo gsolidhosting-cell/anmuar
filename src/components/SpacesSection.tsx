@@ -53,14 +53,23 @@ export function SpacesSection({
   settings,
 }: SpacesSectionProps) {
   const { locale, t } = useLocale();
-  const { pausePlayback } = useAudio();
+  const { isPlaying, pausePlayback } = useAudio();
   const [selectedId, setSelectedId] = useState<string>(spaces[0]?.id ?? "");
   const [spotifyOpenForId, setSpotifyOpenForId] = useState<string | null>(null);
+  const detailRef = useRef<HTMLDivElement | null>(null);
 
   const activeSpace = spaces.find((s) => s.id === selectedId) ?? spaces[0];
   const activeSpotifyEmbed = toSpotifyEmbedUrl(activeSpace?.spotifyPlaylistUrl);
   const isSpotifyActive =
     Boolean(activeSpace) && spotifyOpenForId === activeSpace.id && Boolean(activeSpotifyEmbed);
+
+  // If user starts playing a track in #records, unmount any open Spotify embed
+  // so two audio sources can never play simultaneously.
+  useEffect(() => {
+    if (isPlaying && spotifyOpenForId) {
+      setSpotifyOpenForId(null);
+    }
+  }, [isPlaying, spotifyOpenForId]);
 
   const spaceIntro =
     locale === "es"
@@ -88,8 +97,8 @@ export function SpacesSection({
       if (!marqueePausedRef.current) {
         const segmentW = firstSegment.getBoundingClientRect().width;
         if (segmentW > 0) {
-          // Very slow, calm horizontal movement
-          const speed = window.innerWidth < 640 ? 22 : 26;
+          // Very slow, calm, fluid horizontal movement
+          const speed = window.innerWidth < 640 ? 18 : 20;
           x -= speed * dt;
           if (x <= -segmentW) {
             x += segmentW;
@@ -110,6 +119,12 @@ export function SpacesSection({
     // Unload any previously mounted Spotify embed so only one can exist at a time
     if (spotifyOpenForId && spotifyOpenForId !== id) {
       setSpotifyOpenForId(null);
+    }
+    // On mobile / stacked layout, gently bring the opened establishment into view
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      requestAnimationFrame(() => {
+        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
     }
   };
 
@@ -170,10 +185,10 @@ export function SpacesSection({
                   key={space.id}
                   type="button"
                   onClick={() => handleSelectSpace(space.id)}
-                  className={`group flex w-full flex-col py-5 text-left transition ${
+                  className={`group flex w-full flex-col border-l py-5 text-left transition ${
                     active
-                      ? "text-[var(--ink-on-dark)]"
-                      : "text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
+                      ? "border-[var(--ink-on-dark)] pl-4 text-[var(--ink-on-dark)]"
+                      : "border-transparent pl-0 text-[var(--ink-on-dark-muted)] hover:pl-2 hover:text-[var(--ink-on-dark)]"
                   }`}
                 >
                   <span
@@ -193,7 +208,7 @@ export function SpacesSection({
 
           {/* Right: Active Venue Feature */}
           {activeSpace && (
-            <div className="space-y-6 lg:col-span-7">
+            <div ref={detailRef} className="space-y-6 scroll-mt-24 lg:col-span-7">
               <div className="overflow-hidden bg-[#121212]">
                 {activeSpace.videoUrl ? (
                   <video
@@ -289,8 +304,8 @@ export function SpacesSection({
 
         {/* Discreet Closing Block: Selected Collaborations */}
         {partnerLogos.length > 0 && (
-          <div className="mt-24 border-t border-[var(--line-on-dark)] pt-14">
-            <p className="mb-10 text-center text-[11px] uppercase tracking-[0.2em] text-[var(--ink-on-dark-faint)]">
+          <div className="mt-24 border-t border-white/[0.08] pt-12">
+            <p className="mb-9 text-center text-[10px] uppercase tracking-[0.22em] text-[var(--ink-on-dark-faint)]">
               {t.space.collaborationsTitle}
             </p>
 
@@ -360,7 +375,7 @@ export function SpacesSection({
                           src={logo.src}
                           alt={segIdx === 0 ? logo.name : ""}
                           loading="eager"
-                          className={`${logo.heightClass} w-auto max-w-[118px] object-contain sm:max-w-[146px]`}
+                          className={`${logo.heightClass} w-auto max-w-[108px] object-contain grayscale opacity-90 sm:max-w-[132px]`}
                         />
                       </a>
                     ))}

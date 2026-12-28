@@ -253,6 +253,28 @@ export function AnmuarCmsDashboard({
     showToast("ok", "Cambios descartados.");
   };
 
+  const handleLoadFreshDefaults = async () => {
+    if (!draft) return;
+    try {
+      const res = await fetch("/api/cms/content?defaults=1", {
+        cache: "no-store",
+      });
+      if (!res.ok) return;
+      const json = (await res.json()) as { data: CmsPayload };
+      setDraft({
+        ...json.data,
+        // Preserve user's existing SEO & Pixel IDs
+        seo: draft.seo,
+      });
+      showToast(
+        "ok",
+        "Plantilla minimalista cargada (ANMUAR001 + 7 espacios + Studio/Care). Pulsa Guardar y Publicar para aplicar."
+      );
+    } catch {
+      showToast("err", "No se pudo cargar la plantilla base.");
+    }
+  };
+
   const handleSave = async () => {
     if (!draft || saving) return;
     setSaving(true);
@@ -1011,6 +1033,15 @@ export function AnmuarCmsDashboard({
                     title="Estado de la Web (Mantenimiento)"
                     subtitle="Cuando está activo, los visitantes ven la pantalla minimalista de mantenimiento. Tú siempre puedes revisar la web en /?preview=anmuar."
                     dotClass="bg-[var(--accent-ochre)]"
+                    action={
+                      <button
+                        type="button"
+                        onClick={handleLoadFreshDefaults}
+                        className="border border-[var(--line-on-dark-strong)] bg-[#0A0A0A] px-3 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ink-on-dark-muted)] transition hover:border-[var(--accent-cobalt)] hover:text-[var(--ink-on-dark)]"
+                      >
+                        Cargar plantilla nueva (v2)
+                      </button>
+                    }
                   >
                     <CmsToggle
                       label="Modo Mantenimiento (Ocultar web al público)"

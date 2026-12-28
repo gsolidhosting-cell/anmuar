@@ -3,6 +3,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { isCmsAuthenticated } from "@/lib/cms-auth";
 import {
   getCmsStateUncached,
+  getDefaultCmsPayload,
   saveCmsPayload,
   type CmsPayload,
 } from "@/lib/cms";
@@ -11,9 +12,16 @@ import { isSupabaseAdminConfigured } from "@/lib/supabase";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+export async function GET(req: Request) {
   if (!(await isCmsAuthenticated())) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+  }
+
+  const { searchParams } = new URL(req.url);
+  if (searchParams.get("defaults") === "1") {
+    return NextResponse.json({
+      data: getDefaultCmsPayload(),
+    });
   }
 
   const state = await getCmsStateUncached();
