@@ -617,17 +617,11 @@ export function SpacesEditor({
                   onClick={() => setOpenId(isOpen ? "" : sp.id)}
                   className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <span
-                    className={`status-dot ${ACCENT_DOT_CLASS[sp.accentColor]}`}
-                  />
-                  <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
-                    {sp.code}
-                  </span>
                   <span className="truncate text-sm font-normal text-[var(--ink-on-dark)]">
                     {sp.title}
                   </span>
-                  <span className="hidden font-mono text-xs text-[var(--ink-on-dark-faint)] sm:inline">
-                    {sp.location} · {sp.year}
+                  <span className="hidden text-xs text-[var(--ink-on-dark-faint)] sm:inline">
+                    {sp.location}
                   </span>
                 </button>
                 <div className="flex items-center gap-1.5">

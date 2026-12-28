@@ -517,6 +517,90 @@ export const SEED_SPACES: SpaceProject[] = [
       surfaceArea: "",
     },
   },
+  {
+    id: "spc-aarde",
+    slug: "aarde",
+    code: "SPC-05",
+    title: "Aarde",
+    titleEs: "Aarde",
+    venue: "Aarde",
+    location: "Madrid, Spain",
+    locationEs: "Madrid, España",
+    year: "2025",
+    typology: "Restaurant & Lounge",
+    accentColor: "ochre",
+    summary:
+      "An organic dining destination overlooking Plaza de la Independencia, inspired by earth, origin, and natural textures.",
+    summaryEs:
+      "Restaurante de inspiración orgánica frente a la Puerta de Alcalá, concebido alrededor de la tierra, el origen y las texturas naturales.",
+    curatorialNotes:
+      "Warm, earthy musical curation combining acoustic percussion, afro-organic rhythms, and subtle deep electronics from midday into late evening.",
+    curatorialNotesEs:
+      "Curaduría musical cálida y orgánica que combina percusión acústica, ritmos afro-orgánicos y electrónica profunda sutil desde el mediodía hasta la noche.",
+    imageUrl: "/artworks/space-01.jpg",
+    specs: {
+      acousticSystem: "",
+      channels: "",
+      programCycle: "",
+      surfaceArea: "",
+    },
+  },
+  {
+    id: "spc-picalagartos",
+    slug: "picalagartos",
+    code: "SPC-06",
+    title: "Picalagartos",
+    titleEs: "Picalagartos",
+    venue: "Picalagartos Sky Bar",
+    location: "Madrid, Spain",
+    locationEs: "Madrid, España",
+    year: "2025",
+    typology: "Sky Bar & Restaurant",
+    accentColor: "cobalt",
+    summary:
+      "A 360-degree sky bar and restaurant overlooking Gran Vía, uniting contemporary Madrid hospitality with panoramic city views.",
+    summaryEs:
+      "Sky bar y restaurante con vistas de 360 grados sobre la Gran Vía, uniendo la hospitalidad contemporánea madrileña con panorámicas únicas.",
+    curatorialNotes:
+      "Elevated sunset-to-night programming crafted to match the changing light of the city—flowing from sunlit downtempo to understated nocturnal grooves.",
+    curatorialNotesEs:
+      "Programación del atardecer a la noche diseñada para acompañar el cambio de luz sobre la ciudad, desde downtempo luminoso hasta grooves nocturnos contenidos.",
+    imageUrl: "/artworks/space-02.jpg",
+    specs: {
+      acousticSystem: "",
+      channels: "",
+      programCycle: "",
+      surfaceArea: "",
+    },
+  },
+  {
+    id: "spc-hardrock",
+    slug: "hard-rock-hotel-madrid",
+    code: "SPC-07",
+    title: "Hard Rock Hotel Madrid",
+    titleEs: "Hard Rock Hotel Madrid",
+    venue: "Hard Rock Hotel Madrid",
+    location: "Madrid, Spain",
+    locationEs: "Madrid, España",
+    year: "2025",
+    typology: "Hotel & Cultural Spaces",
+    accentColor: "magenta",
+    summary:
+      "A contemporary lifestyle hotel in Atocha’s Golden Triangle of Art, bringing together hospitality, rooftop culture, and live sound.",
+    summaryEs:
+      "Hotel contemporáneo en el Triángulo del Arte de Atocha que une hospitalidad, terraza cultural y programación musical.",
+    curatorialNotes:
+      "Curated music identity and guest selector programming across common areas and rooftop gatherings, balancing energy with refined atmosphere.",
+    curatorialNotesEs:
+      "Identidad musical curada y programación de selectores invitados en zonas comunes y terraza, equilibrando energía con una atmósfera cuidada.",
+    imageUrl: "/artworks/space-03.jpg",
+    specs: {
+      acousticSystem: "",
+      channels: "",
+      programCycle: "",
+      surfaceArea: "",
+    },
+  },
 ];
 
 export const SEED_STUDIO_PROJECTS: StudioProject[] = [];

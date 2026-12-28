@@ -33,6 +33,19 @@ function toSpotifyEmbedUrl(rawUrl: string | undefined): string | null {
   return `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
 }
 
+function formatCityCountry(
+  rawLoc: string,
+  locale: "en" | "es"
+): string {
+  const clean = rawLoc.trim();
+  if (!clean) return "";
+  if (clean.includes(",")) return clean;
+  if (clean.toLowerCase() === "madrid") {
+    return locale === "es" ? "Madrid, España" : "Madrid, Spain";
+  }
+  return clean;
+}
+
 export function SpacesSection({
   spaces,
   partnerLogos,
@@ -145,10 +158,12 @@ export function SpacesSection({
               const active = space.id === activeSpace?.id;
               const title =
                 locale === "es" ? space.titleEs || space.title : space.title;
-              const loc =
+              const loc = formatCityCountry(
                 locale === "es"
                   ? space.locationEs || space.location
-                  : space.location;
+                  : space.location,
+                locale
+              );
 
               return (
                 <button
@@ -208,9 +223,12 @@ export function SpacesSection({
                     : activeSpace.title}
                 </h3>
                 <p className="mt-1 text-xs text-[var(--ink-on-dark-faint)]">
-                  {locale === "es"
-                    ? activeSpace.locationEs || activeSpace.location
-                    : activeSpace.location}
+                  {formatCityCountry(
+                    locale === "es"
+                      ? activeSpace.locationEs || activeSpace.location
+                      : activeSpace.location,
+                    locale
+                  )}
                 </p>
 
                 <p className="mt-5 text-sm leading-[1.7] text-[var(--ink-on-dark)] sm:text-[15px]">
