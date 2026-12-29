@@ -37,7 +37,7 @@ export function StudioSection({ settings, projects }: StudioSectionProps) {
 
           <div className="lg:col-span-7">
             {bodyText && (
-              <p className="max-w-2xl text-base leading-[1.75] text-[var(--ink-on-dark-muted)] sm:text-lg">
+              <p className="max-w-2xl text-justify text-base leading-[1.75] text-[var(--ink-on-dark-muted)] sm:text-lg">
                 {bodyText}
               </p>
             )}
@@ -61,7 +61,7 @@ export function StudioSection({ settings, projects }: StudioSectionProps) {
                     ? project.titleEs || project.title
                     : project.title}
                 </h3>
-                <p className="text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                <p className="text-justify text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                   {locale === "es"
                     ? project.summaryEs || project.summary
                     : project.summary}

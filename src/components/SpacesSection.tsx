@@ -159,7 +159,7 @@ export function SpacesSection({
             </h2>
           </div>
           {spaceIntro && (
-            <p className="text-sm leading-[1.7] text-[var(--ink-on-dark-muted)] sm:text-[15px] lg:col-span-6">
+            <p className="text-justify text-sm leading-[1.7] text-[var(--ink-on-dark-muted)] sm:text-[15px] lg:col-span-6">
               {spaceIntro}
             </p>
           )}
@@ -246,14 +246,14 @@ export function SpacesSection({
                   )}
                 </p>
 
-                <p className="mt-5 text-sm leading-[1.7] text-[var(--ink-on-dark)] sm:text-[15px]">
+                <p className="mt-5 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark)] sm:text-[15px]">
                   {locale === "es"
                     ? activeSpace.summaryEs || activeSpace.summary
                     : activeSpace.summary}
                 </p>
 
                 {(activeSpace.curatorialNotes || activeSpace.curatorialNotesEs) && (
-                  <p className="mt-3 text-sm leading-[1.7] text-[var(--ink-on-dark-muted)]">
+                  <p className="mt-3 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark-muted)]">
                     {locale === "es"
                       ? activeSpace.curatorialNotesEs ||
                         activeSpace.curatorialNotes

@@ -123,7 +123,7 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
 
           {/* 3. Liner Notes */}
           {linerNotes && (
-            <p className="mt-8 text-sm leading-[1.7] text-[var(--ink-on-light-muted)]">
+            <p className="mt-8 text-justify text-sm leading-[1.7] text-[var(--ink-on-light-muted)]">
               {linerNotes}
             </p>
           )}

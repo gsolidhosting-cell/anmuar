@@ -38,7 +38,7 @@ export function CareSection({ settings, guides }: CareSectionProps) {
 
           <div className="lg:col-span-7">
             {bodyText && (
-              <p className="max-w-2xl text-base leading-[1.75] text-[var(--ink-on-dark-muted)] sm:text-lg">
+              <p className="max-w-2xl text-justify text-base leading-[1.75] text-[var(--ink-on-dark-muted)] sm:text-lg">
                 {bodyText}
               </p>
             )}
@@ -53,7 +53,7 @@ export function CareSection({ settings, guides }: CareSectionProps) {
                 <h3 className="text-lg font-medium text-[var(--ink-on-dark)]">
                   {locale === "es" ? guide.titleEs || guide.title : guide.title}
                 </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
+                <p className="mt-2 max-w-2xl text-justify text-sm leading-relaxed text-[var(--ink-on-dark-muted)]">
                   {locale === "es"
                     ? guide.summaryEs || guide.summary
                     : guide.summary}

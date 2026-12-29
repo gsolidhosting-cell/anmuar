@@ -94,7 +94,7 @@ export function HeroVideo({ settings }: HeroVideoProps) {
       {/* Quiet Editorial Introduction Below the Video */}
       {introText && (
         <div className="mx-auto max-w-[1440px] px-5 py-24 sm:px-10 sm:py-32">
-          <p className="mx-auto max-w-2xl text-center text-lg font-normal leading-[1.65] tracking-[-0.01em] text-[var(--ink-on-dark)] sm:text-xl sm:leading-[1.6]">
+          <p className="mx-auto max-w-2xl text-justify text-lg font-normal leading-[1.65] tracking-[-0.01em] text-[var(--ink-on-dark)] sm:text-xl sm:leading-[1.6]">
             {introText}
           </p>
         </div>
