@@ -28,7 +28,7 @@ export const SEED_SITE_SETTINGS: SiteSettings = {
   tagline: "ANMUAR — Electronic Music, Art & Cultural Experiences",
   manifesto:
     "ANMUAR is a creative platform exploring music, art, and cultural experiences, rooted in a deep connection between sound, creativity, and a conscious sensitivity toward animals.",
-  maintenanceMode: true,
+  maintenanceMode: false,
   enableDirectStore: false,
   showRecordFilters: false,
   showUpcomingDates: false,
