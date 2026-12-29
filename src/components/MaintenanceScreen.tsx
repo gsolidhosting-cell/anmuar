@@ -81,7 +81,7 @@ export function MaintenanceScreen({ settings }: { settings: SiteSettings }) {
 
       {/* Discreet footer */}
       <p className="text-xs text-[var(--ink-on-dark-faint)]">
-        © {new Date().getFullYear()} ANMUAR
+        © {new Date().getFullYear()} ANMUAR · Diseñado por: MDev - Marco Daza
       </p>
     </main>
   );

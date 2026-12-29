@@ -221,6 +221,7 @@ export function ContactForm({ settings }: ContactFormProps) {
 
             <div className="flex flex-wrap items-center gap-6 text-xs text-[var(--ink-on-dark-faint)]">
               <span>© {new Date().getFullYear()} ANMUAR</span>
+              <span>Diseñado por: MDev - Marco Daza</span>
               <a
                 href={`mailto:${generalEmail}?subject=Privacy`}
                 className="transition hover:text-[var(--ink-on-dark)]"
