@@ -91,11 +91,21 @@ function mergeCmsPayload(raw: Partial<CmsPayload> | null | undefined): CmsPayloa
   const defaults = getDefaultCmsPayload();
   if (!raw || typeof raw !== "object") return defaults;
 
+  const hasLegacyPlaceholderRecords =
+    Array.isArray(raw.records) &&
+    raw.records.some(
+      (r) =>
+        r?.slug === "anm-052-liminal-horizon" ||
+        r?.slug === "anmuar002-solar-drift"
+    );
+
   return {
     seo: { ...defaults.seo, ...(raw.seo ?? {}) },
     settings: { ...defaults.settings, ...(raw.settings ?? {}) },
     records:
-      Array.isArray(raw.records) && raw.records.length > 0
+      Array.isArray(raw.records) &&
+      raw.records.length > 0 &&
+      !hasLegacyPlaceholderRecords
         ? raw.records
         : defaults.records,
     soundcloudItems:

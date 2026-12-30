@@ -14,11 +14,11 @@ interface RecordDrawerProps {
 
 /**
  * Minimalist Right Release Dossier:
- * 1. Full catalog reference (ANMUAR001)
- * 2. Cover + Artist & Title ONLY
- * 3. Liner notes
+ * 1. Full catalog reference (ANMUAR005)
+ * 2. Cover + Artist, Title, subtle Format/Date & Visual Artist credit
+ * 3. Multi-paragraph justified Liner Notes
  * 4. Tracklist (Play/Pause, Track Name, MM:SS)
- * 5. Single discreet "Listen & Buy" button -> Proton smart link (new tab)
+ * 5. Listen / Buy: single Proton Smart Link OR discreet Beatport / Bandcamp / Spotify links
  */
 export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
   const { selectedRecord, closeRecordDrawer, addRecord } = useCart();
@@ -46,17 +46,29 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
     (selectedRecord.purchaseMode === "direct_vinyl" ||
       selectedRecord.purchaseMode === "both");
 
-  const linerNotes =
+  const linerNotesRaw =
     locale === "es"
       ? selectedRecord.descriptionEs || selectedRecord.description
       : selectedRecord.description;
 
-  const smartLink =
-    selectedRecord.smartLinkUrl ||
-    selectedRecord.bandcampUrl ||
-    selectedRecord.beatportUrl ||
-    selectedRecord.spotifyUrl ||
-    selectedRecord.soundcloudUrl;
+  const linerParagraphs = linerNotesRaw
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const smartLink = selectedRecord.smartLinkUrl?.trim();
+
+  const directPlatformLinks = [
+    selectedRecord.beatportUrl
+      ? { label: "Beatport", href: selectedRecord.beatportUrl }
+      : null,
+    selectedRecord.bandcampUrl
+      ? { label: "Bandcamp", href: selectedRecord.bandcampUrl }
+      : null,
+    selectedRecord.spotifyUrl
+      ? { label: "Spotify", href: selectedRecord.spotifyUrl }
+      : null,
+  ].filter((x): x is { label: string; href: string } => Boolean(x));
 
   const buildQueue = () =>
     selectedRecord.tracklist.map((tr) => ({
@@ -100,7 +112,7 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
 
         {/* Scrollable Body */}
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 py-7">
-          {/* 2. Artwork + Artist & Title ONLY */}
+          {/* 2. Artwork + Artist, Title & Subtle Release Metadata */}
           <div className="grid grid-cols-[112px_1fr] items-center gap-5">
             <div className="aspect-square overflow-hidden bg-white p-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -118,14 +130,34 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
               <h2 className="mt-1 text-2xl font-medium leading-tight tracking-[-0.02em] text-[var(--ink-on-light)]">
                 {selectedRecord.title}
               </h2>
+
+              <div className="mt-2.5 space-y-0.5 text-xs text-[var(--ink-on-light-faint)]">
+                {(selectedRecord.formatLabel || selectedRecord.releaseDate) && (
+                  <p className="font-mono text-[11px]">
+                    {[selectedRecord.formatLabel, selectedRecord.releaseDate]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
+                {selectedRecord.visualArtist && (
+                  <p>
+                    {locale === "es" ? "Arte:" : "Artwork:"}{" "}
+                    <span className="text-[var(--ink-on-light-muted)]">
+                      {selectedRecord.visualArtist}
+                    </span>
+                  </p>
+                )}
+              </div>
             </div>
           </div>
 
-          {/* 3. Liner Notes */}
-          {linerNotes && (
-            <p className="mt-8 text-justify text-sm leading-[1.7] text-[var(--ink-on-light-muted)]">
-              {linerNotes}
-            </p>
+          {/* 3. Multi-Paragraph Justified Liner Notes */}
+          {linerParagraphs.length > 0 && (
+            <div className="mt-8 space-y-3.5 text-justify text-sm leading-[1.7] text-[var(--ink-on-light-muted)]">
+              {linerParagraphs.map((paragraph, i) => (
+                <p key={i}>{paragraph}</p>
+              ))}
+            </div>
           )}
 
           {/* 4. Minimal Tracklist: Play/Pause · Track Name · MM:SS */}
@@ -172,9 +204,11 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
                           </span>
                         </span>
 
-                        <span className="shrink-0 font-mono text-xs tabular-nums text-[var(--ink-on-light-faint)]">
-                          {track.duration}
-                        </span>
+                        {track.duration && (
+                          <span className="shrink-0 font-mono text-xs tabular-nums text-[var(--ink-on-light-faint)]">
+                            {track.duration}
+                          </span>
+                        )}
                       </button>
                     </li>
                   );
@@ -183,26 +217,56 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
             </div>
           )}
 
-          {/* 5. Single Discreet Smart Link Button: Listen & Buy */}
-          {smartLink && (
+          {/* 5. Listen / Buy Links (Proton Smart Link OR Beatport / Bandcamp / Spotify) */}
+          {(smartLink || directPlatformLinks.length > 0) && (
             <div className="mt-8 border-t border-[var(--line-on-light)] pt-6">
-              <a
-                href={smartLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() =>
-                  trackStoreOutbound({
-                    store: "SmartLink",
-                    catalogNumber: selectedRecord.catalogNumber,
-                    title: selectedRecord.title,
-                    url: smartLink,
-                  })
-                }
-                className="inline-flex items-center gap-2 border border-[var(--ink-on-light)] px-5 py-2.5 text-xs font-medium tracking-[0.02em] text-[var(--ink-on-light)] transition hover:bg-[var(--ink-on-light)] hover:text-[#F4F3EF]"
-              >
-                <span>{t.records.listenAndBuy}</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
+              {smartLink ? (
+                <a
+                  href={smartLink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() =>
+                    trackStoreOutbound({
+                      store: "SmartLink",
+                      catalogNumber: selectedRecord.catalogNumber,
+                      title: selectedRecord.title,
+                      url: smartLink,
+                    })
+                  }
+                  className="inline-flex items-center gap-2 border border-[var(--ink-on-light)] px-5 py-2.5 text-xs font-medium tracking-[0.02em] text-[var(--ink-on-light)] transition hover:bg-[var(--ink-on-light)] hover:text-[#F4F3EF]"
+                >
+                  <span>{t.records.listenAndBuy}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <div>
+                  <p className="mb-3 text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-light-faint)]">
+                    Listen / Buy
+                  </p>
+                  <div className="flex flex-wrap items-center gap-6">
+                    {directPlatformLinks.map((store) => (
+                      <a
+                        key={store.label}
+                        href={store.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() =>
+                          trackStoreOutbound({
+                            store: store.label,
+                            catalogNumber: selectedRecord.catalogNumber,
+                            title: selectedRecord.title,
+                            url: store.href,
+                          })
+                        }
+                        className="inline-flex items-center gap-1 border-b border-[var(--line-on-light-strong)] pb-0.5 text-xs font-medium text-[var(--ink-on-light)] transition hover:border-[var(--ink-on-light)] hover:opacity-70"
+                      >
+                        <span>{store.label}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>

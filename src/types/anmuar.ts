@@ -39,6 +39,7 @@ export interface VinylRecord {
   format: RecordFormat;
   formatLabel: string;
   formatLabelEs?: string;
+  visualArtist?: string;
   editionNote?: string;
   releaseDate: string;
   year: number;

@@ -185,7 +185,7 @@ export function RecordsEditor({
                 <div className="space-y-5 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
                   <div className="grid gap-4 sm:grid-cols-3">
                     <CmsInput
-                      label="Referencia (ANMUAR001)"
+                      label="Referencia (ANMUAR005)"
                       value={rec.catalogNumber}
                       onChange={(v) => updateRec(idx, { catalogNumber: v })}
                     />
@@ -201,12 +201,33 @@ export function RecordsEditor({
                     />
                   </div>
 
+                  <div className="grid gap-4 sm:grid-cols-3">
+                    <CmsInput
+                      label="Fecha de lanzamiento"
+                      value={rec.releaseDate}
+                      onChange={(v) => updateRec(idx, { releaseDate: v })}
+                      placeholder="18.12.2026"
+                    />
+                    <CmsInput
+                      label="Formato (EP / Single)"
+                      value={rec.formatLabel}
+                      onChange={(v) => updateRec(idx, { formatLabel: v })}
+                      placeholder="EP"
+                    />
+                    <CmsInput
+                      label="Artista Visual (Opcional)"
+                      value={rec.visualArtist || ""}
+                      onChange={(v) => updateRec(idx, { visualArtist: v })}
+                      placeholder="Janne Ratia"
+                    />
+                  </div>
+
                   <CmsInput
-                    label="Smart Link Proton (Botón Listen & Buy)"
+                    label="Smart Link Proton (Opcional — si lo rellenas sustituye los 3 links directos)"
                     value={rec.smartLinkUrl || ""}
                     onChange={(v) => updateRec(idx, { smartLinkUrl: v })}
-                    placeholder="https://go.protonradio.com/r/rlqNX_Kdy5bWc"
-                    helper="Enlace único que abre Beatport, Bandcamp, Spotify y el resto de plataformas en nueva pestaña."
+                    placeholder="https://go.protonradio.com/r/..."
+                    helper="Déjalo vacío para mostrar Beatport ↗, Bandcamp ↗ y Spotify ↗ directamente."
                   />
 
                   <div className="grid gap-4 sm:grid-cols-3">
