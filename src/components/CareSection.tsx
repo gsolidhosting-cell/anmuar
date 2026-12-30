@@ -31,7 +31,7 @@ export function CareSection({ settings, guides }: CareSectionProps) {
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-normal tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-4xl">
+            <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-4xl">
               {t.care.headline}
             </h2>
           </div>

@@ -165,16 +165,19 @@ export function RecordsSection({ records, settings }: RecordsSectionProps) {
   };
 
   return (
-    <section id="records" className="surface-light py-24 sm:py-32">
+    <section
+      id="records"
+      className="surface-light border-t border-[var(--line-on-light)] py-24 sm:py-32"
+    >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         {/* Minimal Archival Header */}
         <div className="mb-14 flex flex-col gap-6 border-b border-[var(--line-on-light)] pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="text-xs uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
+            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[var(--ink-on-light-muted)]">
               {t.records.eyebrow}
             </p>
             <div className="mt-2.5 flex items-baseline gap-3">
-              <h2 className="text-3xl font-normal tracking-[-0.025em] text-[var(--ink-on-light)] sm:text-4xl">
+              <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-on-light)] sm:text-4xl">
                 {t.records.catalogueTitle}
               </h2>
               <span className="font-mono text-xs tabular-nums text-[var(--ink-on-light-faint)]">

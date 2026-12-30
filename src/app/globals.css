@@ -5,25 +5,25 @@
    ========================================================================== */
 
 :root {
-  /* --- Monochrome Dark Editorial Surfaces (Home, #spaces, #studio, #care, #contact) --- */
-  --surface-dark: #0a0a0a;
-  --surface-dark-elevated: #111111;
-  --surface-dark-subtle: #181818;
-  --ink-on-dark: #f4f3ef;
-  --ink-on-dark-muted: #9a9992;
-  --ink-on-dark-faint: #5e5d58;
-  --line-on-dark: rgba(244, 243, 239, 0.14);
-  --line-on-dark-strong: rgba(244, 243, 239, 0.28);
+  /* --- Option 1: Mid-Gray Gallery Palette (#555555 / #FFFFFF) --- */
+  --surface-dark: #555555;
+  --surface-dark-elevated: #4b4b4b;
+  --surface-dark-subtle: #606060;
+  --ink-on-dark: #ffffff;
+  --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
+  --ink-on-dark-faint: rgba(255, 255, 255, 0.56);
+  --line-on-dark: rgba(255, 255, 255, 0.16);
+  --line-on-dark-strong: rgba(255, 255, 255, 0.36);
 
-  /* --- Monochrome Light Archival Surfaces (#records Catalogue) --- */
-  --surface-light: #efefed;
-  --surface-light-elevated: #e7e7e4;
-  --surface-light-subtle: #dfdfd9;
-  --ink-on-light: #0e0e0e;
-  --ink-on-light-muted: #595956;
-  --ink-on-light-faint: #868682;
-  --line-on-light: rgba(14, 14, 14, 0.11);
-  --line-on-light-strong: rgba(14, 14, 14, 0.26);
+  /* --- Unified Mid-Gray Archival Surface (#records & RecordDrawer) --- */
+  --surface-light: #555555;
+  --surface-light-elevated: #4b4b4b;
+  --surface-light-subtle: #606060;
+  --ink-on-light: #ffffff;
+  --ink-on-light-muted: rgba(255, 255, 255, 0.78);
+  --ink-on-light-faint: rgba(255, 255, 255, 0.56);
+  --line-on-light: rgba(255, 255, 255, 0.16);
+  --line-on-light-strong: rgba(255, 255, 255, 0.36);
 
   /* --- Five Chromatic Accents (Extracted from anmuar1, anmuar2, anmuar3) --- */
   /* STRICT RULE: 1px hairlines, 1px hover/active micro-borders, 6px status dots, 1px thread ONLY */
@@ -43,8 +43,8 @@
     var(--accent-magenta) 100%
   );
 
-  /* --- Typography (Satoshi Regular 400 & Medium 500 via Fontshare) --- */
-  --font-sans: "Satoshi", var(--font-roobert), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  /* --- Typography (General Sans Regular 400 & Medium 500 via Fontshare) --- */
+  --font-sans: "General Sans", var(--font-roobert), "Helvetica Neue", Helvetica, Arial, sans-serif;
   --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* --- Layout --- */

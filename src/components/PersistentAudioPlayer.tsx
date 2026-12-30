@@ -41,7 +41,7 @@ export function PersistentAudioPlayer() {
   return (
     <aside
       aria-label="Audio Player"
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--line-on-dark)] bg-[#0A0A0A]/96 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-[var(--line-on-dark)] bg-[#484848]/96 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
     >
       {/* Mobile slim progress bar */}
       <div

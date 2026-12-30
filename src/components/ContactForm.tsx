@@ -79,13 +79,13 @@ export function ContactForm({ settings }: ContactFormProps) {
   return (
     <section
       id="contact"
-      className="surface-dark border-t border-[var(--line-on-dark)] bg-[#0A0A0A] pt-24 pb-14 sm:pt-32 sm:pb-16"
+      className="surface-dark border-t border-[var(--line-on-dark)] pt-24 pb-14 sm:pt-32 sm:pb-16"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         <div className="grid gap-14 lg:grid-cols-12">
           {/* Left: Contact Heading + Two Direct Email Channels */}
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-normal tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-4xl">
+            <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-4xl">
               {t.contact.headline}
             </h2>
 
@@ -205,7 +205,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="border border-[var(--line-on-dark-strong)] px-7 py-2.5 text-xs font-medium text-[var(--ink-on-dark)] transition hover:border-[var(--ink-on-dark)] hover:bg-[var(--ink-on-dark)] hover:text-[#0A0A0A] disabled:opacity-45"
+                  className="border border-[var(--line-on-dark-strong)] px-7 py-2.5 text-xs font-medium text-white transition hover:border-white hover:bg-white hover:text-[#555555] disabled:opacity-45"
                 >
                   {submitting ? t.contact.sending : t.contact.sendCta}
                 </button>

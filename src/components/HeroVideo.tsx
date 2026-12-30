@@ -50,7 +50,7 @@ export function HeroVideo({ settings }: HeroVideoProps) {
   return (
     <section id="hero" className="surface-dark pt-[var(--nav-height)]">
       {/* Full-Width Black & White Video Canvas */}
-      <div className="relative flex h-[74svh] min-h-[440px] w-full items-center justify-center overflow-hidden bg-[#0A0A0A] sm:h-[82svh]">
+      <div className="relative flex h-[74svh] min-h-[440px] w-full items-center justify-center overflow-hidden bg-[#4A4A4A] sm:h-[82svh]">
         <div className="pointer-events-none absolute inset-0 z-0">
           {hasVideo ? (
             <video
@@ -61,7 +61,7 @@ export function HeroVideo({ settings }: HeroVideoProps) {
               playsInline
               preload="auto"
               poster={settings.heroPosterUrl}
-              className="h-full w-full object-cover grayscale contrast-[1.06] opacity-75"
+              className="h-full w-full object-cover grayscale contrast-[1.06] opacity-80"
             >
               <source src={settings.heroVideoUrl} type="video/mp4" />
             </video>
@@ -71,11 +71,11 @@ export function HeroVideo({ settings }: HeroVideoProps) {
               src={settings.heroPosterUrl}
               alt=""
               aria-hidden="true"
-              className="h-full w-full object-cover grayscale contrast-[1.06] opacity-75"
+              className="h-full w-full object-cover grayscale contrast-[1.06] opacity-80"
             />
           )}
           <div
-            className="absolute inset-0 bg-[#0A0A0A]/25"
+            className="absolute inset-0 bg-[#555555]/20"
             aria-hidden="true"
           />
         </div>

@@ -25,12 +25,12 @@ export function StudioSection({ settings, projects }: StudioSectionProps) {
   return (
     <section
       id="studio"
-      className="surface-dark border-t border-[var(--line-on-dark)] bg-[#0C0C0C] py-24 sm:py-32"
+      className="surface-dark border-t border-[var(--line-on-dark)] py-24 sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl font-normal tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-4xl">
+            <h2 className="text-3xl font-medium tracking-[-0.025em] text-[var(--ink-on-dark)] sm:text-4xl">
               {t.studio.headline}
             </h2>
           </div>

@@ -82,7 +82,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
+  themeColor: "#555555",
   width: "device-width",
   initialScale: 1,
 };
@@ -118,7 +118,7 @@ export default async function RootLayout({
         />
         <link
           rel="stylesheet"
-          href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500&display=swap"
+          href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500&display=swap"
         />
       </head>
       <body className="antialiased">

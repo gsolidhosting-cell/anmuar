@@ -62,8 +62,8 @@ export function SectionNav({ showDirectBag }: SectionNavProps) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? "border-b border-[var(--line-on-dark)] bg-[#0A0A0A]/94 backdrop-blur-md"
-          : "bg-[#0A0A0A]/80 backdrop-blur-xs"
+          ? "border-b border-[var(--line-on-dark)] bg-[#555555]/94 backdrop-blur-md"
+          : "bg-[#555555]/82 backdrop-blur-xs"
       }`}
     >
       <div className="mx-auto grid h-[var(--nav-height)] max-w-[1440px] grid-cols-2 items-center px-5 sm:px-10 md:grid-cols-3">
@@ -93,7 +93,7 @@ export function SectionNav({ showDirectBag }: SectionNavProps) {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`text-[13px] font-normal tracking-[0.02em] transition ${
+                className={`text-[13px] font-medium tracking-[0.02em] transition ${
                   isActive
                     ? "text-[var(--ink-on-dark)]"
                     : "text-[var(--ink-on-dark-muted)] hover:text-[var(--ink-on-dark)]"
@@ -171,7 +171,7 @@ export function SectionNav({ showDirectBag }: SectionNavProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile sections"
-          className="border-t border-[var(--line-on-dark)] bg-[#0A0A0A] px-5 py-6 md:hidden"
+          className="border-t border-[var(--line-on-dark)] bg-[#555555] px-5 py-6 md:hidden"
         >
           <ul className="divide-y divide-[var(--line-on-dark)]">
             {navItems.map((item) => {
@@ -181,7 +181,7 @@ export function SectionNav({ showDirectBag }: SectionNavProps) {
                   <Link
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className={`block py-4 text-base tracking-[-0.01em] transition ${
+                    className={`block py-4 text-base font-medium tracking-[-0.01em] transition ${
                       isActive
                         ? "text-[var(--ink-on-dark)]"
                         : "text-[var(--ink-on-dark-muted)]"
