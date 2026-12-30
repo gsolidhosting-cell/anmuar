@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Play, X } from "lucide-react";
+import { ArrowUpRight, Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import type {
+  AudioTrack,
   EventDate,
   PartnerLogoItem,
   SiteSettings,
@@ -10,74 +11,13 @@ import type {
 } from "@/types/anmuar";
 import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
+import { formatDurationSeconds } from "@/lib/format";
 
 interface SpacesSectionProps {
   spaces: SpaceProject[];
   partnerLogos: PartnerLogoItem[];
   eventDates: EventDate[];
   settings: SiteSettings;
-}
-
-interface ResolvedAudioEmbed {
-  provider: "spotify" | "soundcloud";
-  providerLabel: string;
-  embedUrl: string;
-  externalUrl: string;
-  height: number;
-}
-
-/**
- * Supports BOTH Spotify (playlist/album/track) AND SoundCloud (track/set/profile) URLs
- * so sessions play directly from Spotify or SoundCloud without hosting any audio files.
- */
-function resolveSpaceEmbed(rawUrl: string | undefined): ResolvedAudioEmbed | null {
-  if (!rawUrl) return null;
-  const trimmed = rawUrl.trim();
-  if (!trimmed) return null;
-
-  // Spotify
-  if (trimmed.includes("open.spotify.com")) {
-    if (trimmed.includes("open.spotify.com/embed/")) {
-      return {
-        provider: "spotify",
-        providerLabel: "Spotify",
-        embedUrl: trimmed,
-        externalUrl: trimmed.replace("/embed/", "/").split("?")[0],
-        height: 152,
-      };
-    }
-    const match = trimmed.match(
-      /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track)\/([a-zA-Z0-9]+)/
-    );
-    if (match) {
-      return {
-        provider: "spotify",
-        providerLabel: "Spotify",
-        embedUrl: `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`,
-        externalUrl: trimmed,
-        height: 152,
-      };
-    }
-  }
-
-  // SoundCloud
-  if (trimmed.includes("soundcloud.com")) {
-    const isWidget = trimmed.includes("w.soundcloud.com/player/");
-    const embedUrl = isWidget
-      ? trimmed
-      : `https://w.soundcloud.com/player/?url=${encodeURIComponent(
-          trimmed
-        )}&color=%23141414&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
-    return {
-      provider: "soundcloud",
-      providerLabel: "SoundCloud",
-      embedUrl,
-      externalUrl: trimmed,
-      height: 166,
-    };
-  }
-
-  return null;
 }
 
 function formatCityCountry(rawLoc: string, locale: "en" | "es"): string {
@@ -90,6 +30,26 @@ function formatCityCountry(rawLoc: string, locale: "en" | "es"): string {
   return clean;
 }
 
+function SoundCloudGlyph({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={className}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3 15v-2" />
+      <path d="M6 16v-5" />
+      <path d="M9 16V9" />
+      <path d="M12 16V8.5a4.5 4.5 0 0 1 7.6 2.1A3.2 3.2 0 0 1 18.8 16H12Z" />
+    </svg>
+  );
+}
+
 export function SpacesSection({
   spaces,
   partnerLogos,
@@ -97,24 +57,58 @@ export function SpacesSection({
   settings,
 }: SpacesSectionProps) {
   const { locale, t } = useLocale();
-  const { isPlaying, pausePlayback } = useAudio();
+  const {
+    currentTrack,
+    isPlaying,
+    isLoading,
+    currentTime,
+    duration,
+    playTrack,
+    seekTo,
+  } = useAudio();
+
   const [selectedId, setSelectedId] = useState<string>(spaces[0]?.id ?? "");
-  const [playerOpenForId, setPlayerOpenForId] = useState<string | null>(null);
   const showcaseRef = useRef<HTMLDivElement | null>(null);
 
-  const activeSpace = spaces.find((s) => s.id === selectedId) ?? spaces[0];
-  const activeEmbed = resolveSpaceEmbed(activeSpace?.spotifyPlaylistUrl);
-  const isPlayerOpen =
-    Boolean(activeSpace) &&
-    playerOpenForId === activeSpace.id &&
-    Boolean(activeEmbed);
+  const activeIndex = Math.max(
+    0,
+    spaces.findIndex((s) => s.id === selectedId)
+  );
+  const activeSpace = spaces[activeIndex] ?? spaces[0];
 
-  // If bottom player starts playing, unmount any open Spotify/SoundCloud embed
-  useEffect(() => {
-    if (isPlaying && playerOpenForId) {
-      setPlayerOpenForId(null);
-    }
-  }, [isPlaying, playerOpenForId]);
+  const getSpaceSoundCloudUrl = (sp: SpaceProject | undefined): string =>
+    sp?.soundcloudUrl?.trim() || "";
+
+  const toSpaceAudioTrack = (sp: SpaceProject): AudioTrack => ({
+    id: `space-sc-${sp.id}`,
+    sourceType: "soundcloud",
+    title: locale === "es" ? sp.titleEs || sp.title : sp.title,
+    artist: formatCityCountry(
+      locale === "es" ? sp.locationEs || sp.location : sp.location,
+      locale
+    ),
+    catalogRef: "SPACE",
+    artworkUrl: sp.imageUrl,
+    accentColor: sp.accentColor || "cobalt",
+    durationSec: 0,
+    srcUrl: getSpaceSoundCloudUrl(sp),
+    soundcloudPermalink: getSpaceSoundCloudUrl(sp),
+  });
+
+  const playableSpaces = spaces.filter((sp) => Boolean(getSpaceSoundCloudUrl(sp)));
+
+  const activeScUrl = getSpaceSoundCloudUrl(activeSpace);
+  const activeTrackId = activeSpace ? `space-sc-${activeSpace.id}` : "";
+  const isActiveLoaded = Boolean(activeTrackId) && currentTrack?.id === activeTrackId;
+  const isActivePlaying = isActiveLoaded && isPlaying;
+  const isActiveLoading = isActiveLoaded && isLoading;
+
+  const displayCurrentSec = isActiveLoaded ? currentTime : 0;
+  const displayDurationSec = isActiveLoaded ? duration : 0;
+  const progressPct =
+    displayDurationSec > 0
+      ? Math.min(100, Math.max(0, (displayCurrentSec / displayDurationSec) * 100))
+      : 0;
 
   const spaceIntro =
     locale === "es"
@@ -158,11 +152,15 @@ export function SpacesSection({
     return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const handleSelectSpace = (id: string) => {
-    setSelectedId(id);
-    if (playerOpenForId && playerOpenForId !== id) {
-      setPlayerOpenForId(null);
-    }
+  const handlePlaySpace = (sp: SpaceProject) => {
+    if (!getSpaceSoundCloudUrl(sp)) return;
+    const queue = playableSpaces.map(toSpaceAudioTrack);
+    const chosen = toSpaceAudioTrack(sp);
+    playTrack(chosen, queue);
+  };
+
+  const handleSelectSpace = (sp: SpaceProject) => {
+    setSelectedId(sp.id);
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       requestAnimationFrame(() => {
         showcaseRef.current?.scrollIntoView({
@@ -173,14 +171,21 @@ export function SpacesSection({
     }
   };
 
-  const handleToggleEmbed = () => {
-    if (!activeSpace || !activeEmbed) return;
-    if (playerOpenForId === activeSpace.id) {
-      setPlayerOpenForId(null);
-    } else {
-      pausePlayback();
-      setPlayerOpenForId(activeSpace.id);
+  const handleStepSpace = (delta: -1 | 1) => {
+    if (spaces.length < 2) return;
+    const nextIdx = (activeIndex + delta + spaces.length) % spaces.length;
+    const nextSp = spaces[nextIdx];
+    setSelectedId(nextSp.id);
+    if (isActivePlaying && getSpaceSoundCloudUrl(nextSp)) {
+      handlePlaySpace(nextSp);
     }
+  };
+
+  const handleScrub = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!isActiveLoaded || displayDurationSec <= 0) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    seekTo(ratio * displayDurationSec);
   };
 
   return (
@@ -209,15 +214,12 @@ export function SpacesSection({
           )}
         </div>
 
-        {/* Marginalia-Inspired 2-Column Layout: Active Player Showcase (Left) + Visual Index List (Right) */}
+        {/* Marginalia-Style 2-Column Layout: Custom SoundCloud Player Card (Left) + Visual List (Right) */}
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* LEFT: Active Space Card + On-Demand Spotify / SoundCloud Embed */}
+          {/* LEFT: Marginalia-Style Custom Monochrome SoundCloud Player Card */}
           {activeSpace && (
-            <div
-              ref={showcaseRef}
-              className="scroll-mt-24 space-y-5 lg:col-span-5"
-            >
-              {/* Clean Visual Cover with Discreet Centered Play Trigger */}
+            <div ref={showcaseRef} className="scroll-mt-24 lg:col-span-5">
+              {/* Visual Artwork + Centered Square Play/Pause Button */}
               <div className="group relative aspect-square w-full overflow-hidden bg-[#121212]">
                 {activeSpace.videoUrl ? (
                   <video
@@ -239,76 +241,127 @@ export function SpacesSection({
                   />
                 )}
 
-                {activeEmbed && !isPlayerOpen && (
+                {activeScUrl && (
                   <button
                     type="button"
-                    onClick={handleToggleEmbed}
-                    aria-label={`${t.space.hearRoom} — ${activeSpace.title}`}
-                    className="absolute inset-0 flex items-center justify-center bg-black/20 transition hover:bg-black/35 focus:outline-none"
+                    onClick={() => handlePlaySpace(activeSpace)}
+                    aria-label={
+                      isActivePlaying
+                        ? `Pause ${activeSpace.title}`
+                        : `Play ${activeSpace.title}`
+                    }
+                    style={{ outline: "none" }}
+                    className="absolute inset-0 flex items-center justify-center bg-black/15 transition hover:bg-black/30 focus:outline-none"
                   >
-                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0A0A0A]/85 text-[#F4F3EF] backdrop-blur-xs transition group-hover:scale-105">
-                      <Play className="ml-0.5 h-5 w-5" />
+                    <span className="flex h-14 w-14 items-center justify-center bg-[#0A0A0A]/88 text-[#F4F3EF] transition group-hover:scale-105">
+                      {isActiveLoading ? (
+                        <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-[#F4F3EF]" />
+                      ) : isActivePlaying ? (
+                        <Pause className="h-5 w-5" />
+                      ) : (
+                        <Play className="ml-0.5 h-5 w-5" />
+                      )}
                     </span>
                   </button>
                 )}
               </div>
 
-              {/* Active Venue Metadata & Brief Editorial Description */}
-              <div className="border-t border-[var(--line-on-dark)] pt-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <h3 className="text-xl font-medium tracking-[-0.015em] text-[var(--ink-on-dark)]">
-                      {locale === "es"
-                        ? activeSpace.titleEs || activeSpace.title
-                        : activeSpace.title}
-                    </h3>
-                    <p className="mt-1 text-xs text-[var(--ink-on-dark-faint)]">
-                      {formatCityCountry(
-                        locale === "es"
-                          ? activeSpace.locationEs || activeSpace.location
-                          : activeSpace.location,
-                        locale
-                      )}
-                    </p>
-                  </div>
-
-                  {activeEmbed && (
-                    <button
-                      type="button"
-                      onClick={handleToggleEmbed}
-                      className="inline-flex shrink-0 items-center gap-1.5 border-b border-[var(--line-on-dark-strong)] pb-0.5 text-xs font-medium text-[var(--ink-on-dark)] transition hover:border-[var(--ink-on-dark)] hover:opacity-75 focus:outline-none"
-                    >
-                      {isPlayerOpen ? (
-                        <>
-                          <X className="h-3.5 w-3.5" />
-                          <span>{t.space.hideRoom}</span>
-                        </>
-                      ) : (
-                        <>
-                          <Play className="h-3 w-3" />
-                          <span>{t.space.hearRoom}</span>
-                        </>
-                      )}
-                    </button>
+              {/* Fused Marginalia Player Strip */}
+              <div className="border border-t-0 border-[var(--line-on-dark)] bg-[#111111] px-5 py-4">
+                <h3 className="truncate text-base font-medium tracking-[-0.015em] text-[var(--ink-on-dark)]">
+                  {locale === "es"
+                    ? activeSpace.titleEs || activeSpace.title
+                    : activeSpace.title}
+                </h3>
+                <p className="mt-0.5 text-xs text-[var(--ink-on-dark-muted)]">
+                  {formatCityCountry(
+                    locale === "es"
+                      ? activeSpace.locationEs || activeSpace.location
+                      : activeSpace.location,
+                    locale
                   )}
-                </div>
+                </p>
 
-                {/* On-Demand Integrated Spotify / SoundCloud Embed */}
-                {isPlayerOpen && activeEmbed && (
-                  <div className="mt-5 overflow-hidden border border-[var(--line-on-dark)] bg-[#111111]">
-                    <iframe
-                      title={`${activeSpace.title} — ${activeEmbed.providerLabel}`}
-                      src={activeEmbed.embedUrl}
-                      width="100%"
-                      height={activeEmbed.height}
-                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                      loading="lazy"
-                      className="block w-full"
-                    />
+                {/* Interactive Scrubbable Progress Bar + Thumb */}
+                {activeScUrl && (
+                  <div className="mt-4">
+                    <div
+                      role="slider"
+                      tabIndex={0}
+                      aria-label="Session progress"
+                      aria-valuemin={0}
+                      aria-valuemax={Math.round(displayDurationSec)}
+                      aria-valuenow={Math.round(displayCurrentSec)}
+                      onClick={handleScrub}
+                      onKeyDown={(e) => {
+                        if (!isActiveLoaded) return;
+                        if (e.key === "ArrowRight") seekTo(displayCurrentSec + 10);
+                        if (e.key === "ArrowLeft") seekTo(displayCurrentSec - 10);
+                      }}
+                      className="group relative flex h-4 w-full cursor-pointer items-center"
+                    >
+                      <div className="h-[2px] w-full bg-white/15" />
+                      <div
+                        className="absolute left-0 h-[2px] bg-[#F4F3EF] transition-[width] duration-150"
+                        style={{ width: `${progressPct}%` }}
+                      />
+                      <div
+                        className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#F4F3EF] shadow-xs transition-[left] duration-150"
+                        style={{ left: `${progressPct}%` }}
+                      />
+                    </div>
+
+                    <div className="mt-1.5 flex items-center justify-between">
+                      <span className="font-mono text-[11px] tabular-nums text-[var(--ink-on-dark-muted)]">
+                        {formatDurationSeconds(displayCurrentSec)} /{" "}
+                        {displayDurationSec > 0
+                          ? formatDurationSeconds(displayDurationSec)
+                          : activeSpace.sessionDuration || "0:00"}
+                      </span>
+
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => handleStepSpace(-1)}
+                          aria-label="Previous space"
+                          style={{ outline: "none" }}
+                          className="p-1 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] focus:outline-none"
+                        >
+                          <SkipBack className="h-3.5 w-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleStepSpace(1)}
+                          aria-label="Next space"
+                          style={{ outline: "none" }}
+                          className="p-1 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] focus:outline-none"
+                        >
+                          <SkipForward className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    </div>
                   </div>
                 )}
+              </div>
 
-                <p className="mt-4 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark)]">
+              {/* Marginalia-Style Clean "View on SoundCloud" Action Bar */}
+              {activeScUrl && (
+                <a
+                  href={activeScUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2.5 flex w-full items-center justify-center gap-2 border border-[var(--line-on-dark)] bg-[#0E0E0E] py-3 text-xs font-medium text-[var(--ink-on-dark)] transition hover:border-[var(--line-on-dark-strong)] hover:bg-[#141414]"
+                >
+                  <span>
+                    {locale === "es" ? "Ver en SoundCloud" : "View on SoundCloud"}
+                  </span>
+                  <SoundCloudGlyph className="h-4 w-4" />
+                </a>
+              )}
+
+              {/* Concise Editorial Description Below Player Card */}
+              <div className="mt-5 space-y-2.5">
+                <p className="text-justify text-sm leading-[1.7] text-[var(--ink-on-dark)]">
                   {locale === "es"
                     ? activeSpace.summaryEs || activeSpace.summary
                     : activeSpace.summary}
@@ -316,37 +369,20 @@ export function SpacesSection({
 
                 {(activeSpace.curatorialNotes ||
                   activeSpace.curatorialNotesEs) && (
-                  <p className="mt-2.5 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark-muted)]">
+                  <p className="text-justify text-sm leading-[1.7] text-[var(--ink-on-dark-muted)]">
                     {locale === "es"
                       ? activeSpace.curatorialNotesEs ||
                         activeSpace.curatorialNotes
                       : activeSpace.curatorialNotes}
                   </p>
                 )}
-
-                {/* Marginalia-Style Clean External Platform Link */}
-                {activeEmbed && (
-                  <a
-                    href={activeEmbed.externalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 flex w-full items-center justify-center gap-2 border border-[var(--line-on-dark)] py-2.5 text-xs text-[var(--ink-on-dark-muted)] transition hover:border-[var(--line-on-dark-strong)] hover:text-[var(--ink-on-dark)]"
-                  >
-                    <span>
-                      {locale === "es"
-                        ? `Escuchar en ${activeEmbed.providerLabel}`
-                        : `Listen on ${activeEmbed.providerLabel}`}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                )}
               </div>
             </div>
           )}
 
-          {/* RIGHT: Marginalia-Inspired Visual, Ordered Space List (Zero white focus boxes) */}
+          {/* RIGHT: Marginalia-Style Ordered Visual Space List (Zero white focus box) */}
           <div className="lg:col-span-7">
-            <div className="max-h-[580px] divide-y divide-[var(--line-on-dark)] overflow-y-auto border-y border-[var(--line-on-dark)] pr-1">
+            <div className="max-h-[600px] divide-y divide-[var(--line-on-dark)] overflow-y-auto border-y border-[var(--line-on-dark)] pr-1">
               {spaces.map((space, idx) => {
                 const active = space.id === activeSpace?.id;
                 const title =
@@ -357,13 +393,15 @@ export function SpacesSection({
                     : space.location,
                   locale
                 );
-                const rowEmbed = resolveSpaceEmbed(space.spotifyPlaylistUrl);
+                const hasSc = Boolean(getSpaceSoundCloudUrl(space));
+                const isRowPlaying =
+                  isPlaying && currentTrack?.id === `space-sc-${space.id}`;
 
                 return (
                   <button
                     key={space.id}
                     type="button"
-                    onClick={() => handleSelectSpace(space.id)}
+                    onClick={() => handleSelectSpace(space)}
                     style={{ outline: "none" }}
                     className={`group flex w-full items-center justify-between gap-4 px-2 py-4 text-left transition duration-200 focus:outline-none ${
                       active
@@ -372,7 +410,7 @@ export function SpacesSection({
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-4">
-                      {/* Quiet Order Index */}
+                      {/* Order Number */}
                       <span
                         className={`w-6 shrink-0 font-mono text-xs tabular-nums transition ${
                           active
@@ -398,7 +436,7 @@ export function SpacesSection({
                         />
                       </div>
 
-                      {/* Establishment Name + City, Country ONLY */}
+                      {/* Establishment Name + City, Country */}
                       <div className="min-w-0">
                         <p
                           className={`truncate text-base tracking-[-0.015em] ${
@@ -413,18 +451,15 @@ export function SpacesSection({
                       </div>
                     </div>
 
-                    {/* Subtle Session Indicator (Spotify / SoundCloud) */}
-                    {rowEmbed && (
-                      <span
-                        className={`hidden shrink-0 font-mono text-[11px] transition sm:inline ${
-                          active
-                            ? "text-[var(--ink-on-dark-muted)]"
-                            : "text-[var(--ink-on-dark-faint)] group-hover:text-[var(--ink-on-dark-muted)]"
-                        }`}
-                      >
-                        {rowEmbed.providerLabel}
-                      </span>
-                    )}
+                    {/* Right: Duration or Subtle Playing Indicator */}
+                    <div className="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums text-[var(--ink-on-dark-faint)]">
+                      {isRowPlaying && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#F4F3EF] animate-pulse" />
+                      )}
+                      {hasSc && space.sessionDuration && (
+                        <span>{space.sessionDuration}</span>
+                      )}
+                    </div>
                   </button>
                 );
               })}

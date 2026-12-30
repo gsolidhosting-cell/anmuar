@@ -99,6 +99,12 @@ function mergeCmsPayload(raw: Partial<CmsPayload> | null | undefined): CmsPayloa
         r?.slug === "anmuar002-solar-drift"
     );
 
+  const hasLegacySpotifySpaces =
+    Array.isArray(raw.spaces) &&
+    raw.spaces.some((s) =>
+      s?.spotifyPlaylistUrl?.includes("open.spotify.com/playlist/37i9dQZF1DX")
+    );
+
   return {
     seo: { ...defaults.seo, ...(raw.seo ?? {}) },
     settings: { ...defaults.settings, ...(raw.settings ?? {}) },
@@ -113,7 +119,9 @@ function mergeCmsPayload(raw: Partial<CmsPayload> | null | undefined): CmsPayloa
         ? raw.soundcloudItems
         : defaults.soundcloudItems,
     spaces:
-      Array.isArray(raw.spaces) && raw.spaces.length > 0
+      Array.isArray(raw.spaces) &&
+      raw.spaces.length > 0 &&
+      !hasLegacySpotifySpaces
         ? raw.spaces
         : defaults.spaces,
     partnerLogos:

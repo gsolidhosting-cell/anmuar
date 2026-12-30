@@ -498,8 +498,8 @@ export const SEED_SPACES: SpaceProject[] = [
     curatorialNotesEs:
       "Selección musical a medida del día a la noche, evolucionando desde ambientes matinales serenos y texturas orgánicas cálidas hasta sesiones electrónicas profundas al caer la tarde.",
     imageUrl: "/artworks/space-01.jpg",
-    spotifyPlaylistUrl:
-      "https://open.spotify.com/playlist/37i9dQZF1DX4dyzvuaRJ0n",
+    soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    sessionDuration: "1h 02m",
     specs: {
       acousticSystem: "",
       channels: "",
@@ -528,8 +528,8 @@ export const SEED_SPACES: SpaceProject[] = [
     curatorialNotesEs:
       "Dirección musical al aire libre pensada alrededor de la transición del atardecer, combinando downtempo cuidado, calidez balearic y ritmos melódicos sin prisa.",
     imageUrl: "/artworks/space-02.jpg",
-    spotifyPlaylistUrl:
-      "https://open.spotify.com/playlist/37i9dQZF1DX889U0CL85jj",
+    soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    sessionDuration: "58m",
     specs: {
       acousticSystem: "",
       channels: "",
@@ -558,8 +558,8 @@ export const SEED_SPACES: SpaceProject[] = [
     curatorialNotesEs:
       "Curaduría sonora cálida e íntima construida sobre deep minimal, dub sutil, electrónica con matices jazz y selecciones nocturnas envolventes.",
     imageUrl: "/artworks/space-03.jpg",
-    spotifyPlaylistUrl:
-      "https://open.spotify.com/playlist/37i9dQZF1DX6VdMW310YC7",
+    soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    sessionDuration: "1h 12m",
     specs: {
       acousticSystem: "",
       channels: "",
@@ -588,6 +588,8 @@ export const SEED_SPACES: SpaceProject[] = [
     curatorialNotesEs:
       "Paisajes sonoros nocturnos a medida que unen grooves orgánicos, electrónica cálida y ritmos contenidos de medianoche pensados para acompañar la conversación.",
     imageUrl: "/artworks/space-04.jpg",
+    soundcloudUrl: "https://soundcloud.com/anmuar-records",
+    sessionDuration: "54m",
     specs: {
       acousticSystem: "",
       channels: "",

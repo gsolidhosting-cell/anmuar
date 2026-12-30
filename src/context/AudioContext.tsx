@@ -168,12 +168,12 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       setCurrentTime(0);
       setDuration(track.durationSec || 0);
 
-      // Determine if track uses SoundCloud Widget API or direct audio
-      const isDirectTrackPermalink =
+      // Any valid SoundCloud URL (track, set, or profile) streams through SoundCloud Widget API
+      const isSoundCloudUrl =
         track.sourceType === "soundcloud" &&
-        /^https:\/\/soundcloud\.com\/[^/]+\/[^/]+/.test(track.srcUrl);
+        /^https?:\/\/(www\.|m\.)?soundcloud\.com\/.+/.test(track.srcUrl);
 
-      if (isDirectTrackPermalink && scBridgeRef.current) {
+      if (isSoundCloudUrl && scBridgeRef.current) {
         audioRef.current?.pause();
         setActiveEngine("soundcloud");
         activeEngineRef.current = "soundcloud";

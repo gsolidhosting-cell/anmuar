@@ -107,6 +107,8 @@ export interface SpaceProject {
   curatorialNotesEs?: string;
   imageUrl: string;
   videoUrl?: string;
+  soundcloudUrl?: string;
+  sessionDuration?: string;
   spotifyPlaylistUrl?: string;
   specs: {
     acousticSystem: string;

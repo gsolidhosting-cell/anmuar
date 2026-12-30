@@ -712,13 +712,23 @@ export function SpacesEditor({
                       kind="video"
                     />
                   </div>
-                  <CmsInput
-                    label="Playlist de Spotify o Sesión de SoundCloud (Reproductor integrado)"
-                    value={sp.spotifyPlaylistUrl || ""}
-                    onChange={(v) => updateSpace(idx, { spotifyPlaylistUrl: v })}
-                    placeholder="https://open.spotify.com/playlist/... o https://soundcloud.com/..."
-                    helper="Acepta enlaces de Spotify o SoundCloud sin alojar audio. Si lo dejas vacío, se oculta el reproductor en este espacio."
-                  />
+                  <div className="grid gap-3.5 sm:grid-cols-3">
+                    <div className="sm:col-span-2">
+                      <CmsInput
+                        label="URL de SoundCloud (Sesión / Mix / Playlist)"
+                        value={sp.soundcloudUrl || ""}
+                        onChange={(v) => updateSpace(idx, { soundcloudUrl: v })}
+                        placeholder="https://soundcloud.com/anmuar-records/..."
+                        helper="Se reproduce en el reproductor integrado estilo Marginalia sin alojar audio. Déjalo vacío para ocultarlo."
+                      />
+                    </div>
+                    <CmsInput
+                      label="Duración (Opcional)"
+                      value={sp.sessionDuration || ""}
+                      onChange={(v) => updateSpace(idx, { sessionDuration: v })}
+                      placeholder="1h 02m"
+                    />
+                  </div>
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea
                       label="Descripción del lugar (EN)"
