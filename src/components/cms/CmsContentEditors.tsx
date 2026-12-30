@@ -713,11 +713,11 @@ export function SpacesEditor({
                     />
                   </div>
                   <CmsInput
-                    label="Playlist de Spotify (Botón Hear the Room)"
+                    label="Playlist de Spotify o Sesión de SoundCloud (Reproductor integrado)"
                     value={sp.spotifyPlaylistUrl || ""}
                     onChange={(v) => updateSpace(idx, { spotifyPlaylistUrl: v })}
-                    placeholder="https://open.spotify.com/playlist/..."
-                    helper="Si lo dejas vacío, el botón de muestra musical se oculta automáticamente en este espacio."
+                    placeholder="https://open.spotify.com/playlist/... o https://soundcloud.com/..."
+                    helper="Acepta enlaces de Spotify o SoundCloud sin alojar audio. Si lo dejas vacío, se oculta el reproductor en este espacio."
                   />
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea

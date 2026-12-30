@@ -18,25 +18,69 @@ interface SpacesSectionProps {
   settings: SiteSettings;
 }
 
+interface ResolvedAudioEmbed {
+  provider: "spotify" | "soundcloud";
+  providerLabel: string;
+  embedUrl: string;
+  externalUrl: string;
+  height: number;
+}
+
 /**
- * Converts a normal Spotify playlist/album/track URL into a clean compact embed URL.
+ * Supports BOTH Spotify (playlist/album/track) AND SoundCloud (track/set/profile) URLs
+ * so sessions play directly from Spotify or SoundCloud without hosting any audio files.
  */
-function toSpotifyEmbedUrl(rawUrl: string | undefined): string | null {
+function resolveSpaceEmbed(rawUrl: string | undefined): ResolvedAudioEmbed | null {
   if (!rawUrl) return null;
   const trimmed = rawUrl.trim();
   if (!trimmed) return null;
-  if (trimmed.includes("open.spotify.com/embed/")) return trimmed;
-  const match = trimmed.match(
-    /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track)\/([a-zA-Z0-9]+)/
-  );
-  if (!match) return null;
-  return `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`;
+
+  // Spotify
+  if (trimmed.includes("open.spotify.com")) {
+    if (trimmed.includes("open.spotify.com/embed/")) {
+      return {
+        provider: "spotify",
+        providerLabel: "Spotify",
+        embedUrl: trimmed,
+        externalUrl: trimmed.replace("/embed/", "/").split("?")[0],
+        height: 152,
+      };
+    }
+    const match = trimmed.match(
+      /open\.spotify\.com\/(?:intl-[a-z-]+\/)?(playlist|album|track)\/([a-zA-Z0-9]+)/
+    );
+    if (match) {
+      return {
+        provider: "spotify",
+        providerLabel: "Spotify",
+        embedUrl: `https://open.spotify.com/embed/${match[1]}/${match[2]}?utm_source=generator&theme=0`,
+        externalUrl: trimmed,
+        height: 152,
+      };
+    }
+  }
+
+  // SoundCloud
+  if (trimmed.includes("soundcloud.com")) {
+    const isWidget = trimmed.includes("w.soundcloud.com/player/");
+    const embedUrl = isWidget
+      ? trimmed
+      : `https://w.soundcloud.com/player/?url=${encodeURIComponent(
+          trimmed
+        )}&color=%23141414&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false`;
+    return {
+      provider: "soundcloud",
+      providerLabel: "SoundCloud",
+      embedUrl,
+      externalUrl: trimmed,
+      height: 166,
+    };
+  }
+
+  return null;
 }
 
-function formatCityCountry(
-  rawLoc: string,
-  locale: "en" | "es"
-): string {
+function formatCityCountry(rawLoc: string, locale: "en" | "es"): string {
   const clean = rawLoc.trim();
   if (!clean) return "";
   if (clean.includes(",")) return clean;
@@ -55,28 +99,29 @@ export function SpacesSection({
   const { locale, t } = useLocale();
   const { isPlaying, pausePlayback } = useAudio();
   const [selectedId, setSelectedId] = useState<string>(spaces[0]?.id ?? "");
-  const [spotifyOpenForId, setSpotifyOpenForId] = useState<string | null>(null);
-  const detailRef = useRef<HTMLDivElement | null>(null);
+  const [playerOpenForId, setPlayerOpenForId] = useState<string | null>(null);
+  const showcaseRef = useRef<HTMLDivElement | null>(null);
 
   const activeSpace = spaces.find((s) => s.id === selectedId) ?? spaces[0];
-  const activeSpotifyEmbed = toSpotifyEmbedUrl(activeSpace?.spotifyPlaylistUrl);
-  const isSpotifyActive =
-    Boolean(activeSpace) && spotifyOpenForId === activeSpace.id && Boolean(activeSpotifyEmbed);
+  const activeEmbed = resolveSpaceEmbed(activeSpace?.spotifyPlaylistUrl);
+  const isPlayerOpen =
+    Boolean(activeSpace) &&
+    playerOpenForId === activeSpace.id &&
+    Boolean(activeEmbed);
 
-  // If user starts playing a track in #records, unmount any open Spotify embed
-  // so two audio sources can never play simultaneously.
+  // If bottom player starts playing, unmount any open Spotify/SoundCloud embed
   useEffect(() => {
-    if (isPlaying && spotifyOpenForId) {
-      setSpotifyOpenForId(null);
+    if (isPlaying && playerOpenForId) {
+      setPlayerOpenForId(null);
     }
-  }, [isPlaying, spotifyOpenForId]);
+  }, [isPlaying, playerOpenForId]);
 
   const spaceIntro =
     locale === "es"
       ? settings.spaceIntroEs || settings.spaceIntroEn
       : settings.spaceIntroEn || settings.spaceIntroEs;
 
-  // Slow, calm, seamless circular right-to-left monochrome logo ribbon
+  // Very slow, calm, seamless circular right-to-left monochrome logo ribbon
   const marqueeTrackRef = useRef<HTMLDivElement | null>(null);
   const firstSegmentRef = useRef<HTMLDivElement | null>(null);
   const marqueePausedRef = useRef(false);
@@ -97,7 +142,6 @@ export function SpacesSection({
       if (!marqueePausedRef.current) {
         const segmentW = firstSegment.getBoundingClientRect().width;
         if (segmentW > 0) {
-          // Very slow, calm, fluid horizontal movement
           const speed = window.innerWidth < 640 ? 18 : 20;
           x -= speed * dt;
           if (x <= -segmentW) {
@@ -116,26 +160,26 @@ export function SpacesSection({
 
   const handleSelectSpace = (id: string) => {
     setSelectedId(id);
-    // Unload any previously mounted Spotify embed so only one can exist at a time
-    if (spotifyOpenForId && spotifyOpenForId !== id) {
-      setSpotifyOpenForId(null);
+    if (playerOpenForId && playerOpenForId !== id) {
+      setPlayerOpenForId(null);
     }
-    // On mobile / stacked layout, gently bring the opened establishment into view
     if (typeof window !== "undefined" && window.innerWidth < 1024) {
       requestAnimationFrame(() => {
-        detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        showcaseRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "nearest",
+        });
       });
     }
   };
 
-  const handleToggleSpotify = () => {
-    if (!activeSpace) return;
-    if (spotifyOpenForId === activeSpace.id) {
-      setSpotifyOpenForId(null);
+  const handleToggleEmbed = () => {
+    if (!activeSpace || !activeEmbed) return;
+    if (playerOpenForId === activeSpace.id) {
+      setPlayerOpenForId(null);
     } else {
-      // Prevent simultaneous playback with the bottom ANMUAR player
       pausePlayback();
-      setSpotifyOpenForId(activeSpace.id);
+      setPlayerOpenForId(activeSpace.id);
     }
   };
 
@@ -165,51 +209,16 @@ export function SpacesSection({
           )}
         </div>
 
-        {/* Clean Split: Venue Index (Left) + Inline Venue Feature (Right) */}
+        {/* Marginalia-Inspired 2-Column Layout: Active Player Showcase (Left) + Visual Index List (Right) */}
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          {/* Left: Minimalist Establishment List (Name + City, Country ONLY) */}
-          <div className="divide-y divide-[var(--line-on-dark)] border-y border-[var(--line-on-dark)] lg:col-span-5">
-            {spaces.map((space) => {
-              const active = space.id === activeSpace?.id;
-              const title =
-                locale === "es" ? space.titleEs || space.title : space.title;
-              const loc = formatCityCountry(
-                locale === "es"
-                  ? space.locationEs || space.location
-                  : space.location,
-                locale
-              );
-
-              return (
-                <button
-                  key={space.id}
-                  type="button"
-                  onClick={() => handleSelectSpace(space.id)}
-                  className={`group flex w-full flex-col border-l py-5 text-left transition ${
-                    active
-                      ? "border-[var(--ink-on-dark)] pl-4 text-[var(--ink-on-dark)]"
-                      : "border-transparent pl-0 text-[var(--ink-on-dark-muted)] hover:pl-2 hover:text-[var(--ink-on-dark)]"
-                  }`}
-                >
-                  <span
-                    className={`text-lg tracking-[-0.015em] ${
-                      active ? "font-medium" : "font-normal"
-                    }`}
-                  >
-                    {title}
-                  </span>
-                  <span className="mt-1 text-xs text-[var(--ink-on-dark-faint)]">
-                    {loc}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Right: Active Venue Feature */}
+          {/* LEFT: Active Space Card + On-Demand Spotify / SoundCloud Embed */}
           {activeSpace && (
-            <div ref={detailRef} className="space-y-6 scroll-mt-24 lg:col-span-7">
-              <div className="overflow-hidden bg-[#121212]">
+            <div
+              ref={showcaseRef}
+              className="scroll-mt-24 space-y-5 lg:col-span-5"
+            >
+              {/* Clean Visual Cover with Discreet Centered Play Trigger */}
+              <div className="group relative aspect-square w-full overflow-hidden bg-[#121212]">
                 {activeSpace.videoUrl ? (
                   <video
                     key={activeSpace.videoUrl}
@@ -219,57 +228,57 @@ export function SpacesSection({
                     loop
                     muted
                     playsInline
-                    className="aspect-[16/10] w-full object-cover"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
                   /* eslint-disable-next-line @next/next/no-img-element */
                   <img
                     src={activeSpace.imageUrl}
                     alt={activeSpace.title}
-                    className="aspect-[16/10] w-full object-cover"
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.02]"
                   />
+                )}
+
+                {activeEmbed && !isPlayerOpen && (
+                  <button
+                    type="button"
+                    onClick={handleToggleEmbed}
+                    aria-label={`${t.space.hearRoom} — ${activeSpace.title}`}
+                    className="absolute inset-0 flex items-center justify-center bg-black/20 transition hover:bg-black/35 focus:outline-none"
+                  >
+                    <span className="flex h-14 w-14 items-center justify-center rounded-full bg-[#0A0A0A]/85 text-[#F4F3EF] backdrop-blur-xs transition group-hover:scale-105">
+                      <Play className="ml-0.5 h-5 w-5" />
+                    </span>
+                  </button>
                 )}
               </div>
 
-              <div>
-                <h3 className="text-xl font-medium tracking-[-0.015em] text-[var(--ink-on-dark)]">
-                  {locale === "es"
-                    ? activeSpace.titleEs || activeSpace.title
-                    : activeSpace.title}
-                </h3>
-                <p className="mt-1 text-xs text-[var(--ink-on-dark-faint)]">
-                  {formatCityCountry(
-                    locale === "es"
-                      ? activeSpace.locationEs || activeSpace.location
-                      : activeSpace.location,
-                    locale
-                  )}
-                </p>
+              {/* Active Venue Metadata & Brief Editorial Description */}
+              <div className="border-t border-[var(--line-on-dark)] pt-5">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 className="text-xl font-medium tracking-[-0.015em] text-[var(--ink-on-dark)]">
+                      {locale === "es"
+                        ? activeSpace.titleEs || activeSpace.title
+                        : activeSpace.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[var(--ink-on-dark-faint)]">
+                      {formatCityCountry(
+                        locale === "es"
+                          ? activeSpace.locationEs || activeSpace.location
+                          : activeSpace.location,
+                        locale
+                      )}
+                    </p>
+                  </div>
 
-                <p className="mt-5 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark)] sm:text-[15px]">
-                  {locale === "es"
-                    ? activeSpace.summaryEs || activeSpace.summary
-                    : activeSpace.summary}
-                </p>
-
-                {(activeSpace.curatorialNotes || activeSpace.curatorialNotesEs) && (
-                  <p className="mt-3 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark-muted)]">
-                    {locale === "es"
-                      ? activeSpace.curatorialNotesEs ||
-                        activeSpace.curatorialNotes
-                      : activeSpace.curatorialNotes}
-                  </p>
-                )}
-
-                {/* On-Demand Spotify Playlist Sample (loaded ONLY when requested) */}
-                {activeSpotifyEmbed && (
-                  <div className="mt-6">
+                  {activeEmbed && (
                     <button
                       type="button"
-                      onClick={handleToggleSpotify}
-                      className="inline-flex items-center gap-2 border-b border-[var(--line-on-dark-strong)] pb-1 text-xs font-medium text-[var(--ink-on-dark)] transition hover:border-[var(--ink-on-dark)] hover:opacity-80"
+                      onClick={handleToggleEmbed}
+                      className="inline-flex shrink-0 items-center gap-1.5 border-b border-[var(--line-on-dark-strong)] pb-0.5 text-xs font-medium text-[var(--ink-on-dark)] transition hover:border-[var(--ink-on-dark)] hover:opacity-75 focus:outline-none"
                     >
-                      {isSpotifyActive ? (
+                      {isPlayerOpen ? (
                         <>
                           <X className="h-3.5 w-3.5" />
                           <span>{t.space.hideRoom}</span>
@@ -281,25 +290,146 @@ export function SpacesSection({
                         </>
                       )}
                     </button>
+                  )}
+                </div>
 
-                    {isSpotifyActive && (
-                      <div className="mt-4 overflow-hidden border border-[var(--line-on-dark)] bg-[#0E0E0E]">
-                        <iframe
-                          title={`${activeSpace.title} Spotify playlist`}
-                          src={activeSpotifyEmbed}
-                          width="100%"
-                          height="152"
-                          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-                          loading="lazy"
-                          className="block w-full"
-                        />
-                      </div>
-                    )}
+                {/* On-Demand Integrated Spotify / SoundCloud Embed */}
+                {isPlayerOpen && activeEmbed && (
+                  <div className="mt-5 overflow-hidden border border-[var(--line-on-dark)] bg-[#111111]">
+                    <iframe
+                      title={`${activeSpace.title} — ${activeEmbed.providerLabel}`}
+                      src={activeEmbed.embedUrl}
+                      width="100%"
+                      height={activeEmbed.height}
+                      allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                      loading="lazy"
+                      className="block w-full"
+                    />
                   </div>
+                )}
+
+                <p className="mt-4 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark)]">
+                  {locale === "es"
+                    ? activeSpace.summaryEs || activeSpace.summary
+                    : activeSpace.summary}
+                </p>
+
+                {(activeSpace.curatorialNotes ||
+                  activeSpace.curatorialNotesEs) && (
+                  <p className="mt-2.5 text-justify text-sm leading-[1.7] text-[var(--ink-on-dark-muted)]">
+                    {locale === "es"
+                      ? activeSpace.curatorialNotesEs ||
+                        activeSpace.curatorialNotes
+                      : activeSpace.curatorialNotes}
+                  </p>
+                )}
+
+                {/* Marginalia-Style Clean External Platform Link */}
+                {activeEmbed && (
+                  <a
+                    href={activeEmbed.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-5 flex w-full items-center justify-center gap-2 border border-[var(--line-on-dark)] py-2.5 text-xs text-[var(--ink-on-dark-muted)] transition hover:border-[var(--line-on-dark-strong)] hover:text-[var(--ink-on-dark)]"
+                  >
+                    <span>
+                      {locale === "es"
+                        ? `Escuchar en ${activeEmbed.providerLabel}`
+                        : `Listen on ${activeEmbed.providerLabel}`}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
                 )}
               </div>
             </div>
           )}
+
+          {/* RIGHT: Marginalia-Inspired Visual, Ordered Space List (Zero white focus boxes) */}
+          <div className="lg:col-span-7">
+            <div className="max-h-[580px] divide-y divide-[var(--line-on-dark)] overflow-y-auto border-y border-[var(--line-on-dark)] pr-1">
+              {spaces.map((space, idx) => {
+                const active = space.id === activeSpace?.id;
+                const title =
+                  locale === "es" ? space.titleEs || space.title : space.title;
+                const loc = formatCityCountry(
+                  locale === "es"
+                    ? space.locationEs || space.location
+                    : space.location,
+                  locale
+                );
+                const rowEmbed = resolveSpaceEmbed(space.spotifyPlaylistUrl);
+
+                return (
+                  <button
+                    key={space.id}
+                    type="button"
+                    onClick={() => handleSelectSpace(space.id)}
+                    style={{ outline: "none" }}
+                    className={`group flex w-full items-center justify-between gap-4 px-2 py-4 text-left transition duration-200 focus:outline-none ${
+                      active
+                        ? "bg-white/[0.03] text-[var(--ink-on-dark)]"
+                        : "text-[var(--ink-on-dark-muted)] hover:bg-white/[0.02] hover:text-[var(--ink-on-dark)]"
+                    }`}
+                  >
+                    <div className="flex min-w-0 items-center gap-4">
+                      {/* Quiet Order Index */}
+                      <span
+                        className={`w-6 shrink-0 font-mono text-xs tabular-nums transition ${
+                          active
+                            ? "text-[var(--ink-on-dark)]"
+                            : "text-[var(--ink-on-dark-faint)]"
+                        }`}
+                      >
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+
+                      {/* Square Thumbnail */}
+                      <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#141414]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={space.imageUrl}
+                          alt=""
+                          loading="lazy"
+                          className={`h-full w-full object-cover transition duration-300 ${
+                            active
+                              ? "opacity-100"
+                              : "opacity-65 group-hover:opacity-95"
+                          }`}
+                        />
+                      </div>
+
+                      {/* Establishment Name + City, Country ONLY */}
+                      <div className="min-w-0">
+                        <p
+                          className={`truncate text-base tracking-[-0.015em] ${
+                            active ? "font-medium" : "font-normal"
+                          }`}
+                        >
+                          {title}
+                        </p>
+                        <p className="mt-0.5 truncate text-xs text-[var(--ink-on-dark-faint)]">
+                          {loc}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Subtle Session Indicator (Spotify / SoundCloud) */}
+                    {rowEmbed && (
+                      <span
+                        className={`hidden shrink-0 font-mono text-[11px] transition sm:inline ${
+                          active
+                            ? "text-[var(--ink-on-dark-muted)]"
+                            : "text-[var(--ink-on-dark-faint)] group-hover:text-[var(--ink-on-dark-muted)]"
+                        }`}
+                      >
+                        {rowEmbed.providerLabel}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
 
         {/* Discreet Closing Block: Selected Collaborations */}
