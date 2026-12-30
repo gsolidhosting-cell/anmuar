@@ -32,6 +32,7 @@ export const SEED_SITE_SETTINGS: SiteSettings = {
   enableDirectStore: false,
   showRecordFilters: false,
   showUpcomingDates: false,
+  showStudioSection: false,
   showStudioProjects: false,
   showCareGuides: false,
   homeIntroEn:

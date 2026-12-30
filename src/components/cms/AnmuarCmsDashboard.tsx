@@ -1096,6 +1096,17 @@ export function AnmuarCmsDashboard({
                         }
                       />
                       <CmsToggle
+                        label="Mostrar sección Studio en la web y en el menú"
+                        description="Oculta temporalmente hasta tener contenido suficiente de Studio."
+                        checked={Boolean(draft.settings.showStudioSection)}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, showStudioSection: v },
+                          })
+                        }
+                      />
+                      <CmsToggle
                         label="Mostrar proyectos adicionales en Studio"
                         description="Actívalo cuando añadas proyectos reales de producción o audiovisuales."
                         checked={Boolean(draft.settings.showStudioProjects)}

@@ -12,7 +12,7 @@ interface SectionNavProps {
   showDirectBag: boolean;
 }
 
-export function SectionNav({ showDirectBag }: SectionNavProps) {
+export function SectionNav({ settings, showDirectBag }: SectionNavProps) {
   const { itemCount, openCart } = useCart();
   const { locale, setLocale, t } = useLocale();
   const [activeSection, setActiveSection] = useState<string>("hero");
@@ -22,10 +22,12 @@ export function SectionNav({ showDirectBag }: SectionNavProps) {
   const navItems = [
     { id: "records", label: t.nav.records, href: "/#records" },
     { id: "space", label: t.nav.space, href: "/#space" },
-    { id: "studio", label: t.nav.studio, href: "/#studio" },
+    ...(settings.showStudioSection
+      ? [{ id: "studio", label: t.nav.studio, href: "/#studio" }]
+      : []),
     { id: "care", label: t.nav.care, href: "/#care" },
     { id: "contact", label: t.nav.contact, href: "/#contact" },
-  ] as const;
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);

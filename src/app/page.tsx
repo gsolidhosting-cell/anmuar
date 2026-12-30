@@ -133,7 +133,9 @@ export default async function HomePage({
         settings={settings}
       />
 
-      <StudioSection settings={settings} projects={studioProjects} />
+      {settings.showStudioSection && (
+        <StudioSection settings={settings} projects={studioProjects} />
+      )}
 
       <CareSection settings={settings} guides={careGuides} />
 

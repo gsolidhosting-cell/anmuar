@@ -201,6 +201,7 @@ export interface SiteSettings {
   maintenanceMode?: boolean;
   showRecordFilters?: boolean;
   showUpcomingDates?: boolean;
+  showStudioSection?: boolean;
   showStudioProjects?: boolean;
   showCareGuides?: boolean;
   homeIntroEn?: string;
