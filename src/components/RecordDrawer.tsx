@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useEffect } from "react";
-import { ArrowUpRight, Pause, Play, Plus, X } from "lucide-react";
+import { ArrowUpRight, Plus, X } from "lucide-react";
 import { useCart } from "@/context/CartContext";
-import { useAudio } from "@/context/AudioContext";
 import { useLocale } from "@/context/LocaleContext";
 import { formatPrice } from "@/lib/format";
 import { trackStoreOutbound } from "@/lib/analytics";
@@ -22,7 +21,6 @@ interface RecordDrawerProps {
  */
 export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
   const { selectedRecord, closeRecordDrawer, addRecord } = useCart();
-  const { currentTrack, isPlaying, playTrack } = useAudio();
   const { locale, t } = useLocale();
 
   useEffect(() => {
@@ -69,19 +67,6 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
       ? { label: "Spotify", href: selectedRecord.spotifyUrl }
       : null,
   ].filter((x): x is { label: string; href: string } => Boolean(x));
-
-  const buildQueue = () =>
-    selectedRecord.tracklist.map((tr) => ({
-      id: tr.id,
-      sourceType: "direct" as const,
-      title: tr.title,
-      artist: selectedRecord.artist,
-      catalogRef: selectedRecord.catalogNumber,
-      artworkUrl: selectedRecord.coverUrl,
-      accentColor: selectedRecord.accentColor,
-      durationSec: tr.durationSec,
-      srcUrl: tr.previewUrl,
-    }));
 
   return (
     <div
@@ -160,64 +145,7 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
             </div>
           )}
 
-          {/* 4. Minimal Tracklist: Play/Pause · Track Name · MM:SS */}
-          {selectedRecord.tracklist.length > 0 && (
-            <div className="mt-8 border-t border-[var(--line-on-light)]">
-              <ul className="divide-y divide-[var(--line-on-light)]">
-                {selectedRecord.tracklist.map((track) => {
-                  const isThisTrack = currentTrack?.id === track.id;
-                  const activePlaying = isThisTrack && isPlaying;
-                  const queue = buildQueue();
-                  const audioTrack = queue.find((q) => q.id === track.id)!;
-
-                  return (
-                    <li key={track.id}>
-                      <button
-                        type="button"
-                        onClick={() => playTrack(audioTrack, queue)}
-                        className={`flex w-full items-center justify-between gap-4 py-3.5 text-left transition ${
-                          isThisTrack
-                            ? "text-[var(--ink-on-light)]"
-                            : "text-[var(--ink-on-light-muted)] hover:text-[var(--ink-on-light)]"
-                        }`}
-                      >
-                        <span className="flex min-w-0 items-center gap-3.5">
-                          <span
-                            className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full border transition ${
-                              isThisTrack
-                                ? "border-[var(--ink-on-light)] bg-[var(--ink-on-light)] text-[#F4F3EF]"
-                                : "border-[var(--line-on-light-strong)] text-[var(--ink-on-light)]"
-                            }`}
-                          >
-                            {activePlaying ? (
-                              <Pause className="h-3 w-3" />
-                            ) : (
-                              <Play className="ml-0.5 h-3 w-3" />
-                            )}
-                          </span>
-                          <span
-                            className={`truncate text-sm ${
-                              isThisTrack ? "font-medium" : "font-normal"
-                            }`}
-                          >
-                            {track.title}
-                          </span>
-                        </span>
-
-                        {track.duration && (
-                          <span className="shrink-0 font-mono text-xs tabular-nums text-[var(--ink-on-light-faint)]">
-                            {track.duration}
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          )}
-
-          {/* 5. Listen / Buy Links (Proton Smart Link OR Beatport / Bandcamp / Spotify) */}
+          {/* 4. Listen / Buy Links (Proton Smart Link OR Beatport / Bandcamp / Spotify) */}
           {(smartLink || directPlatformLinks.length > 0) && (
             <div className="mt-8 border-t border-[var(--line-on-light)] pt-6">
               {smartLink ? (

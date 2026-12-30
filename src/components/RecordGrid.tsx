@@ -1,9 +1,7 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { Pause, Play } from "lucide-react";
 import type { VinylRecord } from "@/types/anmuar";
-import { useAudio } from "@/context/AudioContext";
 import { useCart } from "@/context/CartContext";
 import { useLocale } from "@/context/LocaleContext";
 import { formatPrice } from "@/lib/format";
@@ -19,7 +17,6 @@ export function RecordGrid({
   enableDirectStore = false,
   showFilters = false,
 }: RecordGridProps) {
-  const { currentTrack, isPlaying, playTrack } = useAudio();
   const { addRecord, openRecordDrawer } = useCart();
   const { t } = useLocale();
 
@@ -33,23 +30,6 @@ export function RecordGrid({
       return rec.format !== "digital";
     });
   }, [records, filter, showFilters]);
-
-  const handlePlayRelease = (e: React.MouseEvent, record: VinylRecord) => {
-    e.stopPropagation();
-    if (record.tracklist.length === 0) return;
-    const queue = record.tracklist.map((tr) => ({
-      id: tr.id,
-      sourceType: "direct" as const,
-      title: tr.title,
-      artist: record.artist,
-      catalogRef: record.catalogNumber,
-      artworkUrl: record.coverUrl,
-      accentColor: record.accentColor,
-      durationSec: tr.durationSec,
-      srcUrl: tr.previewUrl,
-    }));
-    playTrack(queue[0], queue);
-  };
 
   return (
     <div>
@@ -94,8 +74,6 @@ export function RecordGrid({
               enableDirectStore &&
               (record.purchaseMode === "direct_vinyl" ||
                 record.purchaseMode === "both");
-            const isCurrentRecordPlaying =
-              isPlaying && currentTrack?.catalogRef === record.catalogNumber;
 
             return (
               <article key={record.id} className="group flex flex-col">
@@ -125,30 +103,6 @@ export function RecordGrid({
                     loading="lazy"
                     className="h-full w-full object-contain transition duration-500 group-hover:scale-[1.025]"
                   />
-
-                  {/* Discreet Instant Play Button */}
-                  {record.tracklist.length > 0 && (
-                    <button
-                      type="button"
-                      onClick={(e) => handlePlayRelease(e, record)}
-                      aria-label={
-                        isCurrentRecordPlaying
-                          ? `Pause ${record.title}`
-                          : `Play ${record.title}`
-                      }
-                      className={`absolute bottom-3.5 right-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-[#0A0A0A]/85 text-[#F4F3EF] transition ${
-                        isCurrentRecordPlaying
-                          ? "opacity-100"
-                          : "opacity-85 sm:opacity-0 sm:group-hover:opacity-100"
-                      }`}
-                    >
-                      {isCurrentRecordPlaying ? (
-                        <Pause className="h-3.5 w-3.5" />
-                      ) : (
-                        <Play className="ml-0.5 h-3.5 w-3.5" />
-                      )}
-                    </button>
-                  )}
                 </div>
 
                 {/* 3. Pure Minimalist Release Info: Artist, Title & Get & Listen */}
