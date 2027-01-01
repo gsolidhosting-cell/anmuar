@@ -1,41 +1,80 @@
 "use client";
 
 import React, { useState } from "react";
-import { Plus, Trash2, Copy, Check, ChevronDown, ChevronUp } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Copy,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import type {
-  AccentColor,
   CareGuide,
   EventDate,
   PartnerLogoItem,
-  PurchaseMode,
-  RecordFormat,
-  SoundCloudFeedItem,
   SpaceProject,
   StudioProject,
   VinylRecord,
 } from "@/types/anmuar";
-import { ACCENT_DOT_CLASS } from "@/lib/accents";
 import {
   CmsCard,
   CmsInput,
-  CmsSelect,
   CmsTextarea,
   MediaUploadField,
 } from "./CmsPrimitives";
 
-const ACCENT_OPTIONS = [
-  { value: "cobalt", label: "Azul Cobalto" },
-  { value: "ochre", label: "Amarillo Ácido / Ocre" },
-  { value: "crimson", label: "Rojo Carmesí" },
-  { value: "emerald", label: "Verde Esmeralda" },
-  { value: "magenta", label: "Magenta / Lila" },
-];
-
 const ADD_BTN_CLASS =
   "inline-flex items-center gap-1.5 border border-[var(--line-on-dark-strong)] bg-[#0A0A0A] px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:border-[var(--accent-cobalt)]";
 
+function moveItem<T>(list: T[], fromIdx: number, delta: -1 | 1): T[] {
+  const toIdx = fromIdx + delta;
+  if (toIdx < 0 || toIdx >= list.length) return list;
+  const copy = list.slice();
+  const [moved] = copy.splice(fromIdx, 1);
+  copy.splice(toIdx, 0, moved);
+  return copy;
+}
+
+function ReorderControls({
+  index,
+  total,
+  onMove,
+}: {
+  index: number;
+  total: number;
+  onMove: (delta: -1 | 1) => void;
+}) {
+  return (
+    <div className="flex items-center gap-0.5">
+      <button
+        type="button"
+        disabled={index === 0}
+        onClick={() => onMove(-1)}
+        title="Subir"
+        aria-label="Subir posición"
+        className="p-1.5 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] disabled:opacity-25"
+      >
+        <ArrowUp className="h-3.5 w-3.5" />
+      </button>
+      <button
+        type="button"
+        disabled={index === total - 1}
+        onClick={() => onMove(1)}
+        title="Bajar"
+        aria-label="Bajar posición"
+        className="p-1.5 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] disabled:opacity-25"
+      >
+        <ArrowDown className="h-3.5 w-3.5" />
+      </button>
+    </div>
+  );
+}
+
 // ---------------------------------------------------------------------------
-// 1. RECORDS CATALOGUE EDITOR
+// 1. RECORDS CATALOGUE EDITOR (CLEAN & REORDERABLE)
 // ---------------------------------------------------------------------------
 export function RecordsEditor({
   records,
@@ -46,15 +85,23 @@ export function RecordsEditor({
 }) {
   const [openId, setOpenId] = useState<string>(records[0]?.id ?? "");
 
+  const syncOrder = (list: VinylRecord[]) =>
+    list.map((rec, i) => ({ ...rec, order: i + 1 }));
+
   const updateRec = (idx: number, patch: Partial<VinylRecord>) => {
     const copy = records.slice();
     copy[idx] = { ...copy[idx], ...patch };
-    onChange(copy);
+    onChange(syncOrder(copy));
   };
 
   const addRecord = () => {
     const num = String(records.length + 1).padStart(3, "0");
     const id = `anmuar${num}-${Date.now().toString().slice(-3)}`;
+    const today = new Date();
+    const dd = String(today.getDate()).padStart(2, "0");
+    const mm = String(today.getMonth() + 1).padStart(2, "0");
+    const yyyy = today.getFullYear();
+
     const next: VinylRecord = {
       id,
       slug: id,
@@ -64,32 +111,22 @@ export function RecordsEditor({
       title: "New Release",
       artist: "Artist Name",
       format: "digital",
-      formatLabel: "Digital",
-      formatLabelEs: "Digital",
-      releaseDate: new Date().toISOString().slice(0, 10),
-      year: new Date().getFullYear(),
-      coverUrl: "/artworks/anmuar3.jpg",
+      formatLabel: "EP",
+      formatLabelEs: "EP",
+      visualArtist: "",
+      releaseDate: `${dd}.${mm}.${yyyy}`,
+      year: yyyy,
+      coverUrl: "/artworks/anmuar1.jpg",
       accentColor: "cobalt",
       description: "",
       descriptionEs: "",
       pressingDetails: "",
-      pressingDetailsEs: "",
-      smartLinkUrl: "https://go.protonradio.com/r/",
-      bandcampUrl: "",
+      smartLinkUrl: "",
       beatportUrl: "",
+      bandcampUrl: "",
       spotifyUrl: "",
-      soundcloudUrl: "https://soundcloud.com/anmuar-records",
-      tracklist: [
-        {
-          id: `${id}-1`,
-          position: "1",
-          title: "Track One",
-          duration: "06:00",
-          durationSec: 360,
-          previewUrl: "/audio/anm-052-a1.wav",
-        },
-      ],
-      order: records.length + 1,
+      tracklist: [],
+      order: 1,
       inventory: {
         inventoryId: id,
         priceCents: 1200,
@@ -99,18 +136,18 @@ export function RecordsEditor({
         status: "in_stock",
       },
     };
-    onChange([next, ...records]);
+    onChange(syncOrder([next, ...records]));
     setOpenId(id);
   };
 
   const removeRecord = (idx: number) => {
-    onChange(records.filter((_, i) => i !== idx));
+    onChange(syncOrder(records.filter((_, i) => i !== idx)));
   };
 
   return (
     <CmsCard
       title="Catálogo de Lanzamientos (#records)"
-      subtitle="Edita portadas, enlaces de Bandcamp/Beatport/Spotify, audios de preescucha y textos en inglés y español."
+      subtitle="Añade, edita o reordena (↑ / ↓) las referencias oficiales del sello con sus portadas, liner notes y enlaces."
       dotClass="bg-[var(--accent-cobalt)]"
       action={
         <button type="button" onClick={addRecord} className={ADD_BTN_CLASS}>
@@ -132,15 +169,12 @@ export function RecordsEditor({
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={rec.coverUrl || "/artworks/anmuar3.jpg"}
+                    src={rec.coverUrl || "/artworks/anmuar1.jpg"}
                     alt=""
                     className="h-10 w-10 shrink-0 border border-[var(--line-on-dark)] bg-white object-contain p-0.5"
                   />
                   <div className="min-w-0">
                     <p className="flex items-center gap-2 truncate text-sm font-normal text-[var(--ink-on-dark)]">
-                      <span
-                        className={`status-dot ${ACCENT_DOT_CLASS[rec.accentColor]}`}
-                      />
                       <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
                         {rec.catalogNumber}
                       </span>
@@ -149,16 +183,21 @@ export function RecordsEditor({
                       </span>
                     </p>
                     <p className="mt-0.5 font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
-                      {rec.purchaseMode === "external_digital"
-                        ? "Digital (Bandcamp / Beatport)"
-                        : rec.purchaseMode === "direct_vinyl"
-                        ? "Vinilo Directo (Stripe)"
-                        : "Híbrido (Digital + Vinilo)"}{" "}
-                      · {rec.tracklist.length} tracks
+                      {[rec.formatLabel, rec.releaseDate, rec.visualArtist]
+                        .filter(Boolean)
+                        .join(" · ")}
                     </p>
                   </div>
                 </button>
-                <div className="flex items-center gap-1.5">
+
+                <div className="flex items-center gap-1">
+                  <ReorderControls
+                    index={idx}
+                    total={records.length}
+                    onMove={(delta) =>
+                      onChange(syncOrder(moveItem(records, idx, delta)))
+                    }
+                  />
                   <button
                     type="button"
                     onClick={() => removeRecord(idx)}
@@ -211,7 +250,9 @@ export function RecordsEditor({
                     <CmsInput
                       label="Formato (EP / Single)"
                       value={rec.formatLabel}
-                      onChange={(v) => updateRec(idx, { formatLabel: v })}
+                      onChange={(v) =>
+                        updateRec(idx, { formatLabel: v, formatLabelEs: v })
+                      }
                       placeholder="EP"
                     />
                     <CmsInput
@@ -219,56 +260,6 @@ export function RecordsEditor({
                       value={rec.visualArtist || ""}
                       onChange={(v) => updateRec(idx, { visualArtist: v })}
                       placeholder="Janne Ratia"
-                    />
-                  </div>
-
-                  <CmsInput
-                    label="Smart Link Proton (Opcional — si lo rellenas sustituye los 3 links directos)"
-                    value={rec.smartLinkUrl || ""}
-                    onChange={(v) => updateRec(idx, { smartLinkUrl: v })}
-                    placeholder="https://go.protonradio.com/r/..."
-                    helper="Déjalo vacío para mostrar Beatport ↗, Bandcamp ↗ y Spotify ↗ directamente."
-                  />
-
-                  <div className="grid gap-4 sm:grid-cols-3">
-                    <CmsSelect
-                      label="Modo de venta"
-                      value={rec.purchaseMode}
-                      onChange={(v) =>
-                        updateRec(idx, { purchaseMode: v as PurchaseMode })
-                      }
-                      options={[
-                        {
-                          value: "external_digital",
-                          label: "Digital (Tiendas Externas)",
-                        },
-                        {
-                          value: "direct_vinyl",
-                          label: "Vinilo Directo (Stripe)",
-                        },
-                        { value: "both", label: "Ambos (Digital + Vinilo)" },
-                      ]}
-                    />
-                    <CmsSelect
-                      label="Formato filtro"
-                      value={rec.format}
-                      onChange={(v) =>
-                        updateRec(idx, { format: v as RecordFormat })
-                      }
-                      options={[
-                        { value: "digital", label: "Digital" },
-                        { value: "LP", label: "LP" },
-                        { value: '12"', label: '12"' },
-                        { value: "limited", label: "Limited" },
-                      ]}
-                    />
-                    <CmsSelect
-                      label="Color acento 1px"
-                      value={rec.accentColor}
-                      onChange={(v) =>
-                        updateRec(idx, { accentColor: v as AccentColor })
-                      }
-                      options={ACCENT_OPTIONS}
                     />
                   </div>
 
@@ -281,44 +272,28 @@ export function RecordsEditor({
                   />
 
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <CmsInput
-                      label="Etiqueta de formato (EN)"
-                      value={rec.formatLabel}
-                      onChange={(v) => updateRec(idx, { formatLabel: v })}
-                    />
-                    <CmsInput
-                      label="Etiqueta de formato (ES)"
-                      value={rec.formatLabelEs || ""}
-                      onChange={(v) => updateRec(idx, { formatLabelEs: v })}
-                    />
-                  </div>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
                     <CmsTextarea
-                      label="Descripción editorial (EN)"
+                      label="Liner Notes (Inglés — Principal)"
+                      rows={6}
                       value={rec.description}
                       onChange={(v) => updateRec(idx, { description: v })}
                     />
                     <CmsTextarea
-                      label="Descripción editorial (ES)"
+                      label="Liner Notes (Español)"
+                      rows={6}
                       value={rec.descriptionEs || ""}
                       onChange={(v) => updateRec(idx, { descriptionEs: v })}
                     />
                   </div>
 
-                  {/* External Digital Store Links */}
-                  <div className="border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4">
-                    <p className="mb-3.5 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
+                  {/* Listen / Buy Links */}
+                  <div className="space-y-4 border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4">
+                    <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
                       <span className="status-dot bg-[var(--accent-emerald)]" />
-                      <span>Tiendas Digitales (deja vacío las que no uses)</span>
+                      <span>Listen / Buy</span>
                     </p>
-                    <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-                      <CmsInput
-                        label="Bandcamp URL"
-                        value={rec.bandcampUrl || ""}
-                        onChange={(v) => updateRec(idx, { bandcampUrl: v })}
-                        placeholder="https://anmuar.bandcamp.com/..."
-                      />
+
+                    <div className="grid gap-3.5 sm:grid-cols-3">
                       <CmsInput
                         label="Beatport URL"
                         value={rec.beatportUrl || ""}
@@ -326,10 +301,10 @@ export function RecordsEditor({
                         placeholder="https://www.beatport.com/..."
                       />
                       <CmsInput
-                        label="Juno Download URL"
-                        value={rec.junoUrl || ""}
-                        onChange={(v) => updateRec(idx, { junoUrl: v })}
-                        placeholder="https://www.junodownload.com/..."
+                        label="Bandcamp URL"
+                        value={rec.bandcampUrl || ""}
+                        onChange={(v) => updateRec(idx, { bandcampUrl: v })}
+                        placeholder="https://anmuar-records.bandcamp.com/..."
                       />
                       <CmsInput
                         label="Spotify URL"
@@ -337,120 +312,15 @@ export function RecordsEditor({
                         onChange={(v) => updateRec(idx, { spotifyUrl: v })}
                         placeholder="https://open.spotify.com/..."
                       />
-                      <CmsInput
-                        label="SoundCloud URL"
-                        value={rec.soundcloudUrl || ""}
-                        onChange={(v) => updateRec(idx, { soundcloudUrl: v })}
-                        placeholder="https://soundcloud.com/..."
-                      />
-                      <CmsInput
-                        label="Discogs URL"
-                        value={rec.discogsUrl || ""}
-                        onChange={(v) => updateRec(idx, { discogsUrl: v })}
-                        placeholder="https://www.discogs.com/..."
-                      />
                     </div>
-                  </div>
 
-                  {/* Tracklist */}
-                  <div className="border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4">
-                    <div className="mb-3.5 flex items-center justify-between">
-                      <p className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--ink-on-dark)]">
-                        <span className="status-dot bg-[var(--accent-cobalt)]" />
-                        <span>Tracklist y Preescuchas (MP3 / WAV)</span>
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const nextTrack = {
-                            id: `${rec.id}-t${rec.tracklist.length + 1}-${Date.now().toString().slice(-3)}`,
-                            position: `A${rec.tracklist.length + 1}`,
-                            title: "Nuevo Track",
-                            duration: "06:00",
-                            durationSec: 360,
-                            previewUrl: "/audio/anm-052-a1.wav",
-                            bpm: 120,
-                          };
-                          updateRec(idx, {
-                            tracklist: [...rec.tracklist, nextTrack],
-                          });
-                        }}
-                        className="border-b border-[var(--accent-cobalt)] pb-0.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[var(--ink-on-dark)] transition hover:opacity-75"
-                      >
-                        + Añadir track
-                      </button>
-                    </div>
-                    <div className="space-y-3">
-                      {rec.tracklist.map((tr, tIdx) => (
-                        <div
-                          key={tr.id}
-                          className="grid gap-3 border border-[var(--line-on-dark)] bg-[#0E0E0E] p-3 sm:grid-cols-12"
-                        >
-                          <div className="sm:col-span-2">
-                            <CmsInput
-                              label="Pos."
-                              value={tr.position}
-                              onChange={(v) => {
-                                const tl = rec.tracklist.slice();
-                                tl[tIdx] = { ...tl[tIdx], position: v };
-                                updateRec(idx, { tracklist: tl });
-                              }}
-                            />
-                          </div>
-                          <div className="sm:col-span-4">
-                            <CmsInput
-                              label="Título"
-                              value={tr.title}
-                              onChange={(v) => {
-                                const tl = rec.tracklist.slice();
-                                tl[tIdx] = { ...tl[tIdx], title: v };
-                                updateRec(idx, { tracklist: tl });
-                              }}
-                            />
-                          </div>
-                          <div className="sm:col-span-2">
-                            <CmsInput
-                              label="Duración"
-                              value={tr.duration}
-                              onChange={(v) => {
-                                const tl = rec.tracklist.slice();
-                                tl[tIdx] = { ...tl[tIdx], duration: v };
-                                updateRec(idx, { tracklist: tl });
-                              }}
-                            />
-                          </div>
-                          <div className="sm:col-span-3">
-                            <MediaUploadField
-                              label="Audio Preview"
-                              value={tr.previewUrl}
-                              onChange={(v) => {
-                                const tl = rec.tracklist.slice();
-                                tl[tIdx] = { ...tl[tIdx], previewUrl: v };
-                                updateRec(idx, { tracklist: tl });
-                              }}
-                              folder="audio"
-                              accept="audio/*"
-                              kind="audio"
-                            />
-                          </div>
-                          <div className="flex items-end justify-end sm:col-span-1">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                updateRec(idx, {
-                                  tracklist: rec.tracklist.filter(
-                                    (_, i) => i !== tIdx
-                                  ),
-                                });
-                              }}
-                              className="p-2 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
-                            >
-                              <Trash2 className="h-4 w-4" />
-                            </button>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
+                    <CmsInput
+                      label="Smart Link Proton (Opcional — sustituye los 3 enlaces por un único botón Listen & Buy)"
+                      value={rec.smartLinkUrl || ""}
+                      onChange={(v) => updateRec(idx, { smartLinkUrl: v })}
+                      placeholder="https://go.protonradio.com/r/..."
+                      helper="Déjalo vacío para mostrar Beatport ↗, Bandcamp ↗ y Spotify ↗ directamente."
+                    />
                   </div>
                 </div>
               )}
@@ -463,113 +333,7 @@ export function RecordsEditor({
 }
 
 // ---------------------------------------------------------------------------
-// 2. SOUNDCLOUD ARCHIVE EDITOR
-// ---------------------------------------------------------------------------
-export function SoundCloudEditor({
-  items,
-  onChange,
-}: {
-  items: SoundCloudFeedItem[];
-  onChange: (next: SoundCloudFeedItem[]) => void;
-}) {
-  const addItem = () => {
-    const next: SoundCloudFeedItem = {
-      id: `sc-${Date.now()}`,
-      title: "ANMUAR Podcast — New Guest Mix",
-      artist: "Guest Artist",
-      series: "ANMUAR PODCAST",
-      kind: "podcast",
-      permalink_url: "https://soundcloud.com/anmuar-records",
-      duration_ms: 3600000,
-      artwork_url: "/artworks/anmuar2.jpg",
-      waveform_url: "",
-      waveform_bars: Array.from({ length: 48 }, (_, i) =>
-        Number((0.25 + 0.65 * Math.abs(Math.sin(i * 0.45))).toFixed(2))
-      ),
-      created_at: new Date().toISOString(),
-      fallbackAudioUrl: "/audio/anm-052-a1.wav",
-      location: "Madrid",
-    };
-    onChange([next, ...items]);
-  };
-
-  return (
-    <CmsCard
-      title="Archivo SoundCloud — Mixes, Live Sets & Podcasts"
-      subtitle="Listado editorial de sesiones conectadas al reproductor persistente inferior."
-      dotClass="bg-[var(--accent-emerald)]"
-      action={
-        <button type="button" onClick={addItem} className={ADD_BTN_CLASS}>
-          <Plus className="h-3.5 w-3.5" />
-          <span>Nuevo Mix / Set</span>
-        </button>
-      }
-    >
-      <div className="space-y-4">
-        {items.map((item, idx) => (
-          <div
-            key={item.id}
-            className="space-y-3 border border-[var(--line-on-dark)] bg-[#0A0A0A] p-4"
-          >
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--line-on-dark)] pb-2.5">
-              <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--ink-on-dark-muted)]">
-                0{idx + 1} · {item.series || "SOUNDCLOUD"}
-              </span>
-              <button
-                type="button"
-                onClick={() => onChange(items.filter((_, i) => i !== idx))}
-                className="text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
-              >
-                <Trash2 className="h-4 w-4" />
-              </button>
-            </div>
-            <div className="grid gap-3.5 sm:grid-cols-2">
-              <CmsInput
-                label="Título del mix / set"
-                value={item.title}
-                onChange={(v) => {
-                  const copy = items.slice();
-                  copy[idx] = { ...copy[idx], title: v };
-                  onChange(copy);
-                }}
-              />
-              <CmsInput
-                label="URL en SoundCloud"
-                value={item.permalink_url}
-                onChange={(v) => {
-                  const copy = items.slice();
-                  copy[idx] = { ...copy[idx], permalink_url: v };
-                  onChange(copy);
-                }}
-              />
-              <CmsInput
-                label="Artista / Selector"
-                value={item.artist || ""}
-                onChange={(v) => {
-                  const copy = items.slice();
-                  copy[idx] = { ...copy[idx], artist: v };
-                  onChange(copy);
-                }}
-              />
-              <CmsInput
-                label="Ciudad / Ubicación"
-                value={item.location || ""}
-                onChange={(v) => {
-                  const copy = items.slice();
-                  copy[idx] = { ...copy[idx], location: v };
-                  onChange(copy);
-                }}
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-    </CmsCard>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// 3. SPACES EDITOR
+// 2. SPACES EDITOR (CLEAN, SOUNDCLOUD-POWERED & REORDERABLE)
 // ---------------------------------------------------------------------------
 export function SpacesEditor({
   spaces,
@@ -591,24 +355,27 @@ export function SpacesEditor({
     const next: SpaceProject = {
       id,
       slug: id,
-      code: `SPC-0${spaces.length + 1}`,
+      code: "",
       title: "New Space",
       titleEs: "Nuevo Espacio",
-      venue: "Venue Name",
-      location: "Madrid",
+      venue: "New Space",
+      location: "Madrid, Spain",
+      locationEs: "Madrid, España",
       year: String(new Date().getFullYear()),
-      typology: "Acoustic Curation",
+      typology: "",
       accentColor: "magenta",
       summary: "",
       summaryEs: "",
       curatorialNotes: "",
       curatorialNotesEs: "",
       imageUrl: "/artworks/space-01.jpg",
+      soundcloudUrl: "https://soundcloud.com/anmuar-records",
+      sessionDuration: "",
       specs: {
-        acousticSystem: "Custom Point-Source",
-        channels: "4.1 Spatial",
-        programCycle: "Day-to-Night",
-        surfaceArea: "240 m²",
+        acousticSystem: "",
+        channels: "",
+        programCycle: "",
+        surfaceArea: "",
       },
     };
     onChange([...spaces, next]);
@@ -617,8 +384,8 @@ export function SpacesEditor({
 
   return (
     <CmsCard
-      title="Spaces & Instalaciones Acústicas (#spaces)"
-      subtitle="Salas, hoteles y espacios culturales comisariados por ANMUAR."
+      title="Establecimientos y Sesiones (#space)"
+      subtitle="Añade, edita o reordena (↑ / ↓) los espacios de Music for Spaces con su enlace de SoundCloud."
       dotClass="bg-[var(--accent-magenta)]"
       action={
         <button type="button" onClick={addSpace} className={ADD_BTN_CLASS}>
@@ -632,12 +399,21 @@ export function SpacesEditor({
           const isOpen = openId === sp.id;
           return (
             <div key={sp.id}>
-              <div className="flex items-center justify-between px-4 py-3.5">
+              <div className="flex items-center justify-between gap-2 px-4 py-3.5">
                 <button
                   type="button"
                   onClick={() => setOpenId(isOpen ? "" : sp.id)}
                   className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
+                  <span className="w-5 shrink-0 font-mono text-xs text-[var(--ink-on-dark-faint)]">
+                    {String(idx + 1).padStart(2, "0")}
+                  </span>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={sp.imageUrl || "/artworks/space-01.jpg"}
+                    alt=""
+                    className="h-9 w-9 shrink-0 object-cover"
+                  />
                   <span className="truncate text-sm font-normal text-[var(--ink-on-dark)]">
                     {sp.title}
                   </span>
@@ -645,10 +421,17 @@ export function SpacesEditor({
                     {sp.location}
                   </span>
                 </button>
-                <div className="flex items-center gap-1.5">
+
+                <div className="flex items-center gap-1">
+                  <ReorderControls
+                    index={idx}
+                    total={spaces.length}
+                    onMove={(delta) => onChange(moveItem(spaces, idx, delta))}
+                  />
                   <button
                     type="button"
                     onClick={() => onChange(spaces.filter((_, i) => i !== idx))}
+                    title="Eliminar"
                     className="p-1.5 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -673,7 +456,7 @@ export function SpacesEditor({
                     <CmsInput
                       label="Nombre del establecimiento (EN)"
                       value={sp.title}
-                      onChange={(v) => updateSpace(idx, { title: v })}
+                      onChange={(v) => updateSpace(idx, { title: v, venue: v })}
                     />
                     <CmsInput
                       label="Nombre del establecimiento (ES)"
@@ -717,7 +500,9 @@ export function SpacesEditor({
                       <CmsInput
                         label="URL de SoundCloud (Sesión / Mix / Playlist)"
                         value={sp.soundcloudUrl || ""}
-                        onChange={(v) => updateSpace(idx, { soundcloudUrl: v })}
+                        onChange={(v) =>
+                          updateSpace(idx, { soundcloudUrl: v })
+                        }
                         placeholder="https://soundcloud.com/anmuar-records/..."
                         helper="Se reproduce en el reproductor integrado estilo Marginalia sin alojar audio. Déjalo vacío para ocultarlo."
                       />
@@ -725,7 +510,9 @@ export function SpacesEditor({
                     <CmsInput
                       label="Duración (Opcional)"
                       value={sp.sessionDuration || ""}
-                      onChange={(v) => updateSpace(idx, { sessionDuration: v })}
+                      onChange={(v) =>
+                        updateSpace(idx, { sessionDuration: v })
+                      }
                       placeholder="1h 02m"
                     />
                   </div>
@@ -745,7 +532,9 @@ export function SpacesEditor({
                     <CmsTextarea
                       label="Ambiente / Selección musical (EN)"
                       value={sp.curatorialNotes}
-                      onChange={(v) => updateSpace(idx, { curatorialNotes: v })}
+                      onChange={(v) =>
+                        updateSpace(idx, { curatorialNotes: v })
+                      }
                     />
                     <CmsTextarea
                       label="Ambiente / Selección musical (ES)"
@@ -766,7 +555,7 @@ export function SpacesEditor({
 }
 
 // ---------------------------------------------------------------------------
-// 4. PARTNER LOGOS MARQUEE EDITOR
+// 3. PARTNER LOGOS MARQUEE EDITOR (REORDERABLE)
 // ---------------------------------------------------------------------------
 export function PartnerLogosEditor({
   logos,
@@ -783,7 +572,7 @@ export function PartnerLogosEditor({
         name: "Nuevo Partner",
         src: "/logos/nubel.svg",
         href: "https://",
-        heightClass: "h-7 sm:h-10",
+        heightClass: "h-6 sm:h-8",
       },
     ]);
   };
@@ -791,7 +580,7 @@ export function PartnerLogosEditor({
   return (
     <CmsCard
       title="Selected Collaborations — Carrusel de Logos"
-      subtitle="Logos monocromáticos en loop infinito con enlace oficial a cada espacio."
+      subtitle="Añade, edita o reordena (↑ / ↓) los logotipos monocromos del cierre de Space."
       dotClass="bg-[var(--accent-magenta)]"
       action={
         <button type="button" onClick={addLogo} className={ADD_BTN_CLASS}>
@@ -830,7 +619,7 @@ export function PartnerLogosEditor({
                 accept="image/*"
               />
             </div>
-            <div className="sm:col-span-4">
+            <div className="sm:col-span-3">
               <CmsInput
                 label="Web Oficial (Link)"
                 value={logo.href}
@@ -841,10 +630,16 @@ export function PartnerLogosEditor({
                 }}
               />
             </div>
-            <div className="flex items-end justify-end sm:col-span-1">
+            <div className="flex items-end justify-end gap-1 sm:col-span-2">
+              <ReorderControls
+                index={idx}
+                total={logos.length}
+                onMove={(delta) => onChange(moveItem(logos, idx, delta))}
+              />
               <button
                 type="button"
                 onClick={() => onChange(logos.filter((_, i) => i !== idx))}
+                title="Eliminar"
                 className="p-2 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
               >
                 <Trash2 className="h-4 w-4" />
@@ -858,7 +653,7 @@ export function PartnerLogosEditor({
 }
 
 // ---------------------------------------------------------------------------
-// 5. UPCOMING EVENT DATES EDITOR
+// 4. UPCOMING EVENT DATES EDITOR (ONLY SHOWN WHEN ENABLED FOR FUTURE USE)
 // ---------------------------------------------------------------------------
 export function EventDatesEditor({
   dates,
@@ -885,7 +680,7 @@ export function EventDatesEditor({
   return (
     <CmsCard
       title="Próximas Sesiones y Showcases"
-      subtitle="Agenda de eventos mostrada al final de la sección #spaces."
+      subtitle="Agenda de eventos mostrada al final de Space cuando activas el módulo."
       dotClass="bg-[var(--accent-crimson)]"
       action={
         <button type="button" onClick={addDate} className={ADD_BTN_CLASS}>
@@ -961,7 +756,7 @@ export function EventDatesEditor({
 }
 
 // ---------------------------------------------------------------------------
-// 6. STUDIO PROJECTS EDITOR
+// 5. FUTURE STUDIO PROJECTS & CARE INITIATIVES EDITORS
 // ---------------------------------------------------------------------------
 export function StudioProjectsEditor({
   projects,
@@ -980,8 +775,8 @@ export function StudioProjectsEditor({
 
   return (
     <CmsCard
-      title="Studio — Casos de Dirección Sonora (#studio)"
-      subtitle="Proyectos de identidad auditiva, bandas sonoras y diseño espacial."
+      title="Studio — Proyectos Reales"
+      subtitle="Se muestran en la web únicamente cuando activas 'Mostrar proyectos adicionales en Studio'."
       dotClass="bg-[var(--accent-ochre)]"
       action={
         <button
@@ -993,18 +788,17 @@ export function StudioProjectsEditor({
               {
                 id,
                 slug: id,
-                code: `STD-0${projects.length + 1}`,
+                code: "",
                 title: "New Studio Project",
                 titleEs: "Nuevo Proyecto Studio",
-                client: "Client",
-                discipline: "Sonic Identity",
-                disciplineEs: "Identidad Sonora",
+                client: "",
+                discipline: "",
                 year: String(new Date().getFullYear()),
                 accentColor: "ochre",
                 summary: "",
                 summaryEs: "",
                 processNotes: "",
-                deliverables: ["Sonic Manual", "Spatial Stems"],
+                deliverables: [],
                 imageUrl: "/artworks/studio-01.jpg",
               },
             ]);
@@ -1028,20 +822,21 @@ export function StudioProjectsEditor({
                   onClick={() => setOpenId(isOpen ? "" : pr.id)}
                   className="flex min-w-0 flex-1 items-center gap-3 text-left"
                 >
-                  <span
-                    className={`status-dot ${ACCENT_DOT_CLASS[pr.accentColor]}`}
-                  />
-                  <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
-                    {pr.code}
-                  </span>
                   <span className="truncate text-sm font-normal text-[var(--ink-on-dark)]">
                     {pr.title}
                   </span>
                 </button>
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1">
+                  <ReorderControls
+                    index={idx}
+                    total={projects.length}
+                    onMove={(delta) => onChange(moveItem(projects, idx, delta))}
+                  />
                   <button
                     type="button"
-                    onClick={() => onChange(projects.filter((_, i) => i !== idx))}
+                    onClick={() =>
+                      onChange(projects.filter((_, i) => i !== idx))
+                    }
                     className="p-1.5 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
                   >
                     <Trash2 className="h-4 w-4" />
@@ -1071,16 +866,6 @@ export function StudioProjectsEditor({
                       label="Título (ES)"
                       value={pr.titleEs || ""}
                       onChange={(v) => update(idx, { titleEs: v })}
-                    />
-                    <CmsInput
-                      label="Disciplina (EN)"
-                      value={pr.discipline}
-                      onChange={(v) => update(idx, { discipline: v })}
-                    />
-                    <CmsInput
-                      label="Disciplina (ES)"
-                      value={pr.disciplineEs || ""}
-                      onChange={(v) => update(idx, { disciplineEs: v })}
                     />
                   </div>
                   <MediaUploadField
@@ -1112,9 +897,6 @@ export function StudioProjectsEditor({
   );
 }
 
-// ---------------------------------------------------------------------------
-// 7. CARE GUIDES EDITOR
-// ---------------------------------------------------------------------------
 export function CareGuidesEditor({
   guides,
   onChange,
@@ -1132,37 +914,82 @@ export function CareGuidesEditor({
 
   return (
     <CmsCard
-      title="Care — Guías de Vinilo, Escucha y Santuarios (#care)"
-      subtitle="Guías desplegables editables en inglés y español."
+      title="Care — Iniciativas Solidarias y Colaboraciones"
+      subtitle="Se muestran únicamente cuando activas 'Mostrar proyectos / iniciativas en Care'."
       dotClass="bg-[var(--accent-emerald)]"
+      action={
+        <button
+          type="button"
+          onClick={() => {
+            const id = `care-${Date.now().toString().slice(-4)}`;
+            onChange([
+              ...guides,
+              {
+                id,
+                slug: id,
+                code: "",
+                category: "anmuar-care",
+                categoryLabel: "ANMUAR Care",
+                title: "New Initiative",
+                titleEs: "Nueva Iniciativa",
+                readingTime: "",
+                accentColor: "emerald",
+                summary: "",
+                summaryEs: "",
+                principles: [],
+                protocol: [],
+              },
+            ]);
+            setOpenId(id);
+          }}
+          className={ADD_BTN_CLASS}
+        >
+          <Plus className="h-3.5 w-3.5" />
+          <span>Nueva Iniciativa</span>
+        </button>
+      }
     >
       <div className="divide-y divide-[var(--line-on-dark)] border border-[var(--line-on-dark)] bg-[#0A0A0A]">
         {guides.map((g, idx) => {
           const isOpen = openId === g.id;
           return (
             <div key={g.id}>
-              <button
-                type="button"
-                onClick={() => setOpenId(isOpen ? "" : g.id)}
-                className="flex w-full items-center justify-between px-4 py-3.5 text-left"
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`status-dot ${ACCENT_DOT_CLASS[g.accentColor]}`}
-                  />
-                  <span className="font-mono text-xs text-[var(--ink-on-dark-muted)]">
-                    {g.code}
-                  </span>
-                  <span className="text-sm font-normal text-[var(--ink-on-dark)]">
+              <div className="flex items-center justify-between px-4 py-3.5">
+                <button
+                  type="button"
+                  onClick={() => setOpenId(isOpen ? "" : g.id)}
+                  className="flex min-w-0 flex-1 items-center gap-3 text-left"
+                >
+                  <span className="truncate text-sm font-normal text-[var(--ink-on-dark)]">
                     {g.title}
                   </span>
+                </button>
+                <div className="flex items-center gap-1">
+                  <ReorderControls
+                    index={idx}
+                    total={guides.length}
+                    onMove={(delta) => onChange(moveItem(guides, idx, delta))}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => onChange(guides.filter((_, i) => i !== idx))}
+                    className="p-1.5 text-[var(--ink-on-dark-faint)] hover:text-[var(--accent-crimson)]"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOpenId(isOpen ? "" : g.id)}
+                    className="p-1.5 text-[var(--ink-on-dark-muted)]"
+                  >
+                    {isOpen ? (
+                      <ChevronUp className="h-4 w-4" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" />
+                    )}
+                  </button>
                 </div>
-                {isOpen ? (
-                  <ChevronUp className="h-4 w-4 text-[var(--ink-on-dark-muted)]" />
-                ) : (
-                  <ChevronDown className="h-4 w-4 text-[var(--ink-on-dark-muted)]" />
-                )}
-              </button>
+              </div>
               {isOpen && (
                 <div className="space-y-4 border-t border-[var(--line-on-dark)] bg-[#0C0C0C] p-4 sm:p-6">
                   <div className="grid gap-3.5 sm:grid-cols-2">
@@ -1179,12 +1006,12 @@ export function CareGuidesEditor({
                   </div>
                   <div className="grid gap-3.5 sm:grid-cols-2">
                     <CmsTextarea
-                      label="Resumen (EN)"
+                      label="Descripción (EN)"
                       value={g.summary}
                       onChange={(v) => update(idx, { summary: v })}
                     />
                     <CmsTextarea
-                      label="Resumen (ES)"
+                      label="Descripción (ES)"
                       value={g.summaryEs || ""}
                       onChange={(v) => update(idx, { summaryEs: v })}
                     />
@@ -1200,7 +1027,7 @@ export function CareGuidesEditor({
 }
 
 // ---------------------------------------------------------------------------
-// 8. LIVE INBOX (MESSAGES & NEWSLETTER SUBSCRIBERS FROM SUPABASE)
+// 6. LIVE INBOX (MESSAGES & NEWSLETTER SUBSCRIBERS FROM SUPABASE)
 // ---------------------------------------------------------------------------
 export interface InboxMessage {
   id: string;
@@ -1230,7 +1057,9 @@ export function InboxViewer({
   const [copied, setCopied] = useState(false);
 
   const copyEmails = () => {
-    const list = Array.from(new Set(subscribers.map((s) => s.email))).join(", ");
+    const list = Array.from(new Set(subscribers.map((s) => s.email))).join(
+      ", "
+    );
     navigator.clipboard.writeText(list).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -1240,7 +1069,7 @@ export function InboxViewer({
     <div className="space-y-6">
       <CmsCard
         title={`Mensajes de #contact (${messages.length})`}
-        subtitle="Solicitudes de booking, prensa, Spaces, Studio y demos recibidas desde la web."
+        subtitle="Consultas recibidas desde el formulario de la web."
         dotClass="bg-[var(--accent-crimson)]"
       >
         {messages.length === 0 ? (
@@ -1252,20 +1081,14 @@ export function InboxViewer({
             {messages.map((m) => (
               <div key={m.id} className="p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="border border-[var(--line-on-dark-strong)] px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--ink-on-dark)]">
-                      {m.inquiry_type}
-                    </span>
-                    <span className="text-sm font-medium text-[var(--ink-on-dark)]">
-                      {m.subject}
-                    </span>
-                  </div>
+                  <span className="text-sm font-medium text-[var(--ink-on-dark)]">
+                    {m.name}
+                  </span>
                   <span className="font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
                     {new Date(m.created_at).toLocaleString("es-ES")}
                   </span>
                 </div>
-                <p className="mt-1.5 font-mono text-xs text-[var(--ink-on-dark-muted)]">
-                  {m.name} ·{" "}
+                <p className="mt-1 font-mono text-xs text-[var(--ink-on-dark-muted)]">
                   <a
                     href={`mailto:${m.email}`}
                     className="border-b border-[var(--accent-cobalt)] text-[var(--ink-on-dark)] hover:opacity-80"
@@ -1283,8 +1106,8 @@ export function InboxViewer({
       </CmsCard>
 
       <CmsCard
-        title={`Lista Privada y Alertas (${subscribers.length})`}
-        subtitle="Suscriptores captados en la Private Release List y avisos de repress."
+        title={`News & Releases (${subscribers.length})`}
+        subtitle="Correos suscritos desde la sección Records."
         dotClass="bg-[var(--accent-ochre)]"
         action={
           subscribers.length > 0 ? (
@@ -1312,10 +1135,6 @@ export function InboxViewer({
               >
                 <span className="text-[var(--ink-on-dark)]">{s.email}</span>
                 <div className="flex items-center gap-4 font-mono text-[11px] text-[var(--ink-on-dark-faint)]">
-                  <span className="flex items-center gap-1.5 text-[var(--ink-on-dark-muted)]">
-                    <span className="status-dot bg-[var(--accent-emerald)]" />
-                    <span>{s.interest}</span>
-                  </span>
                   <span>{s.locale.toUpperCase()}</span>
                   <span>
                     {new Date(s.created_at).toLocaleDateString("es-ES")}

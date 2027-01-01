@@ -27,7 +27,6 @@ import {
   InboxViewer,
   PartnerLogosEditor,
   RecordsEditor,
-  SoundCloudEditor,
   SpacesEditor,
   StudioProjectsEditor,
   type InboxMessage,
@@ -40,7 +39,6 @@ type TabId =
   | "store_socials"
   | "hero"
   | "records"
-  | "soundcloud"
   | "spaces"
   | "logos"
   | "dates"
@@ -83,19 +81,13 @@ const SECTION_META: Record<TabId, SectionMeta> = {
   records: {
     title: "Records (Catálogo)",
     subtitle:
-      "Gestiona lanzamientos, portadas, enlaces a Bandcamp/Beatport/Spotify y preescuchas.",
+      "Gestiona referencias oficiales (ANMUAR001–005), portadas, liner notes y enlaces de Beatport, Bandcamp y Spotify.",
     dotClass: "bg-[var(--accent-cobalt)]",
   },
-  soundcloud: {
-    title: "SoundCloud Archive",
-    subtitle:
-      "Curaduría de mixes, live sets y podcasts conectados al reproductor persistente.",
-    dotClass: "bg-[var(--accent-emerald)]",
-  },
   spaces: {
-    title: "Spaces y Acústica",
+    title: "Space (Music for Spaces)",
     subtitle:
-      "Salas de escucha, instalaciones y fichas técnicas de proyectos espaciales.",
+      "Establecimientos, fotografías, descripción editorial y sesiones de SoundCloud.",
     dotClass: "bg-[var(--accent-magenta)]",
   },
   logos: {
@@ -439,51 +431,49 @@ export function AnmuarCmsDashboard({
       items: [
         {
           id: "hero",
-          label: "Hero y Vídeo",
-          badge: "Hero",
+          label: "Home y Vídeo",
+          badge: "Home",
           dotClass: "bg-[var(--accent-cobalt)]",
         },
         {
           id: "records",
-          label: "Records (Catálogo)",
+          label: "Records",
           badge: draft?.records.length ?? 0,
           dotClass: "bg-[var(--accent-cobalt)]",
         },
         {
-          id: "soundcloud",
-          label: "SoundCloud Archive",
-          badge: draft?.soundcloudItems.length ?? 0,
-          dotClass: "bg-[var(--accent-emerald)]",
-        },
-        {
           id: "spaces",
-          label: "Spaces y Acústica",
+          label: "Space",
           badge: draft?.spaces.length ?? 0,
           dotClass: "bg-[var(--accent-magenta)]",
         },
         {
           id: "logos",
-          label: "Logos Colaboraciones",
+          label: "Collaborations",
           badge: draft?.partnerLogos.length ?? 0,
           dotClass: "bg-[var(--accent-magenta)]",
         },
+        ...(draft?.settings.showUpcomingDates
+          ? [
+              {
+                id: "dates" as TabId,
+                label: "Agenda / Fechas",
+                badge: draft?.eventDates.length ?? 0,
+                dotClass: "bg-[var(--accent-crimson)]",
+              },
+            ]
+          : []),
         {
-          id: "dates",
-          label: "Agenda / Fechas",
-          badge: draft?.eventDates.length ?? 0,
-          dotClass: "bg-[var(--accent-crimson)]",
+          id: "care",
+          label: "Care",
+          badge: "Text",
+          dotClass: "bg-[var(--accent-emerald)]",
         },
         {
           id: "studio",
-          label: "Studio (Proyectos)",
-          badge: draft?.studioProjects.length ?? 0,
+          label: "Studio",
+          badge: draft?.settings.showStudioSection ? "Activo" : "Oculto",
           dotClass: "bg-[var(--accent-ochre)]",
-        },
-        {
-          id: "care",
-          label: "Care (Guías)",
-          badge: draft?.careGuides.length ?? 0,
-          dotClass: "bg-[var(--accent-emerald)]",
         },
       ],
     },
@@ -1132,21 +1122,11 @@ export function AnmuarCmsDashboard({
                   </CmsCard>
 
                   <CmsCard
-                    title="Redes Sociales y Tiendas Oficiales (Header y #contact)"
-                    subtitle="Los iconos que dejes vacíos se ocultan automáticamente de la barra superior."
+                    title="Plataformas Oficiales (Records y Footer)"
+                    subtitle="Los 4 iconos monocromos oficiales. Si dejas un campo vacío, ese icono se oculta."
                     dotClass="bg-[var(--accent-cobalt)]"
                   >
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <CmsInput
-                        label="SoundCloud Profile URL"
-                        value={draft.settings.soundcloudProfileUrl}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, soundcloudProfileUrl: v },
-                          })
-                        }
-                      />
                       <CmsInput
                         label="Instagram URL"
                         value={draft.settings.instagramUrl || ""}
@@ -1154,6 +1134,16 @@ export function AnmuarCmsDashboard({
                           setDraft({
                             ...draft,
                             settings: { ...draft.settings, instagramUrl: v },
+                          })
+                        }
+                      />
+                      <CmsInput
+                        label="SoundCloud Profile URL"
+                        value={draft.settings.soundcloudProfileUrl}
+                        onChange={(v) =>
+                          setDraft({
+                            ...draft,
+                            settings: { ...draft.settings, soundcloudProfileUrl: v },
                           })
                         }
                       />
@@ -1174,26 +1164,6 @@ export function AnmuarCmsDashboard({
                           setDraft({
                             ...draft,
                             settings: { ...draft.settings, beatportUrl: v },
-                          })
-                        }
-                      />
-                      <CmsInput
-                        label="Discogs URL"
-                        value={draft.settings.discogsUrl || ""}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, discogsUrl: v },
-                          })
-                        }
-                      />
-                      <CmsInput
-                        label="Resident Advisor (RA) URL"
-                        value={draft.settings.residentAdvisorUrl || ""}
-                        onChange={(v) =>
-                          setDraft({
-                            ...draft,
-                            settings: { ...draft.settings, residentAdvisorUrl: v },
                           })
                         }
                       />
@@ -1296,15 +1266,6 @@ export function AnmuarCmsDashboard({
                 />
               )}
 
-              {activeTab === "soundcloud" && (
-                <SoundCloudEditor
-                  items={draft.soundcloudItems}
-                  onChange={(soundcloudItems) =>
-                    setDraft({ ...draft, soundcloudItems })
-                  }
-                />
-              )}
-
               {activeTab === "spaces" && (
                 <div className="space-y-6">
                   <CmsCard
@@ -1387,12 +1348,14 @@ export function AnmuarCmsDashboard({
                       />
                     </div>
                   </CmsCard>
-                  <StudioProjectsEditor
-                    projects={draft.studioProjects}
-                    onChange={(studioProjects) =>
-                      setDraft({ ...draft, studioProjects })
-                    }
-                  />
+                  {draft.settings.showStudioProjects && (
+                    <StudioProjectsEditor
+                      projects={draft.studioProjects}
+                      onChange={(studioProjects) =>
+                        setDraft({ ...draft, studioProjects })
+                      }
+                    />
+                  )}
                 </div>
               )}
 
@@ -1428,10 +1391,12 @@ export function AnmuarCmsDashboard({
                       />
                     </div>
                   </CmsCard>
-                  <CareGuidesEditor
-                    guides={draft.careGuides}
-                    onChange={(careGuides) => setDraft({ ...draft, careGuides })}
-                  />
+                  {draft.settings.showCareGuides && (
+                    <CareGuidesEditor
+                      guides={draft.careGuides}
+                      onChange={(careGuides) => setDraft({ ...draft, careGuides })}
+                    />
+                  )}
                 </div>
               )}
 
