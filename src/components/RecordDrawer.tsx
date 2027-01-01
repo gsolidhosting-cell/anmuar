@@ -161,7 +161,7 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
                       url: smartLink,
                     })
                   }
-                  className="inline-flex items-center gap-2 border border-[var(--ink-on-light)] px-5 py-2.5 text-xs font-medium tracking-[0.02em] text-[var(--ink-on-light)] transition hover:bg-white hover:text-[#555555]"
+                  className="inline-flex items-center gap-2 border border-[#111111] px-5 py-2.5 text-xs font-medium tracking-[0.02em] text-[#111111] transition hover:bg-[#111111] hover:text-white"
                 >
                   <span>{t.records.listenAndBuy}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
@@ -201,11 +201,11 @@ export function RecordDrawer({ enableDirectStore = false }: RecordDrawerProps) {
 
         {/* Future Direct Physical Store Footer (Dormant unless enableDirectStore is ON) */}
         {isDirectSale && (
-          <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#4B4B4B] px-6 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
+          <div className="shrink-0 border-t border-[var(--line-on-light)] bg-[#ECEAE3] px-6 py-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             <button
               type="button"
               onClick={() => addRecord(selectedRecord)}
-              className="flex w-full items-center justify-center gap-2 bg-white py-3 text-xs font-medium tracking-[0.04em] text-[#555555] transition hover:opacity-90"
+              className="flex w-full items-center justify-center gap-2 bg-[#111111] py-3 text-xs font-medium tracking-[0.04em] text-white transition hover:opacity-90"
             >
               <Plus className="h-3.5 w-3.5" />
               <span>

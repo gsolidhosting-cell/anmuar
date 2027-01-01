@@ -321,7 +321,7 @@ export function AnmuarCmsDashboard({
   // ---------------- LOGIN SCREEN (ANMUAR MONOCHROME EDITORIAL) ----------------
   if (!authenticated) {
     return (
-      <div className="surface-dark flex min-h-screen flex-col items-center justify-center px-5">
+      <div className="cms-dark flex min-h-screen flex-col items-center justify-center px-5">
         <div className="w-full max-w-md border border-[var(--line-on-dark)] bg-[#0E0E0E]">
           <div className="chromatic-thread" aria-hidden="true" />
           <div className="p-8 sm:p-10">
@@ -628,7 +628,7 @@ export function AnmuarCmsDashboard({
   const meta = SECTION_META[activeTab];
 
   return (
-    <div className="surface-dark flex min-h-screen">
+    <div className="cms-dark flex min-h-screen">
       {/* Desktop Sidebar */}
       <aside className="sticky top-0 hidden h-screen w-[272px] shrink-0 border-r border-[var(--line-on-dark)] lg:block">
         {renderSidebarContent()}

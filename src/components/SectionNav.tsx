@@ -64,12 +64,12 @@ export function SectionNav({ settings, showDirectBag }: SectionNavProps) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
         scrolled || mobileOpen
-          ? "border-b border-[var(--line-on-dark)] bg-[#555555]/94 backdrop-blur-md"
-          : "bg-[#555555]/82 backdrop-blur-xs"
+          ? "border-b border-[var(--line-on-dark)] bg-[#F4F3EF]/95 backdrop-blur-md"
+          : "border-b border-transparent bg-[#F4F3EF]/90 backdrop-blur-xs"
       }`}
     >
       <div className="mx-auto grid h-[var(--nav-height)] max-w-[1440px] grid-cols-2 items-center px-5 sm:px-10 md:grid-cols-3">
-        {/* Left: Official ANMUAR Logo */}
+        {/* Left: Official Dark ANMUAR Logo on Warm Off-White */}
         <Link
           href="/#hero"
           onClick={() => setMobileOpen(false)}
@@ -78,9 +78,9 @@ export function SectionNav({ settings, showDirectBag }: SectionNavProps) {
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/artworks/logo-light.png"
+            src="/artworks/logo-dark.png"
             alt="anmuar"
-            className="h-5 w-auto object-contain opacity-95 transition hover:opacity-100 sm:h-[22px]"
+            className="h-5 w-auto object-contain opacity-95 transition hover:opacity-75 sm:h-[22px]"
           />
         </Link>
 
@@ -173,7 +173,7 @@ export function SectionNav({ settings, showDirectBag }: SectionNavProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile sections"
-          className="border-t border-[var(--line-on-dark)] bg-[#555555] px-5 py-6 md:hidden"
+          className="border-t border-[var(--line-on-dark)] bg-[#F4F3EF] px-5 py-6 md:hidden"
         >
           <ul className="divide-y divide-[var(--line-on-dark)]">
             {navItems.map((item) => {

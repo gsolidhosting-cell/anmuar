@@ -5,25 +5,26 @@
    ========================================================================== */
 
 :root {
-  /* --- Option 1: Mid-Gray Gallery Palette (#555555 / #FFFFFF) --- */
-  --surface-dark: #555555;
-  --surface-dark-elevated: #4b4b4b;
-  --surface-dark-subtle: #606060;
-  --ink-on-dark: #ffffff;
-  --ink-on-dark-muted: rgba(255, 255, 255, 0.78);
-  --ink-on-dark-faint: rgba(255, 255, 255, 0.56);
-  --line-on-dark: rgba(255, 255, 255, 0.16);
-  --line-on-dark-strong: rgba(255, 255, 255, 0.36);
+  /* --- ANMUAR Warm Archival Monochrome Palette --- */
+  --surface-dark: #f4f3ef;         /* Blanco roto cálido — Fondo principal */
+  --surface-dark-elevated: #eceae3;
+  --surface-dark-subtle: #e4e2da;
+  --surface-charcoal: #101010;     /* Negro carbón — Fondo gráfico abstracto */
+  --ink-on-dark: #111111;          /* Negro suave — Textos, títulos y líneas */
+  --ink-on-dark-muted: #555555;    /* Gris oscuro — Ciudades y textos secundarios */
+  --ink-on-dark-faint: #6f6e69;
+  --line-on-dark: rgba(17, 17, 17, 0.14);
+  --line-on-dark-strong: rgba(17, 17, 17, 0.34);
 
-  /* --- Unified Mid-Gray Archival Surface (#records & RecordDrawer) --- */
-  --surface-light: #555555;
-  --surface-light-elevated: #4b4b4b;
-  --surface-light-subtle: #606060;
-  --ink-on-light: #ffffff;
-  --ink-on-light-muted: rgba(255, 255, 255, 0.78);
-  --ink-on-light-faint: rgba(255, 255, 255, 0.56);
-  --line-on-light: rgba(255, 255, 255, 0.16);
-  --line-on-light-strong: rgba(255, 255, 255, 0.36);
+  /* --- Unified Archival Surface (#records & RecordDrawer) --- */
+  --surface-light: #f4f3ef;
+  --surface-light-elevated: #eceae3;
+  --surface-light-subtle: #e4e2da;
+  --ink-on-light: #111111;
+  --ink-on-light-muted: #555555;
+  --ink-on-light-faint: #6f6e69;
+  --line-on-light: rgba(17, 17, 17, 0.14);
+  --line-on-light-strong: rgba(17, 17, 17, 0.34);
 
   /* --- Five Chromatic Accents (Extracted from anmuar1, anmuar2, anmuar3) --- */
   /* STRICT RULE: 1px hairlines, 1px hover/active micro-borders, 6px status dots, 1px thread ONLY */
@@ -111,6 +112,20 @@ body {
 .surface-light {
   background-color: var(--surface-light);
   color: var(--ink-on-light);
+}
+
+/* Scoped dark editorial variables for /cms admin workspace */
+.cms-dark {
+  --surface-dark: #0a0a0a;
+  --surface-dark-elevated: #111111;
+  --surface-dark-subtle: #181818;
+  --ink-on-dark: #f4f3ef;
+  --ink-on-dark-muted: #9a9992;
+  --ink-on-dark-faint: #5e5d58;
+  --line-on-dark: rgba(244, 243, 239, 0.14);
+  --line-on-dark-strong: rgba(244, 243, 239, 0.28);
+  background-color: #0a0a0a;
+  color: #f4f3ef;
 }
 
 /* 1px Chromatic Thread */

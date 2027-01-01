@@ -49,8 +49,8 @@ export function HeroVideo({ settings }: HeroVideoProps) {
 
   return (
     <section id="hero" className="surface-dark pt-[var(--nav-height)]">
-      {/* Full-Width Black & White Video Canvas */}
-      <div className="relative flex h-[74svh] min-h-[440px] w-full items-center justify-center overflow-hidden bg-[#4A4A4A] sm:h-[82svh]">
+      {/* Full-Width Black & White Video Canvas on Charcoal #101010 */}
+      <div className="relative flex h-[74svh] min-h-[440px] w-full items-center justify-center overflow-hidden bg-[#101010] sm:h-[82svh]">
         <div className="pointer-events-none absolute inset-0 z-0">
           {hasVideo ? (
             <video
@@ -75,7 +75,7 @@ export function HeroVideo({ settings }: HeroVideoProps) {
             />
           )}
           <div
-            className="absolute inset-0 bg-[#555555]/20"
+            className="absolute inset-0 bg-[#101010]/25"
             aria-hidden="true"
           />
         </div>

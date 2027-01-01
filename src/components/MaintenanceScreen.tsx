@@ -45,7 +45,7 @@ export function MaintenanceScreen({ settings }: { settings: SiteSettings }) {
 
       {/* Centered Emblem + Quiet Editorial Message */}
       <div className="my-auto flex max-w-md flex-col items-center py-12">
-        <div className="flex h-36 w-36 items-center justify-center rounded-full bg-white shadow-sm sm:h-40 sm:w-40">
+        <div className="flex h-36 w-36 items-center justify-center rounded-full border border-[var(--line-on-dark)] bg-white sm:h-40 sm:w-40">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/artworks/logo-dark.png"

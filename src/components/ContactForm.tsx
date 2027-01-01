@@ -205,7 +205,7 @@ export function ContactForm({ settings }: ContactFormProps) {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="border border-[var(--line-on-dark-strong)] px-7 py-2.5 text-xs font-medium text-white transition hover:border-white hover:bg-white hover:text-[#555555] disabled:opacity-45"
+                  className="border border-[#111111] px-7 py-2.5 text-xs font-medium text-[#111111] transition hover:bg-[#111111] hover:text-white disabled:opacity-45"
                 >
                   {submitting ? t.contact.sending : t.contact.sendCta}
                 </button>

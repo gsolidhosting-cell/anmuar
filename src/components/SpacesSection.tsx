@@ -220,7 +220,7 @@ export function SpacesSection({
           {activeSpace && (
             <div ref={showcaseRef} className="scroll-mt-24 lg:col-span-5">
               {/* Visual Artwork + Centered Square Play/Pause Button */}
-              <div className="group relative aspect-square w-full overflow-hidden bg-[#4B4B4B]">
+              <div className="group relative aspect-square w-full overflow-hidden bg-[#101010]">
                 {activeSpace.videoUrl ? (
                   <video
                     key={activeSpace.videoUrl}
@@ -251,9 +251,9 @@ export function SpacesSection({
                         : `Play ${activeSpace.title}`
                     }
                     style={{ outline: "none" }}
-                    className="absolute inset-0 flex items-center justify-center bg-black/15 transition hover:bg-black/30 focus:outline-none"
+                    className="absolute inset-0 flex items-center justify-center bg-[#101010]/15 transition hover:bg-[#101010]/30 focus:outline-none"
                   >
-                    <span className="flex h-14 w-14 items-center justify-center bg-[#333333]/90 text-white transition group-hover:scale-105">
+                    <span className="flex h-14 w-14 items-center justify-center bg-[#101010]/85 text-white transition group-hover:scale-105">
                       {isActiveLoading ? (
                         <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-white" />
                       ) : isActivePlaying ? (
@@ -266,14 +266,14 @@ export function SpacesSection({
                 )}
               </div>
 
-              {/* Fused Marginalia Player Strip */}
-              <div className="border border-t-0 border-[var(--line-on-dark)] bg-[#4A4A4A] px-5 py-4">
-                <h3 className="truncate text-base font-medium tracking-[-0.015em] text-[var(--ink-on-dark)]">
+              {/* Fused Marginalia Player Strip (Crisp White Card on #F4F3EF) */}
+              <div className="border border-t-0 border-[var(--line-on-dark)] bg-white px-5 py-4">
+                <h3 className="truncate text-base font-medium tracking-[-0.015em] text-[#111111]">
                   {locale === "es"
                     ? activeSpace.titleEs || activeSpace.title
                     : activeSpace.title}
                 </h3>
-                <p className="mt-0.5 text-xs text-[var(--ink-on-dark-muted)]">
+                <p className="mt-0.5 text-xs text-[#555555]">
                   {formatCityCountry(
                     locale === "es"
                       ? activeSpace.locationEs || activeSpace.location
@@ -300,19 +300,19 @@ export function SpacesSection({
                       }}
                       className="group relative flex h-4 w-full cursor-pointer items-center"
                     >
-                      <div className="h-[2px] w-full bg-white/15" />
+                      <div className="h-[2px] w-full bg-[#111111]/15" />
                       <div
-                        className="absolute left-0 h-[2px] bg-[#F4F3EF] transition-[width] duration-150"
+                        className="absolute left-0 h-[2px] bg-[#111111] transition-[width] duration-150"
                         style={{ width: `${progressPct}%` }}
                       />
                       <div
-                        className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#F4F3EF] shadow-xs transition-[left] duration-150"
+                        className="absolute h-3 w-3 -translate-x-1/2 rounded-full bg-[#111111] shadow-xs transition-[left] duration-150"
                         style={{ left: `${progressPct}%` }}
                       />
                     </div>
 
                     <div className="mt-1.5 flex items-center justify-between">
-                      <span className="font-mono text-[11px] tabular-nums text-[var(--ink-on-dark-muted)]">
+                      <span className="font-mono text-[11px] tabular-nums text-[#555555]">
                         {formatDurationSeconds(displayCurrentSec)} /{" "}
                         {displayDurationSec > 0
                           ? formatDurationSeconds(displayDurationSec)
@@ -325,7 +325,7 @@ export function SpacesSection({
                           onClick={() => handleStepSpace(-1)}
                           aria-label="Previous space"
                           style={{ outline: "none" }}
-                          className="p-1 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] focus:outline-none"
+                          className="p-1 text-[#555555] transition hover:text-[#111111] focus:outline-none"
                         >
                           <SkipBack className="h-3.5 w-3.5" />
                         </button>
@@ -334,7 +334,7 @@ export function SpacesSection({
                           onClick={() => handleStepSpace(1)}
                           aria-label="Next space"
                           style={{ outline: "none" }}
-                          className="p-1 text-[var(--ink-on-dark-muted)] transition hover:text-[var(--ink-on-dark)] focus:outline-none"
+                          className="p-1 text-[#555555] transition hover:text-[#111111] focus:outline-none"
                         >
                           <SkipForward className="h-3.5 w-3.5" />
                         </button>
@@ -350,7 +350,7 @@ export function SpacesSection({
                   href={activeScUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-2.5 flex w-full items-center justify-center gap-2 border border-[var(--line-on-dark)] bg-[#4D4D4D] py-3 text-xs font-medium text-white transition hover:border-[var(--line-on-dark-strong)] hover:bg-[#464646]"
+                  className="mt-2.5 flex w-full items-center justify-center gap-2 border border-[var(--line-on-dark)] bg-white py-3 text-xs font-medium text-[#111111] transition hover:border-[#111111] hover:bg-[#111111] hover:text-white"
                 >
                   <span>
                     {locale === "es" ? "Ver en SoundCloud" : "View on SoundCloud"}
@@ -403,10 +403,10 @@ export function SpacesSection({
                     type="button"
                     onClick={() => handleSelectSpace(space)}
                     style={{ outline: "none" }}
-                    className={`group flex w-full items-center justify-between gap-4 px-2 py-4 text-left transition duration-200 focus:outline-none ${
+                    className={`group flex w-full items-center justify-between gap-4 px-2.5 py-4 text-left transition duration-200 focus:outline-none ${
                       active
-                        ? "bg-white/[0.08] text-white"
-                        : "text-[var(--ink-on-dark-muted)] hover:bg-white/[0.04] hover:text-white"
+                        ? "bg-[#111111]/[0.05] text-[#111111]"
+                        : "text-[#555555] hover:bg-[#111111]/[0.03] hover:text-[#111111]"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-4">
@@ -414,15 +414,15 @@ export function SpacesSection({
                       <span
                         className={`w-6 shrink-0 font-mono text-xs tabular-nums transition ${
                           active
-                            ? "text-white"
-                            : "text-[var(--ink-on-dark-faint)]"
+                            ? "text-[#111111]"
+                            : "text-[#555555]"
                         }`}
                       >
                         {String(idx + 1).padStart(2, "0")}
                       </span>
 
                       {/* Square Thumbnail */}
-                      <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#4B4B4B]">
+                      <div className="h-12 w-12 shrink-0 overflow-hidden bg-[#101010]">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={space.imageUrl}
@@ -431,7 +431,7 @@ export function SpacesSection({
                           className={`h-full w-full object-cover transition duration-300 ${
                             active
                               ? "opacity-100"
-                              : "opacity-65 group-hover:opacity-95"
+                              : "opacity-80 group-hover:opacity-100"
                           }`}
                         />
                       </div>
@@ -440,21 +440,21 @@ export function SpacesSection({
                       <div className="min-w-0">
                         <p
                           className={`truncate text-base tracking-[-0.015em] ${
-                            active ? "font-medium" : "font-normal"
+                            active ? "font-medium text-[#111111]" : "font-normal"
                           }`}
                         >
                           {title}
                         </p>
-                        <p className="mt-0.5 truncate text-xs text-[var(--ink-on-dark-faint)]">
+                        <p className="mt-0.5 truncate text-xs text-[#555555]">
                           {loc}
                         </p>
                       </div>
                     </div>
 
                     {/* Right: Duration or Subtle Playing Indicator */}
-                    <div className="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums text-[var(--ink-on-dark-faint)]">
+                    <div className="flex shrink-0 items-center gap-2 font-mono text-xs tabular-nums text-[#555555]">
                       {isRowPlaying && (
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#F4F3EF] animate-pulse" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#111111] animate-pulse" />
                       )}
                       {hasSc && space.sessionDuration && (
                         <span>{space.sessionDuration}</span>
@@ -469,8 +469,8 @@ export function SpacesSection({
 
         {/* Discreet Closing Block: Selected Collaborations */}
         {partnerLogos.length > 0 && (
-          <div className="mt-24 border-t border-white/[0.08] pt-12">
-            <p className="mb-9 text-center text-[10px] uppercase tracking-[0.22em] text-[var(--ink-on-dark-faint)]">
+          <div className="mt-24 border-t border-[var(--line-on-dark)] pt-12">
+            <p className="mb-9 text-center text-[10px] uppercase tracking-[0.22em] text-[#555555]">
               {t.space.collaborationsTitle}
             </p>
 
@@ -490,11 +490,11 @@ export function SpacesSection({
               className="relative w-full overflow-hidden py-2"
             >
               <div
-                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#555555] to-transparent sm:w-28"
+                className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-[#F4F3EF] to-transparent sm:w-28"
                 aria-hidden="true"
               />
               <div
-                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#555555] to-transparent sm:w-28"
+                className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-[#F4F3EF] to-transparent sm:w-28"
                 aria-hidden="true"
               />
 
@@ -540,7 +540,7 @@ export function SpacesSection({
                           src={logo.src}
                           alt={segIdx === 0 ? logo.name : ""}
                           loading="eager"
-                          className={`${logo.heightClass} w-auto max-w-[108px] object-contain grayscale opacity-90 sm:max-w-[132px]`}
+                          className={`${logo.heightClass} w-auto max-w-[108px] object-contain brightness-0 sm:max-w-[132px]`}
                         />
                       </a>
                     ))}
